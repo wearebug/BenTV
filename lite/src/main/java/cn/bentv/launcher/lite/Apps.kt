@@ -141,6 +141,8 @@ object AppCatalog {
         found.remove(context.packageName)
         // The full app is a Home too; it is never one of Lite's tiles.
         found.remove("cn.bentv.launcher")
+        // The firmware's "Apps" drawer (AppDrawerATV), as on the full app: Home already holds the apps.
+        found.remove("com.master.apps")
 
         val byCategory = HashMap<String, SystemTile>()
         for ((category, tile) in SYSTEM_CATEGORIES) {

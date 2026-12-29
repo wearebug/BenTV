@@ -117,6 +117,13 @@ private val sourceArt = HashMap<String, Pair<SourceArt, TileArt>>()
 
 const val SOURCE_KEY_PREFIX = "input:"
 
+/**
+ * AppDrawerATV, a stock "Apps" drawer on TCL firmware (T-UI and others): the same list Home
+ * already scrolls to, behind a generic grid icon that sat first on the shelf. Its entry is not a
+ * tile; the drawer itself stays installed and is reachable as any app is.
+ */
+private const val APP_DRAWER = "com.master.apps"
+
 /** A Home tile for [folder], with [art] made from the apps in it. */
 fun folderEntry(folder: Folder, art: TileArt): AppEntry = AppEntry(
     packageName = folder.key,
@@ -311,6 +318,9 @@ object AppCatalog {
         }
         if (skyworthHomes) found.remove("com.example.android.home")
         found.remove(context.packageName)
+        // The firmware's own "Apps" drawer (AppDrawerATV): a bare grid icon that listed the apps
+        // Home already holds, and read as a meaningless tile in the first slot of the shelf.
+        found.remove(APP_DRAWER)
 
         val byCategory = HashMap<String, SystemTile>()
         for ((category, tile) in SYSTEM_CATEGORIES) {
