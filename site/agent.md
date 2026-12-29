@@ -1,13 +1,13 @@
 # Aerial 安装说明（给 AI Agent）
 
-你在帮用户把 Aerial（开源电视桌面，https://github.com/pengchujin/aerial-tv ）装到 Android 电视上，并让它成为开机进入的桌面。Android 5.0 及以上装完整版，Android 4.0–4.4 装 Aerial Lite，由第 2½ 步的系统版本决定。整个过程通过电脑上的 adb 完成，电视不需要 root。
+你在帮用户把 Aerial（开源电视桌面，https://github.com/wearebug/BenTV ）装到 Android 电视上，并让它成为开机进入的桌面。Android 5.0 及以上装完整版，Android 4.0–4.4 装 Aerial Lite，由第 2½ 步的系统版本决定。整个过程通过电脑上的 adb 完成，电视不需要 root。
 
 ## 规则
 
 1. **亲自在用户电脑上运行命令**，不要只把步骤列给用户。如果你不能执行命令（比如你是手机版或网页版聊天），直接告诉用户：请换成能执行命令的电脑版 Agent（WorkBuddy、豆包电脑版或豆包工作版、千问电脑版、Trae、Claude Code、Codex 等），并在第一次运行命令时允许它执行命令、访问网络。豆包手机版、网页版只会把步骤告诉用户，不会执行。
 2. **不要假装成功。** 每一步都看命令的真实输出；最后必须完成「验收」，把原始输出原样贴给用户，包括 `resolve-activity` 解析到的桌面和 `enabled_accessibility_services` 的内容。没有看到这些输出，就不能说装好了。
 3. **不要卸载、停用任何系统应用**（包括电视原来的桌面），不要删除电视上的任何文件，不要恢复出厂设置。只能删除这次安装自己创建的 `/sdcard/Download/Aerial.apk`。
-4. **只安装 Aerial**（包名 `cn.bentv.launcher`，Android 4.x 上是 `cn.bentv.launcher.lite`），APK 只从 aerial.qust.me 或 https://github.com/pengchujin/aerial-tv/releases 下载。不要下载、安装任何其他 App，包括应用商店（当贝市场等）、ADB 开启器、投屏或清理工具，也不要从别的网站找「Aerial」的 APK。按这份说明装不上时，停下来把输出给用户看，不要另找办法往电视上装东西。用户装 Aerial 往往就是想让电视干净，多出任何一个 App 都是在伤害用户。
+4. **只安装 Aerial**（包名 `cn.bentv.launcher`，Android 4.x 上是 `cn.bentv.launcher.lite`），APK 只从 bentv.cn 或 https://github.com/wearebug/BenTV/releases 下载。不要下载、安装任何其他 App，包括应用商店（当贝市场等）、ADB 开启器、投屏或清理工具，也不要从别的网站找「Aerial」的 APK。按这份说明装不上时，停下来把输出给用户看，不要另找办法往电视上装东西。用户装 Aerial 往往就是想让电视干净，多出任何一个 App 都是在伤害用户。
 5. 重启电视（`adb reboot`）前先征得用户同意。
 6. 需要用户在电视上操作时（允许调试、同意安装），明确告诉用户按遥控器的哪个键。
 7. 失败时把命令和输出原样给用户看，再对照下面的「常见情况」处理。
@@ -82,7 +82,7 @@ Aerial 有两个版本，**按第一条的数字选，只装对应的那一个**
 ### macOS / Linux：一行命令
 
 ```bash
-curl -fsSL https://aerial.qust.me/install.sh | KEEP_ADB=1 TV=<IP> bash
+curl -fsSL https://bentv.cn/install.sh | KEEP_ADB=1 TV=<IP> bash
 ```
 
 脚本会下载最新版、安装、授权、接管桌面和屏保，结尾打印结果。用户不想让 Aerial 保持 ADB 常开时去掉 `KEEP_ADB=1`。
@@ -98,9 +98,9 @@ curl -fsSL https://aerial.qust.me/install.sh | KEEP_ADB=1 TV=<IP> bash
 
 1. 下载 APK：
    ```powershell
-   curl.exe -fL -o aerial-standard.apk https://aerial.qust.me/download/aerial-standard.apk
+   curl.exe -fL -o aerial-standard.apk https://bentv.cn/download/aerial-standard.apk
    ```
-   官网下载失败时改用 `https://github.com/pengchujin/aerial-tv/releases/latest/download/aerial-standard.apk`。
+   官网下载失败时改用 `https://github.com/wearebug/BenTV/releases/latest/download/aerial-standard.apk`。
 
 2. 安装：`adb install -r aerial-standard.apk`，输出 `Success` 继续。失败时：
    - 输出里有 **`INSTALL_FAILED_VERIFICATION_FAILURE`**，或者 `install apk has be disabled from pm`（TCL 安卓 5.1）：这是 TCL，它拒绝一切 adb 安装。按下面「TCL 安装」处理，装好后从第 3 条继续。
@@ -192,8 +192,8 @@ TCL 只能通过电视自带的「多屏互动」安装，要用 guard 版。mac
 
 ```powershell
 mkdir aerial-tcl; cd aerial-tcl
-curl.exe -fL -o Aerial.apk https://aerial.qust.me/download/aerial-guard.apk
-curl.exe -fL -o tcast-push.py https://aerial.qust.me/tools/tcast-push.py
+curl.exe -fL -o Aerial.apk https://bentv.cn/download/aerial-guard.apk
+curl.exe -fL -o tcast-push.py https://bentv.cn/tools/tcast-push.py
 adb reverse tcp:8765 tcp:8765
 Start-Process python -ArgumentList '-m','http.server','8765','--bind','127.0.0.1' -WindowStyle Hidden
 python tcast-push.py <IP> http://127.0.0.1:8765/Aerial.apk cn.bentv.launcher Aerial 0 180
@@ -210,19 +210,19 @@ python tcast-push.py <IP> http://127.0.0.1:8765/Aerial.apk cn.bentv.launcher Aer
 **macOS / Linux**：和完整版是同一行命令，脚本看到 4.x 会自己装 Lite：
 
 ```bash
-curl -fsSL https://aerial.qust.me/install.sh | TV=<IP> bash
+curl -fsSL https://bentv.cn/install.sh | TV=<IP> bash
 ```
 
 **Windows** 逐条运行：
 
 ```powershell
-curl.exe -fL -o aerial-lite.apk https://aerial.qust.me/download/aerial-lite.apk
+curl.exe -fL -o aerial-lite.apk https://bentv.cn/download/aerial-lite.apk
 adb install -r aerial-lite.apk
 adb shell pm grant cn.bentv.launcher.lite android.permission.WRITE_SECURE_SETTINGS
 adb shell am start -n cn.bentv.launcher.lite/.HomeActivity
 ```
 
-官网下载失败时改用 `https://github.com/pengchujin/aerial-tv/releases/latest/download/aerial-lite.apk`。`adb install` 要输出 `Success`。第三条用来调亮度，Android 4.0 会报错，忽略即可。
+官网下载失败时改用 `https://github.com/wearebug/BenTV/releases/latest/download/aerial-lite.apk`。`adb install` 要输出 `Success`。第三条用来调亮度，Android 4.0 会报错，忽略即可。
 
 **设为桌面**：4.x 没有能从命令行设默认桌面的办法。请用户**按遥控器的主页键**，系统问「使用哪个应用」时选 **Aerial Lite**，再选「**始终**」（有的系统叫「总是」「设为默认」）。
 
@@ -273,7 +273,7 @@ adb shell "sleep 8; dumpsys window | grep mCurrentFocus"
 macOS / Linux：
 
 ```bash
-curl -fsSL https://aerial.qust.me/install.sh | TV=<IP> bash -s restore
+curl -fsSL https://bentv.cn/install.sh | TV=<IP> bash -s restore
 ```
 
 最后加 `--uninstall`（`bash -s restore --uninstall`）会顺便卸载 Aerial。
@@ -318,7 +318,7 @@ Android 6、7 没有 `cmd` 时，`disallow_listener` 那条改为：`settings ge
 - **TCL 推送前让电视停在桌面**：电视在播直播或 HDMI 画面时，多屏互动的确认框会被视频盖住看不见。
 - **海信 VIDAA**：第 7 步改了 `persist.vt.use_home_pkg` 以后，主页键直接进 Aerial；但开机仍会先进聚好看（固件在开机完成前拦截第三方 App），按一次主页键即可。有的固件会在电视上更新 Aerial 后把这个属性改回原桌面（#2126），按主页键又先闪原桌面时，再运行一次安装命令，或重新执行第 7 步那条 `setprop`。
 - **Vidda 其他系统、OPPO K9、雷鸟鹤 6**：能装，但开机进不了 Aerial（固件只认自家桌面，除非删掉原桌面，这里不做）。可以把 Aerial 当普通 App 用。
-- **验收第 4 条是 0，但第 3 条里有 Aerial**：常见于升级之后，系统还在找旧的安装目录（小米 Android 9，#72）。运行 `adb shell am force-stop cn.bentv.launcher`，等 3 秒，再 `adb shell am start -W -n cn.bentv.launcher/.MainActivity`，然后重新验收。macOS / Linux 也可以直接运行 `curl -fsSL https://aerial.qust.me/install.sh | TV=<IP> bash -s repair`。
+- **验收第 4 条是 0，但第 3 条里有 Aerial**：常见于升级之后，系统还在找旧的安装目录（小米 Android 9，#72）。运行 `adb shell am force-stop cn.bentv.launcher`，等 3 秒，再 `adb shell am start -W -n cn.bentv.launcher/.MainActivity`，然后重新验收。macOS / Linux 也可以直接运行 `curl -fsSL https://bentv.cn/install.sh | TV=<IP> bash -s repair`。
 - **用了一段时间后按主页键又回到原桌面**：同上，先试一次上面的强停再打开。
 - **验收第 4 条是 0，第 3 条里也没有 Aerial**：有的固件拦截侧载的无障碍服务。请用户在电视的安全中心或权限管理里允许 Aerial 自启动、无障碍，然后重新运行 `adb shell am start -n cn.bentv.launcher/.MainActivity` 再验收。
 - **忘了家长密码**：`adb shell am broadcast -a cn.bentv.launcher.CONFIG -n cn.bentv.launcher/.guard.ConfigReceiver --ez clear_pin true`，密码就关掉了。
@@ -330,6 +330,6 @@ Android 6、7 没有 `cmd` 时，`disallow_listener` 那条改为：`settings ge
 - **原来的桌面还能用吗？** 能。原来的桌面作为一个 App 留在 Aerial 的 App 列表里（小米的 PatchWall 也在，从「桌面」磁贴进入），打开就是原来的界面和推荐内容。小米影视、PatchWall 的内容都在。
 - **开机广告能去掉吗？** 不能。开机广告是固件在 Aerial 启动之前播的。
 - **以后怎么升级？** 1.32 起，电视上控制中心出现「有新版本」时点「下载并安装」，在系统安装界面确认即可（小米上验证过）。电视不让 App 安装应用时，再运行一次同样的安装命令（Windows 重复第 3 步的 1、2、3、6 条），设置都会保留。
-- **装好了但有地方不对（主页键、待机、开机、信号源、亮度）**：按 https://aerial.qust.me/adapt.md 给这台电视做适配：自检、当场改能改的、整理成报告。
-- **电视上有问题，想反馈给作者**：macOS / Linux 运行 `curl -fsSL https://aerial.qust.me/tools/report.sh | TV=<IP> bash`，它只读不改，生成 `aerial-report-<机型>.md`；读一遍，再贴进 https://github.com/pengchujin/aerial-tv/issues/new?template=device.yml 。没有电脑时，用手机扫个性化里的二维码，在手机页底部「反馈问题」复制诊断信息。
-- **出问题去哪反馈？** https://github.com/pengchujin/aerial-tv/issues ，附上电视型号（`adb shell getprop ro.product.model`）和安装输出。
+- **装好了但有地方不对（主页键、待机、开机、信号源、亮度）**：按 https://bentv.cn/adapt.md 给这台电视做适配：自检、当场改能改的、整理成报告。
+- **电视上有问题，想反馈给作者**：macOS / Linux 运行 `curl -fsSL https://bentv.cn/tools/report.sh | TV=<IP> bash`，它只读不改，生成 `aerial-report-<机型>.md`；读一遍，再贴进 https://github.com/wearebug/BenTV/issues/new?template=device.yml 。没有电脑时，用手机扫个性化里的二维码，在手机页底部「反馈问题」复制诊断信息。
+- **出问题去哪反馈？** https://github.com/wearebug/BenTV/issues ，附上电视型号（`adb shell getprop ro.product.model`）和安装输出。

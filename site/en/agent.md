@@ -1,13 +1,13 @@
 # Installing Aerial (for AI agents)
 
-You are helping the user install Aerial (an open-source home screen for Android TV, https://github.com/pengchujin/aerial-tv) on their TV and make it the home screen the TV starts into. Android 5.0 and later get the full app, Android 4.0-4.4 get Aerial Lite, decided by the Android version in step 2½. Everything goes through adb on the user's computer; the TV doesn't need root.
+You are helping the user install Aerial (an open-source home screen for Android TV, https://github.com/wearebug/BenTV) on their TV and make it the home screen the TV starts into. Android 5.0 and later get the full app, Android 4.0-4.4 get Aerial Lite, decided by the Android version in step 2½. Everything goes through adb on the user's computer; the TV doesn't need root.
 
 ## Rules
 
 1. **Run the commands yourself on the user's computer.** Don't just list steps for the user. If you can't run commands (for example, you are a phone or web chat, including Doubao on a phone), say so and ask the user to switch to a desktop agent that can (Doubao for desktop or Doubao Work, WorkBuddy, Qwen for desktop, Claude Code, Codex, Cursor, Trae and similar), and to allow it to run commands and use the network the first time it asks.
 2. **Don't claim success you haven't seen.** Read the real output of every command, and finish with "Check" below, pasting the raw output to the user, including the home screen `resolve-activity` finds and what `enabled_accessibility_services` contains. Without those outputs, don't say it is installed.
 3. **Don't uninstall or disable any system app** (including the TV's own launcher), don't delete any file on the TV, and don't factory-reset it. The only file you may delete is `/sdcard/Download/Aerial.apk`, if this install created it.
-4. **Install Aerial and nothing else** (package `cn.bentv.launcher`, or `cn.bentv.launcher.lite` on Android 4.x), and download its APK only from aerial.qust.me or https://github.com/pengchujin/aerial-tv/releases. Don't download or install any other app: no app stores (Dangbei and the like), no ADB enablers, no casting or cleaner tools, and no "Aerial" APK from any other site. If these steps can't install it, stop and show the user the output; don't find another way to put something on the TV. People often install Aerial to keep their TV clean, and any extra app works against them.
+4. **Install Aerial and nothing else** (package `cn.bentv.launcher`, or `cn.bentv.launcher.lite` on Android 4.x), and download its APK only from bentv.cn or https://github.com/wearebug/BenTV/releases. Don't download or install any other app: no app stores (Dangbei and the like), no ADB enablers, no casting or cleaner tools, and no "Aerial" APK from any other site. If these steps can't install it, stop and show the user the output; don't find another way to put something on the TV. People often install Aerial to keep their TV clean, and any extra app works against them.
 5. Ask the user before rebooting the TV (`adb reboot`).
 6. When the user has to do something on the TV (allow debugging, accept an install), tell them exactly which remote buttons to press.
 7. If something fails, show the user the command and its exact output, then check "Common cases" below.
@@ -82,7 +82,7 @@ This step and "Check" are for Android 5.0 and later only.
 ### macOS / Linux: one command
 
 ```bash
-curl -fsSL https://aerial.qust.me/install.sh | KEEP_ADB=1 TV=<IP> bash
+curl -fsSL https://bentv.cn/install.sh | KEEP_ADB=1 TV=<IP> bash
 ```
 
 The script downloads the latest release, installs it, grants permissions, takes over Home and the screensaver, and prints the result. Leave out `KEEP_ADB=1` if the user doesn't want Aerial to keep ADB debugging on.
@@ -98,9 +98,9 @@ Run these in PowerShell, with the adb from step 1. Everything inside `adb shell 
 
 1. Download the APK:
    ```powershell
-   curl.exe -fL -o aerial-standard.apk https://aerial.qust.me/download/aerial-standard.apk
+   curl.exe -fL -o aerial-standard.apk https://bentv.cn/download/aerial-standard.apk
    ```
-   If that fails, use `https://github.com/pengchujin/aerial-tv/releases/latest/download/aerial-standard.apk`.
+   If that fails, use `https://github.com/wearebug/BenTV/releases/latest/download/aerial-standard.apk`.
 
 2. Install it: `adb install -r aerial-standard.apk`. Go on when it prints `Success`. If it fails:
    - With **`INSTALL_FAILED_VERIFICATION_FAILURE`**, or `install apk has be disabled from pm` (TCL on Android 5.1): this is a TCL, which refuses every adb install. Follow "TCL" below, then continue from item 3.
@@ -192,8 +192,8 @@ TCL installs only through the TV's own 多屏互动 (screen sharing) service, an
 
 ```powershell
 mkdir aerial-tcl; cd aerial-tcl
-curl.exe -fL -o Aerial.apk https://aerial.qust.me/download/aerial-guard.apk
-curl.exe -fL -o tcast-push.py https://aerial.qust.me/tools/tcast-push.py
+curl.exe -fL -o Aerial.apk https://bentv.cn/download/aerial-guard.apk
+curl.exe -fL -o tcast-push.py https://bentv.cn/tools/tcast-push.py
 adb reverse tcp:8765 tcp:8765
 Start-Process python -ArgumentList '-m','http.server','8765','--bind','127.0.0.1' -WindowStyle Hidden
 python tcast-push.py <IP> http://127.0.0.1:8765/Aerial.apk cn.bentv.launcher Aerial 0 180
@@ -210,19 +210,19 @@ Only when the number from step 2½ is 14 to 20. Lite is at its first release (1.
 **macOS / Linux**: the same command as the full app; the script sees 4.x and installs Lite by itself:
 
 ```bash
-curl -fsSL https://aerial.qust.me/install.sh | TV=<IP> bash
+curl -fsSL https://bentv.cn/install.sh | TV=<IP> bash
 ```
 
 **Windows**, one at a time:
 
 ```powershell
-curl.exe -fL -o aerial-lite.apk https://aerial.qust.me/download/aerial-lite.apk
+curl.exe -fL -o aerial-lite.apk https://bentv.cn/download/aerial-lite.apk
 adb install -r aerial-lite.apk
 adb shell pm grant cn.bentv.launcher.lite android.permission.WRITE_SECURE_SETTINGS
 adb shell am start -n cn.bentv.launcher.lite/.HomeActivity
 ```
 
-If the site's download fails, use `https://github.com/pengchujin/aerial-tv/releases/latest/download/aerial-lite.apk`. `adb install` must print `Success`. The third line is for the brightness slider; Android 4.0 refuses it, which is fine.
+If the site's download fails, use `https://github.com/wearebug/BenTV/releases/latest/download/aerial-lite.apk`. `adb install` must print `Success`. The third line is for the brightness slider; Android 4.0 refuses it, which is fine.
 
 **Make it the home screen**: Android 4.x has no command for this. Ask the user to **press Home on the remote**; when Android asks which app to use, choose **Aerial Lite**, then **Always** (some systems say "Set as default").
 
@@ -273,7 +273,7 @@ When everything is done, run `adb disconnect`: some TVs accept one device at a t
 macOS / Linux:
 
 ```bash
-curl -fsSL https://aerial.qust.me/install.sh | TV=<IP> bash -s restore
+curl -fsSL https://bentv.cn/install.sh | TV=<IP> bash -s restore
 ```
 
 Add `--uninstall` (`bash -s restore --uninstall`) to remove Aerial as well.
@@ -318,7 +318,7 @@ Then:
 - **On TCL, push with the TV on its home screen**: over live TV or an HDMI picture the 多屏互动 prompt is hidden under the video.
 - **Hisense VIDAA**: once item 7 has changed `persist.vt.use_home_pkg`, Home goes straight to Aerial; the TV still starts into its own launcher after a reboot (the firmware holds third-party apps back until boot completes), so press Home once.
 - **Other Vidda systems, OPPO K9, FFALCON Crane 6**: Aerial installs but the TV doesn't start into it (the firmware only accepts its own launcher unless that is removed, which this install doesn't do). Aerial still works as an app.
-- **Check line 4 is 0 but line 3 lists Aerial**: common right after an update, when the system still looks in the old install directory (Xiaomi, Android 9, #72). Run `adb shell am force-stop cn.bentv.launcher`, wait 3 seconds, run `adb shell am start -W -n cn.bentv.launcher/.MainActivity`, and check again. On macOS / Linux, `curl -fsSL https://aerial.qust.me/install.sh | TV=<IP> bash -s repair` does the same.
+- **Check line 4 is 0 but line 3 lists Aerial**: common right after an update, when the system still looks in the old install directory (Xiaomi, Android 9, #72). Run `adb shell am force-stop cn.bentv.launcher`, wait 3 seconds, run `adb shell am start -W -n cn.bentv.launcher/.MainActivity`, and check again. On macOS / Linux, `curl -fsSL https://bentv.cn/install.sh | TV=<IP> bash -s repair` does the same.
 - **Home opens the TV's own launcher again after a while**: try the same stop-and-open first.
 - **Check line 4 is 0 and line 3 does not list Aerial**: some firmwares block sideloaded accessibility services. Ask the user to allow Aerial's autostart and accessibility in the TV's security or permissions app, then run `adb shell am start -n cn.bentv.launcher/.MainActivity` and check again.
 - **Forgot the parental PIN**: `adb shell am broadcast -a cn.bentv.launcher.CONFIG -n cn.bentv.launcher/.guard.ConfigReceiver --ez clear_pin true` turns it off.
@@ -330,6 +330,6 @@ Then:
 - **Can I still use the old home screen?** Yes. It stays in Aerial's app list (including Xiaomi's PatchWall, opened from the 桌面 tile) and opens as before, with its recommendations. Xiaomi Video and PatchWall content are still there.
 - **Can it remove the boot ad?** No. The firmware plays it before Aerial starts.
 - **How do I update later?** From 1.32, when Control Center shows New Version, choose Download and Install and confirm in the system installer (checked on Xiaomi). On TVs that do not let apps install apps, run the same install command again (on Windows, repeat items 1, 2, 3 and 6 of step 3); every setting is kept.
-- **Installed, but something is off (Home, standby, boot, inputs, brightness)**: follow https://aerial.qust.me/en/adapt.md to adapt Aerial to this TV: self-test, fix what can be fixed on the TV, write up the rest.
-- **Something is wrong on the TV and the user wants to report it**: on macOS / Linux run `curl -fsSL https://aerial.qust.me/tools/report.sh | TV=<IP> bash`. It only reads, and writes `aerial-report-<model>.md`; read it, then paste it into https://github.com/pengchujin/aerial-tv/issues/new?template=device.yml . Without a computer: scan the QR code in Personalize and use 反馈问题 (Report a problem) at the bottom of the phone page to copy the diagnostics.
-- **Where do I report problems?** https://github.com/pengchujin/aerial-tv/issues, with the TV model (`adb shell getprop ro.product.model`) and the install output.
+- **Installed, but something is off (Home, standby, boot, inputs, brightness)**: follow https://bentv.cn/en/adapt.md to adapt Aerial to this TV: self-test, fix what can be fixed on the TV, write up the rest.
+- **Something is wrong on the TV and the user wants to report it**: on macOS / Linux run `curl -fsSL https://bentv.cn/tools/report.sh | TV=<IP> bash`. It only reads, and writes `aerial-report-<model>.md`; read it, then paste it into https://github.com/wearebug/BenTV/issues/new?template=device.yml . Without a computer: scan the QR code in Personalize and use 反馈问题 (Report a problem) at the bottom of the phone page to copy the diagnostics.
+- **Where do I report problems?** https://github.com/wearebug/BenTV/issues, with the TV model (`adb shell getprop ro.product.model`) and the install output.

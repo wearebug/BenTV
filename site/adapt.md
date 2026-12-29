@@ -1,14 +1,14 @@
 # Aerial 机型适配（给 AI Agent）
 
-Aerial（开源电视桌面，https://github.com/pengchujin/aerial-tv ）已经装在用户的电视上，但有地方不对：按主页键回不到 Aerial、待机或开机后停在原桌面、信号源打开的口不对、亮度条没反应等。你的任务是在用户的电视上**测出哪里不对、能改的当场改好、改不了的把证据整理好**，最后交给用户提交给作者。作者手上只有两台电视，其他品牌都靠你整理的结果。
+Aerial（开源电视桌面，https://github.com/wearebug/BenTV ）已经装在用户的电视上，但有地方不对：按主页键回不到 Aerial、待机或开机后停在原桌面、信号源打开的口不对、亮度条没反应等。你的任务是在用户的电视上**测出哪里不对、能改的当场改好、改不了的把证据整理好**，最后交给用户提交给作者。作者手上只有两台电视，其他品牌都靠你整理的结果。
 
-还没装好 Aerial 时，先按 https://aerial.qust.me/agent.md 安装，并完成那里的「验收」。
+还没装好 Aerial 时，先按 https://bentv.cn/agent.md 安装，并完成那里的「验收」。
 
 ## 规则
 
 1. **亲自在用户电脑上运行命令**，每一步都看真实输出，不要假装成功。不能执行命令的聊天版 Agent，请用户换成电脑版（WorkBuddy、豆包电脑版、千问电脑版、Trae、Claude Code、Codex 等）。
 2. **不要卸载、停用任何系统应用**（包括原来的桌面），不要删除电视上的文件，不要恢复出厂设置，不要改下面没有列出的系统设置。
-3. **不要安装 Aerial 以外的任何 App**（包括应用商店、ADB 开启器、各种工具）。需要重装或升级 Aerial 时，只用下面的 `install.sh` 或 aerial.qust.me 上的官方 APK。
+3. **不要安装 Aerial 以外的任何 App**（包括应用商店、ADB 开启器、各种工具）。需要重装或升级 Aerial 时，只用下面的 `install.sh` 或 bentv.cn 上的官方 APK。
 4. 待机测试、重启（`STANDBY=1`、`REBOOT=1`、`adb reboot`）前先征得用户同意。
 5. 每试一个开关，都记下试之前和试之后的结果；没有帮助的开关要改回去。
 6. 需要用户看电视或按遥控器时，明确告诉用户看什么、按哪个键。
@@ -21,15 +21,15 @@ adb connect <IP>:5555
 adb devices
 ```
 
-后面是 `device` 才算连上。连不上、显示 `unauthorized` 时，按 https://aerial.qust.me/agent.md 的第 1、2 步处理。
+后面是 `device` 才算连上。连不上、显示 `unauthorized` 时，按 https://bentv.cn/agent.md 的第 1、2 步处理。
 
 ## 第 2 步：收集信息并自检
 
 macOS / Linux（Windows 在 Git Bash 或 WSL 里运行）：
 
 ```bash
-curl -fsSL https://aerial.qust.me/tools/report.sh | TV=<IP> bash
-curl -fsSL https://aerial.qust.me/tools/selftest.sh | TV=<IP> bash
+curl -fsSL https://bentv.cn/tools/report.sh | TV=<IP> bash
+curl -fsSL https://bentv.cn/tools/selftest.sh | TV=<IP> bash
 ```
 
 - `report.sh` 只读，生成 `aerial-report-<机型>.md`：机型、固件、桌面和守护的状态、信号源、日志。
@@ -79,7 +79,7 @@ adb shell am broadcast -a cn.bentv.launcher.CONFIG -n cn.bentv.launcher/.guard.C
 
 ### 按主页键回不到 Aerial（`home_on_aerial` / `home_from_app` 失败）
 
-1. 自检里 `guard` 也失败：守护没有运行。运行 `curl -fsSL https://aerial.qust.me/install.sh | TV=<IP> bash -s repair`，或者 `adb shell am force-stop cn.bentv.launcher`，等 3 秒，再 `adb shell am start -W -n cn.bentv.launcher/.MainActivity`，然后重新自检。
+1. 自检里 `guard` 也失败：守护没有运行。运行 `curl -fsSL https://bentv.cn/install.sh | TV=<IP> bash -s repair`，或者 `adb shell am force-stop cn.bentv.launcher`，等 3 秒，再 `adb shell am start -W -n cn.bentv.launcher/.MainActivity`，然后重新自检。
 2. `home_from_app` 通过但要 5 秒左右：正常。`input keyevent` 模拟的主页键由 Android 自己处理，之后 5 秒内不许后台 App 打开界面；遥控器的主页键由守护直接接住，没有这个等待。
 3. `guard` 通过、`home_from_app` 失败：请用户用实体遥控器按一次主页键，8 秒后运行 `adb shell "dumpsys window | grep mCurrentFocus"`。`input keyevent` 不经过守护的按键过滤，少数电视上结果和遥控器不同，以遥控器为准。
 4. 遥控器也回不来：记下 `report.sh` 输出的「Home」和「Bound services」两节，以及按键后 `adb logcat -d -t 300 | grep -E "AerialGuard|ActivityTaskManager|ActivityManager"` 的输出，交给作者。
@@ -92,7 +92,7 @@ adb shell am broadcast -a cn.bentv.launcher.CONFIG -n cn.bentv.launcher/.guard.C
 
 ### 开机停在原桌面（`reboot` 失败）
 
-自检记下了开机后每秒在前台的包名。原桌面先出现、Aerial 几秒后接管属于正常；一分钟后还是原桌面，就是固件只认自家桌面（OPPO K9、Vidda 等，见 https://github.com/pengchujin/aerial-tv/tree/main/docs/devices ）。这种情况不要停用原桌面，把时间线交给作者。
+自检记下了开机后每秒在前台的包名。原桌面先出现、Aerial 几秒后接管属于正常；一分钟后还是原桌面，就是固件只认自家桌面（OPPO K9、Vidda 等，见 https://github.com/wearebug/BenTV/tree/main/docs/devices ）。这种情况不要停用原桌面，把时间线交给作者。
 
 ### 亮度条没反应
 
@@ -112,11 +112,11 @@ adb shell am broadcast -a cn.bentv.launcher.CONFIG -n cn.bentv.launcher/.guard.C
 
 - 电脑上装了 `gh` 并已登录（`gh auth status`）：
   ```
-  gh issue create -R pengchujin/aerial-tv --title "[机型] <型号>" --body-file aerial-adapt-<机型>.md
+  gh issue create -R wearebug/BenTV --title "[机型] <型号>" --body-file aerial-adapt-<机型>.md
   ```
 - 没有 `gh`：打开下面的地址（`<型号>`、`<版本>`、`<JSON>` 换成实际值，并做 URL 编码），GitHub 会预先填好表单；再请用户把 `aerial-adapt-<机型>.md` 的全文粘贴到「诊断信息」一栏：
   ```
-  https://github.com/pengchujin/aerial-tv/issues/new?template=device.yml&title=[机型] <型号>&model=<型号>&version=Aerial <版本>&profile=<JSON>
+  https://github.com/wearebug/BenTV/issues/new?template=device.yml&title=[机型] <型号>&model=<型号>&version=Aerial <版本>&profile=<JSON>
   ```
 
 用户没有 GitHub 账号时，把文件交给用户，请用户发到作者的其他联系方式，或者请有账号的朋友代发。

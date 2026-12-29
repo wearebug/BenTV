@@ -4,7 +4,7 @@
   // The site serves the install script, the agent guide and the APKs itself (tools/deploy-site.sh),
   // since GitHub is slow or blocked in China. Previews elsewhere point at the live site.
   const onSite = location.protocol.startsWith('http') && !/github|localhost|127\.0\.0\.1/.test(location.hostname);
-  const SITE = onSite ? location.origin : 'https://aerial.qust.me';
+  const SITE = onSite ? location.origin : 'https://bentv.cn';
   const SCRIPT = `${SITE}/install.sh`;
   const GUIDE = SITE + T.guide;
 
@@ -148,7 +148,7 @@ adb shell am start -n cn.bentv.launcher/.MainActivity`;
     const get = (url, pick) => fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined })
       .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(pick)
       .then(n => n > 0 ? n : Promise.reject('no count'));
-    get('https://api.github.com/repos/pengchujin/aerial-tv', j => j.stargazers_count)
+    get('https://api.github.com/repos/wearebug/BenTV', j => j.stargazers_count)
       .then(n => { store.set('aerial-stars', JSON.stringify({ n, t: Date.now() })); return n; })
       .catch(() => get('/download/stars.json', j => j.stars))
       .then(show, () => {});
