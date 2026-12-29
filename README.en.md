@@ -5,7 +5,7 @@
 # BenTV
 
 > **BenTV is a modified version of [Aerial](https://github.com/pengchujin/aerial-tv) (aerial-tv).** The original project is by [pengchujin](https://github.com/pengchujin) and released under the MIT license.
-> This repository is an independent derivative: the application package is now `cn.bentv.launcher` (Lite: `cn.bentv.launcher.lite`), and the code is based on Aerial 2.38 (`e771a192`). Most of the feature text, install scripts and download links below still come from upstream Aerial and have not been rewritten for BenTV yet.
+> This repository is an independent derivative: the application package is now `cn.bentv.launcher` (Lite: `cn.bentv.launcher.lite`), and the code is based on Aerial 2.38 (`e771a192`). The feature text and some download links below still come from upstream Aerial and have not been rewritten for BenTV yet.
 
 **A calm home screen for Android TV.**
 
@@ -390,7 +390,8 @@ BenTV is based on [Aerial](https://github.com/pengchujin/aerial-tv), a tvOS-styl
 Changes from upstream so far:
 
 - The app is renamed to BenTV / BenTV Lite and the package to `cn.bentv.launcher` / `cn.bentv.launcher.lite`, so it installs alongside the original Aerial.
-- Other feature text, docs and scripts are still being adjusted for BenTV.
+- UI text (all five languages, phone setup page) now says BenTV; the install scripts, in-app update check and issue links point at `wearebug/BenTV`.
+- Docs, some script messages and log lines still say Aerial.
 
 ## License
 

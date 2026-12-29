@@ -34,14 +34,13 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
-import java.util.Locale
 
 /**
  * Whether a newer release is out (issues #24, #76). Most owners stay on the version they installed
- * and report bugs fixed long ago. Aerial reads the latest release's tag from the
- * website (reachable in China, unlike GitHub); Control Center then names the new version and says
+ * and report bugs fixed long ago. BenTV reads the latest release's tag from the GitHub API
+ * (api.github.com/repos/wearebug/BenTV); Control Center then names the new version and says
  * how to update. Nothing is downloaded or installed in the background: only when the owner picks
- * "Download and Install" does Aerial fetch the new APK and hand it to the system installer
+ * "Download and Install" does BenTV fetch the new APK and hand it to the system installer
  * ([install]).
  *
  * Home and network events check at most every three hours; opening Control Center shortens that
@@ -50,8 +49,8 @@ import java.util.Locale
 object Updates {
     private const val TAG = "AerialUpdates"
     private const val PREFS = "updates"
-    private const val VERSION_URL = "https://aerial.qust.me/download/version.txt"
-    private const val NOTES_URL = "https://aerial.qust.me/download/notes.json"
+    private const val LATEST_URL = "https://api.github.com/repos/wearebug/BenTV/releases/latest"
+    private val TAG_NAME = Regex("\"tag_name\"\\s*:\\s*\"v?([^\"]+)\"")
 
     /**
      * A source that delivers less than [STALL_BYTES] in [STALL_MS] is given up for the next one
@@ -75,7 +74,6 @@ object Updates {
      * until read, and when the website has no notes (sites deployed before notes.json).
      */
     var notes by mutableStateOf<List<ReleaseNotes>>(emptyList()); private set
-    private var readingNotes = false
 
     /** Where an install started from Control Center has got to. */
     var install by mutableStateOf<Install>(Install.Idle); private set
@@ -95,7 +93,7 @@ object Updates {
         checker = UpdateCheck(
             scope = scope,
             lastSuccess = { prefs.getLong("checked_at", 0) },
-            read = { withContext(Dispatchers.IO) { read(VERSION_URL) } },
+            read = { withContext(Dispatchers.IO) { readVersion() } },
             save = { latest, checkedAt ->
                 prefs.edit { putString("latest", latest); putLong("checked_at", checkedAt) }
                 available = latest.takeIf { newer(it, current) }
@@ -132,31 +130,12 @@ object Updates {
         "known=${prefs.getString("latest", null) ?: "unknown"}; notes=${notes.size}; ${checker?.diagnostics}"
 
     /**
-     * The release notes for [available], from the copy kept with the version it was read for, else
-     * from the website (once per new version; the update page asks again while it has none). The
-     * file is about 30 KB. A missing or bad file leaves the page as it was, without notes.
+     * BenTV has no website publishing notes.json, so release notes are not fetched: the update
+     * page shows the new version and the install button without a changelog.
      */
     fun loadNotes() {
         if (!started) return
-        val latest = available ?: run { notes = emptyList(); return }
-        val zh = Locale.getDefault().language == "zh"
-        if (prefs.getString("notes_for", null) == latest) {
-            prefs.getString("notes", null)?.let { json ->
-                runCatching { ReleaseNotesParser.parse(json, current, latest, zh) }.getOrNull()?.let { notes = it; return }
-            }
-        }
-        if (readingNotes) return
-        readingNotes = true
-        scope.launch {
-            val json = runCatching { withContext(Dispatchers.IO) { read(NOTES_URL) } }
-                .onFailure { Log.i(TAG, "release notes: ${it.javaClass.simpleName}") }.getOrNull()
-            readingNotes = false
-            val parsed = json?.let { runCatching { ReleaseNotesParser.parse(it, current, latest, zh) }.getOrNull() }
-            // Only notes that already have this release: the site's file may be a deploy behind.
-            if (parsed.isNullOrEmpty() || parsed.first().version != latest || available != latest) return@launch
-            prefs.edit { putString("notes", json); putString("notes_for", latest) }
-            notes = parsed
-        }
+        notes = emptyList()
     }
 
     /** Whether version [a] comes after [b], comparing dotted numbers ("1.10" after "1.9"). */
@@ -170,9 +149,16 @@ object Updates {
         return false
     }
 
+    /** Reads the latest release's tag ("v2.38" -> "2.38") from GitHub's API; plain version text works too. */
+    private fun readVersion(): String {
+        val body = read(LATEST_URL)
+        return TAG_NAME.find(body)?.groupValues?.get(1) ?: body
+    }
+
     private fun read(url: String): String {
         val c = URL(url).openConnection() as HttpURLConnection
         LegacyUpdateTls.configure(appContext, c)
+        c.setRequestProperty("User-Agent", "BenTV-Updates")
         c.connectTimeout = 8_000
         c.readTimeout = 10_000
         return try {
@@ -646,7 +632,7 @@ object Updates {
      */
     @Volatile var testApk: File? = null
 
-    /** The website first (reachable in China), then GitHub. Returns the APK's info once it parses. */
+    /** From BenTV's latest GitHub release. Returns the APK's info once it parses. */
     private suspend fun downloadFrom(context: Context, file: File): PackageInfo? {
         testApk?.takeIf { it.isFile }?.let { test ->
             file.parentFile?.mkdirs()
@@ -656,8 +642,7 @@ object Updates {
         }
         val name = "aerial-${BuildConfig.FLAVOR}.apk"
         val sources = listOf(
-            "https://aerial.qust.me/download/$name",
-            "https://github.com/pengchujin/aerial-tv/releases/latest/download/$name",
+            "https://github.com/wearebug/BenTV/releases/latest/download/$name",
         )
         for (url in sources) {
             val ok = runCatching { download(url, file) }

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Deploy the website (site/) to Cloudflare, with copies of the latest release's APKs and of the
-# install scripts, so people in China download them from aerial.qust.me rather than GitHub.
+# install scripts, so people in China download them from the site rather than GitHub.
+# NOTE: BenTV has no site/domain of its own yet; wrangler.jsonc still names the upstream domain.
 #
 #   tools/deploy-site.sh
 #
 # Needs gh (signed in) and npx. The scripts are copied from this checkout: deploy from main.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-REPO=pengchujin/aerial-tv
+REPO=wearebug/BenTV
 
 git diff --quiet HEAD -- tools || echo "warning: tools/ has uncommitted changes; they will be published" >&2
 

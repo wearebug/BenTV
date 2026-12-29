@@ -11,7 +11,7 @@ SCRIPT = pathlib.Path(__file__).with_name('install.sh').resolve()
 
 
 class DownloadTest(unittest.TestCase):
-    def run_download(self, first='valid', second='valid', flavor='standard', no_unzip=False, local_apk=False):
+    def run_download(self, first='valid', flavor='standard', no_unzip=False, local_apk=False):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             bindir = root / 'bin'
@@ -39,8 +39,7 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 case "$url" in
-  https://aerial.qust.me/*) kind=$FIRST ;;
-  https://github.com/*) kind=$SECOND ;;
+  https://github.com/wearebug/BenTV/releases/latest/download/*) kind=$FIRST ;;
   *) exit 99 ;;
 esac
 if [ "$kind" = network ]; then
@@ -76,7 +75,7 @@ esac
             env = dict(os.environ, PATH=str(bindir) if no_unzip else str(bindir)+os.pathsep+os.environ['PATH'],
                        TV='example.invalid', TMPDIR=str(root), BUILD='0', APK_FILE='',
                        STAY_CONNECTED='1', ANDROID_HOME=str(root), SDK='19' if flavor == 'lite' else '30',
-                       FIRST=first, SECOND=second, FIXTURES=str(root),
+                       FIRST=first, FIXTURES=str(root),
                        CALL_LOG=str(root/'adb.log'), CURL_LOG=str(root/'curl.log'),
                        INSTALLED=str(root/'installed'))
             if local_apk:
@@ -106,32 +105,24 @@ esac
         self.assertEqual(got['installed'], got['valid'])
         self.assertNotIn('unzip is required', got['result'].stderr)
 
-    def test_valid_website_download_all_flavors(self):
+    def test_valid_download_all_flavors(self):
         for flavor in ('standard', 'guard', 'lite'):
             with self.subTest(flavor=flavor):
                 got = self.run_download(flavor=flavor)
                 self.assertEqual(len(got['downloads']), 1)
+                self.assertIn('https://github.com/wearebug/BenTV/releases/latest/download/aerial-' + flavor + '.apk',
+                              got['downloads'][0])
                 self.assertEqual(got['installed'], got['valid'])
                 self.assertEqual(got['leftovers'], [])
 
-    def test_bad_website_uses_valid_github_all_flavors(self):
+    def test_bad_download_never_installs_or_pushes_and_preserves_old_file(self):
         for flavor in ('standard', 'guard', 'lite'):
             for kind in ('truncated', 'crc', 'html', 'empty', 'network'):
                 with self.subTest(flavor=flavor, kind=kind):
-                    got = self.run_download(kind, flavor=flavor)
-                    self.assertEqual(len(got['downloads']), 2)
-                    self.assertIn('https://github.com/', got['downloads'][1])
-                    self.assertEqual(got['installed'], got['valid'])
-                    self.assertEqual(got['leftovers'], [])
-
-    def test_both_bad_never_install_or_push_and_preserve_old_file(self):
-        for flavor in ('standard', 'guard', 'lite'):
-            for kind in ('truncated', 'crc', 'html', 'empty', 'network'):
-                with self.subTest(flavor=flavor, kind=kind):
-                    got = self.run_download(kind, kind, flavor)
+                    got = self.run_download(kind, flavor)
                     self.assertNotEqual(got['result'].returncode, 0)
                     self.assertIn('Could not download', got['result'].stderr)
-                    self.assertEqual(len(got['downloads']), 2)
+                    self.assertEqual(len(got['downloads']), 1)
                     self.assertIsNone(got['installed'])
                     self.assertNotIn('install ', got['calls'])
                     self.assertNotIn('push ', got['calls'])

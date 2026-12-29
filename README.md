@@ -5,7 +5,7 @@
 # BenTV
 
 > **BenTV 是基于 [Aerial](https://github.com/pengchujin/aerial-tv)（aerial-tv）修改的开源项目。** 原项目由 [pengchujin](https://github.com/pengchujin) 开发，采用 MIT 许可。
-> 本仓库是独立的派生版本：应用包名改为 `cn.bentv.launcher`（Lite 为 `cn.bentv.launcher.lite`），代码主体来自 Aerial 2.38（`e771a192`）。下文的功能说明、安装脚本与下载链接大部分仍沿用上游 Aerial 的内容，尚未逐处按 BenTV 改写。
+> 本仓库是独立的派生版本：应用包名改为 `cn.bentv.launcher`（Lite 为 `cn.bentv.launcher.lite`），代码主体来自 Aerial 2.38（`e771a192`）。下文的功能说明与部分下载链接仍沿用上游 Aerial 的内容，尚未逐处按 BenTV 改写。
 
 **给国产电视的一块干净桌面。**
 
@@ -389,7 +389,8 @@ BenTV 基于 [Aerial](https://github.com/pengchujin/aerial-tv) 修改而来。�
 相对上游已做的改动：
 
 - 应用名改为 BenTV / BenTV Lite，包名改为 `cn.bentv.launcher` / `cn.bentv.launcher.lite`，可与原版 Aerial 同时安装。
-- 其余功能文案、文档与脚本仍在逐步按 BenTV 调整。
+- 界面文案（五种语言、手机设置页）改为 BenTV；安装脚本、应用内更新检查与问题反馈链接指向本仓库 `wearebug/BenTV`。
+- 说明文档、部分脚本提示与日志仍沿用上游 Aerial 的内容。
 
 ## 许可
 
