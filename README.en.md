@@ -5,11 +5,9 @@
 # BenTV
 
 > **BenTV is a modified version of [Aerial](https://github.com/wearebug/BenTV) (aerial-tv).** The original project is by [pengchujin](https://github.com/pengchujin) and released under the MIT license.
-> This repository is an independent derivative, with its code based on Aerial 2.38 (`e771a192`). The feature text and some download links below still come from upstream Aerial and have not been rewritten for BenTV yet.
+> This repository is an independent derivative, with its code based on Aerial 2.38 (`e771a192`). The documentation below still follows upstream Aerial.
 
-**A calm home screen for Android TV.**
-
-A home screen modeled on Apple TV, with no ads and no recommendation feeds: just your apps, your wallpaper and screen casting.<br>
+A home screen modeled on Apple TV: a build of Aerial with Xiaoyou Cast (小柚投屏) added.<br>
 Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on boxes and projectors too. It starts at boot and survives standby.
 
 [中文](README.md) · **English**
@@ -31,21 +29,10 @@ Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on bo
 
 </div>
 
-## Features
+## What this fork changes
 
-<p align="center">
-  <img src="site/img/focus.jpg" width="49%" alt="The glass shelf under the top row">
-  <img src="site/img/grid.jpg" width="49%" alt="The app grid, with a folder in it">
-</p>
-
-- **Home**: your favorite apps in one row on a glass shelf at the bottom, every app below it. Hidden system apps like Xiaomi's App Store and Mi Home show up too.
-- **Organize**: hold OK (or press Menu) to move an app, put it in a folder, hide it, uninstall it, or have the TV open it at power on and wake. An HDMI input pinned to Home can say what is plugged in (Apple TV, PlayStation, Switch, Xbox, a computer...) and take its icon, or a name you type on your phone.
-- **Arrange from your phone**: scan the code on the TV and your phone shows Home as the TV lays it out. Drag tiles into place; tap one to rename it, change its icon, put it in a folder or hide it; add HDMI and other inputs to Home.
-- **Icon library**: popular apps get ready-made 16:9 tile pictures, several for some apps, picked on your phone, each named with where it came from: a set drawn by [le5inioo](https://github.com/le5inioo) ([#706](https://github.com/pengchujin/aerial-tv/issues/706)), the apps' own tvOS icons, Aerial's own for system apps, and Dangbei Launcher's.
-- **Control Center**: press Up from the top row to the top right. Inputs, network, settings, volume, brightness and Personalize.
-- **Screensaver**: Apple TV's 114 aerial films, in 4K or 4K Dolby Vision where the TV supports it, your photos, a clock, or local videos sent from your phone ([guide, Chinese](docs/SCREENSAVER_VIDEOS.md)).
-- **Wallpaper**: Bing's photo of the day, fourteen built-ins, photos and videos you upload by scanning a code with your phone, or aerial films that play behind the apps after ten still seconds on Home and stop on the frame showing at any key.
-- **Personalize**: four, five or six apps a row, one or two rows, clock size and corner, app names, focus style and key sounds.
+- Package name changed to `cn.bentv.launcher`.
+- Screen casting added: AirPlay, DLNA, Huawei Cast+ and casting from TV mini-programs, via Xiaoyou Cast (小柚投屏).
 
 <p align="center">
   <img src="site/img/folder.jpg" width="49%" alt="An open folder">

@@ -5,11 +5,9 @@
 # BenTV
 
 > **BenTV 是基于 [Aerial](https://github.com/pengchujin/aerial-tv)（aerial-tv）修改的开源项目。** 原项目由 [pengchujin](https://github.com/pengchujin) 开发，采用 MIT 许可。  
-> 本仓库是独立的派生版本，代码主体来自 Aerial 2.38（`e771a192`）。下文的功能说明与部分下载链接仍沿用上游 Aerial 的内容，尚未逐处按 BenTV 改写。
+> 本仓库是独立的派生版本，代码主体来自 Aerial 2.38（`e771a192`）。下文的功能说明沿用上游 Aerial 的内容。
 
-**给国产电视的一块干净桌面。**
-
-参照 Apple TV 做的 Android TV 桌面：没有广告，没有推荐流，只有你的 App、壁纸和投屏。  
+参照 Apple TV 做的 Android TV 桌面：在 Aerial 的基础上增加了小柚投屏。  
 适合小米、TCL、创维、索尼等国产电视，也能装在盒子和投影仪上。开机自动进入，待机也不会被清理。
 
 **中文** · [English](README.en.md)
@@ -31,16 +29,10 @@
 
 </div>
 
-## 功能
+## 本分支做了什么
 
-- **首页**：常用的一排 App 放在屏幕下方的玻璃底板上，往下是全部 App。小米「应用中心」「米家」这类藏起来的系统 App 也在。
-- **整理**：长按 OK 键（或按菜单键）可以移动、放进文件夹、隐藏、卸载，或者设成「开机时打开」（开机、待机醒来直接进这个 App 或信号源）。固定到主屏幕的 HDMI 可以选接的是 Apple TV、PlayStation、Switch、Xbox、电脑等，换成对应的图标，也能在手机上起名字。
-- **用手机整理**：扫电视上的二维码，手机上就是和电视一样的图标网格：按住拖动排序，点一下改名、换图标、放进文件夹或隐藏，也能把 HDMI 等信号源加到主屏幕。
-- **图标库**：常用 App 直接用做好的 16:9 磁贴图，一个 App 可以有好几张，在手机上点开 App 挑，每张都写着来源。图来自 [le5inioo](https://github.com/le5inioo) 画的一套（[#706](https://github.com/pengchujin/aerial-tv/issues/706)）、App 自己的 tvOS 版图标、Aerial 自己画的系统 App 图标和当贝桌面。
-- **控制中心**：在第一排按上键到右上角打开，有信号源、网络、设置、音量、亮度和个性化。
-- **屏保**：Apple TV 的 114 段航拍影片，电视支持时播 4K 或 4K 杜比视界，也可以换成照片、时钟或从手机添加的本地视频（[说明](docs/SCREENSAVER_VIDEOS.md)）。
-- **壁纸**：必应每日精选、14 张内置壁纸、用手机扫码传的照片和视频，或者航拍：停在主屏幕 10 秒后在磁贴后面播放，按任意键停在当前画面。
-- **个性化**：每排 4、5 或 6 个 App，单排或双排、时钟大小和位置、App 名称、焦点样式、按键声音，都能改。
+- 包名变更为 `cn.bentv.launcher`；
+- 增加投屏功能，通过小柚投屏支持 AirPlay、DLNA、华为 Cast+ 和电视小程序投屏。
 
 <p align="center">    
   <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">    
