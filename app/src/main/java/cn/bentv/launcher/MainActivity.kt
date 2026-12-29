@@ -62,6 +62,7 @@ import cn.bentv.launcher.apps.SourceLooks
 import cn.bentv.launcher.apps.StandIn
 import cn.bentv.launcher.apps.TileArtFactory
 import cn.bentv.launcher.apps.rewritesLauncher
+import cn.bentv.launcher.cast.XiaoyouCast
 import cn.bentv.launcher.guard.GuardSetup
 import cn.bentv.launcher.guard.HomeGuardService
 import cn.bentv.launcher.ui.home.FilmAfterInput
@@ -1115,6 +1116,8 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             PhoneServer.listen(appCtx)
             GuardSetup.ensureEnabled(appCtx)
+            // 小柚投屏 stays in the background for casting; installed on first Home start otherwise.
+            XiaoyouCast.onHomeShown(appCtx)
         }
         idleHandler.postDelayed({ GuardSetup.rebindIfStalled(appCtx) }, 5_000)
         vm.reloadIfPackagesChanged()

@@ -156,6 +156,11 @@
             android:name=".update.UpdateResult"
             android:exported="false" />
 
+        <!-- The package installer session answer for 小柚投屏 (cast/XiaoyouCast.kt). -->
+        <receiver
+            android:name=".cast.XiaoyouInstallResult"
+            android:exported="false" />
+
         <receiver
             android:name=".guard.ConfigReceiver"
             android:exported="true"

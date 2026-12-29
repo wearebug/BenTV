@@ -391,6 +391,7 @@ Changes from upstream so far:
 
 - The app is renamed to BenTV / BenTV Lite and the package to `cn.bentv.launcher` / `cn.bentv.launcher.lite`, so it installs alongside the original Aerial.
 - UI text (all five languages, phone setup page) now says BenTV; the install scripts, in-app update check and issue links point at `wearebug/BenTV`.
+- On every Home start Xiaoyou Cast (`tv.huan.xiaoyoucast`) is started in the background for casting; if it is not installed, its TV build is downloaded from xytp.tv and the system install page is opened.
 - Docs, some script messages and log lines still say Aerial.
 
 ## License
