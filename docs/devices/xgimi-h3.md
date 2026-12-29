@@ -3,7 +3,7 @@
 - 销售型号 H3。`ro.product.model` = `XGIMI TV`，厂商 `Xgimi Technology Co.,Ltd`，`ro.product.device` / `ro.product.board` = `ironman`，`ro.product.name` = `Product_ys`，`ro.hardware` / `ro.board.platform` = `m7221`。
 - 指纹 `Xgimi/ironman/ironman:8.0.0/OPR5.170623.014/v1.15.93:user/dev-keys`。Android 8.0.0（SDK 26），安全补丁 2017-12-01，`OPR5.170623.014`，`dev-keys`。`ro.product.cpu.abi` = `arm64-v8a`。
 - 屏幕 1920×1080、240dpi、60Hz。内存 2709 MB，`ro.config.low_ram=true`。网络 Wi-Fi。
-- 实测 Aerial 1.57 (69) `standard`，包名 `app.orchard.tv`。测试日期 2026-10-26。未 root、未刷机。
+- 实测 Aerial 1.57 (69) `standard`，包名 `cn.bentv.launcher`。测试日期 2026-10-26。未 root、未刷机。
 
 ## 开 ADB：系统里没有入口
 
@@ -22,7 +22,7 @@ ADB 打开之后，按仓库的正常流程安装即可。这次实测装上的�
 与 [Z7X](xgimi-z7x.md) 在 1.22 修好之后的行为一致（本次是 1.57，不是 1.19 / 1.20）：
 
 - 重启后先显示极米桌面，几秒后自动切到 Aerial，不用按键。
-- `screensaver_enabled=1` 时，屏保接管为 `app.orchard.tv/app.orchard.tv.dream.AerialDream`。
+- `screensaver_enabled=1` 时，屏保接管为 `cn.bentv.launcher/cn.bentv.launcher.dream.AerialDream`。
 
 Z7X 笔记里的黑屏个例、长按 Home 和 logcat 限制，这次没有单独记录。`ro.config.low_ram=true`，但是否因此走了「流畅」效果，也没有单独确认。
 
@@ -88,10 +88,10 @@ H3 和 [Z6X 第四代 XK03U](xgimi-xk03u-android8.md) 是同一平台（`ironman
 adb shell dumpsys package preferred-xml --full
 ```
 
-清空（对 dump 里出现的每个包名各跑一次）。Android 9 上 `clearPackagePreferredActivities` 的事务号是 71，它的参数是「首选组件所属的包」——只传 `app.orchard.tv` 清不掉指向极米桌面的那条；**事务号随固件和 Android 版本变，换机器先核对，不要照抄数字**：
+清空（对 dump 里出现的每个包名各跑一次）。Android 9 上 `clearPackagePreferredActivities` 的事务号是 71，它的参数是「首选组件所属的包」——只传 `cn.bentv.launcher` 清不掉指向极米桌面的那条；**事务号随固件和 Android 版本变，换机器先核对，不要照抄数字**：
 
 ```
-adb shell service call package 71 s16 app.orchard.tv
+adb shell service call package 71 s16 cn.bentv.launcher
 adb shell service call package 71 s16 com.xgimi.home
 ```
 

@@ -6,7 +6,7 @@
 
 坚果固件不让第三方写 `enabled_accessibility_services`（`SettingsProvider: mutateSecureSetting disable modify enabled_accessibility_services`）。#793 里找到的 `com.jmgo.hippo` 广播能让固件启用守护，原有 JMGO 无障碍服务保留。
 
-遥控器「关机」其实只灭屏（`/proc/uptime` 一直累加），关机时 `com.jmgo.hippo` 结束所有第三方应用（`am_kill … stop app.orchard.tv due to from pid <hippo>`）。再开机后守护还在启用列表里，但不再绑定；Aerial 自己的修复写设置被拒。通过 hippo 广播先关后开一次才会重新绑定。
+遥控器「关机」其实只灭屏（`/proc/uptime` 一直累加），关机时 `com.jmgo.hippo` 结束所有第三方应用（`am_kill … stop cn.bentv.launcher due to from pid <hippo>`）。再开机后守护还在启用列表里，但不再绑定；Aerial 自己的修复写设置被拒。通过 hippo 广播先关后开一次才会重新绑定。
 
 ## 默认桌面改不了
 
@@ -14,13 +14,13 @@
 
 ## 按组件启动的 Aerial 不可见
 
-和 #864、#839 的创维 titanite 同一类：守护或开机广播按组件启动 Aerial，进的是 standard 任务，SurfaceFlinger 里任务图层一直隐藏（`flags=0x00000001`），InputDispatcher 回 `NOT_VISIBLE`，约 30 秒一轮 ANR、被杀、再拉起。以 HOME 方式启动（`am start -a MAIN -c HOME -p app.orchard.tv`）进的是 `type=home` 任务，显示和焦点正常，之后守护的拉起会复用这个任务。
+和 #864、#839 的创维 titanite 同一类：守护或开机广播按组件启动 Aerial，进的是 standard 任务，SurfaceFlinger 里任务图层一直隐藏（`flags=0x00000001`），InputDispatcher 回 `NOT_VISIBLE`，约 30 秒一轮 ANR、被杀、再拉起。以 HOME 方式启动（`am start -a MAIN -c HOME -p cn.bentv.launcher`）进的是 `type=home` 任务，显示和焦点正常，之后守护的拉起会复用这个任务。
 
 wzpan 的 `skyworth-home-task` 分支在「Aerial 是系统默认桌面」时改用 HOME 方式拉起；坚果上 Aerial 不是系统默认桌面（被 JmgoWmHook 改回），所以那个条件覆盖不到这台。
 
 ## 坚果 N1 Air 四代旗舰版 K637CN（安卓 13，固件 1.1.31.15，#1924，报告人实测）
 
-同一个现象：`am start -n app.orchard.tv/.MainActivity`（LAUNCHER）进 `type=standard`，窗口画完、有 1920×1080 缓冲，SurfaceFlinger 里 VisibleRegion 为 0、没有输出层；`am start -a MAIN -c HOME -p app.orchard.tv -f 0x10200000` 进 `type=home`，画面正常。完整重启后守护绑定、Aerial 在前台但不可见。
+同一个现象：`am start -n cn.bentv.launcher/.MainActivity`（LAUNCHER）进 `type=standard`，窗口画完、有 1920×1080 缓冲，SurfaceFlinger 里 VisibleRegion 为 0、没有输出层；`am start -a MAIN -c HOME -p cn.bentv.launcher -f 0x10200000` 进 `type=home`，画面正常。完整重启后守护绑定、Aerial 在前台但不可见。
 
 main（2026-12-08，未发版）：`MainActivity.jmgoHidesStandardTasks` —— 安卓 13 及以上、装有 `com.jmgo.launcher` 时，`bringBackIntent` 一律用 HOME intent（只设包名），不要求 Aerial 是系统桌面（JmgoWmHook 每次把坚果桌面设回首选）。开机、守护拉回、复活都走它；从坚果桌面点 Aerial 图标建出 standard 任务时，`reopenAsHome` 以 HOME 方式重开并关掉那个任务。报告人的补丁按型号和固件号写死，没合。没在坚果真机上验证。
 
@@ -48,13 +48,13 @@ USB 口是 OTG，开机时按 `/vendor/etc/adb_enable_on.ini`（adb 配置）决
 
 ## Aerial 自己发 hippo 广播（main，2026-12-04，未发版）
 
-坚果 m7642（`m7642_JmGO_H800`，安卓 9，#1888）和 S621 一样：Aerial 写 `enabled_accessibility_services` 被固件丢掉（日志 `mutateSecureSetting disable modify enabled_accessibility_services: app.orchard.tv`，App 这边没有异常），待机唤醒后守护还在列表里但不绑定；只发 `enabled true` 没用，先 `false` 再 `true` 才重新绑定（报告人 adb 实测）。
+坚果 m7642（`m7642_JmGO_H800`，安卓 9，#1888）和 S621 一样：Aerial 写 `enabled_accessibility_services` 被固件丢掉（日志 `mutateSecureSetting disable modify enabled_accessibility_services: cn.bentv.launcher`，App 这边没有异常），待机唤醒后守护还在列表里但不绑定；只发 `enabled true` 没用，先 `false` 再 `true` 才重新绑定（报告人 adb 实测）。
 
 `GuardSetup` 现在在装有 `com.jmgo.hippo` 时：
 - `rebindIfStalled`（守护在列表里、没在跑）：先发 `enabled false`，1.5 秒后发 `enabled true`，不再写设置。
 - `ensureEnabled`（守护不在列表里，且有 `WRITE_SECURE_SETTINGS`）：写完读回，还是没有就发 `enabled true`。微果 VIMGO C1 Pro（#1887）上以前因为写不进去，每 30–60 秒打一次「turned it back on」，这样也会停下。
 
-广播：`action.jmgo.request.accessibility.service`，`setPackage("com.jmgo.hippo")`，`compontentNameStr`（坚果接口原样的拼写）= `app.orchard.tv/app.orchard.tv.guard.HomeGuardService`，`enabled` 布尔。触发点沿用原来的：通知监听重绑（RevivalListener）、同步框架（RevivalSync，任何设置写入后约 30 秒）、Aerial 首页 onStart 后 5 秒。所以唤醒后要等其中一个来，不是亮屏立刻。**手上没有坚果，没真机验证**；我们的两台电视没有 hippo，这条路不走。
+广播：`action.jmgo.request.accessibility.service`，`setPackage("com.jmgo.hippo")`，`compontentNameStr`（坚果接口原样的拼写）= `cn.bentv.launcher/cn.bentv.launcher.guard.HomeGuardService`，`enabled` 布尔。触发点沿用原来的：通知监听重绑（RevivalListener）、同步框架（RevivalSync，任何设置写入后约 30 秒）、Aerial 首页 onStart 后 5 秒。所以唤醒后要等其中一个来，不是亮屏立刻。**手上没有坚果，没真机验证**；我们的两台电视没有 hippo，这条路不走。
 
 ## 微果 VIMGO C1 Pro（mt5862 / MT9269，安卓 9，DLP，#1887，报告人 Agent 实测）
 

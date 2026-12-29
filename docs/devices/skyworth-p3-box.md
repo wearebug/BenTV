@@ -39,10 +39,10 @@ com.skyworthdigital.bluetooth.settings
 
 **解法**：把 `applicationId` 改成 `com.ktcp.launcher.aerial`（用子前缀就行，不用抢本体）。
 Java 命名空间保持原样，代码一行不用改，只是组件全名变成
-`com.ktcp.launcher.aerial/app.orchard.tv.MainActivity` 这种混合形式。
+`com.ktcp.launcher.aerial/cn.bentv.launcher.MainActivity` 这种混合形式。
 
 ```
-adb shell cmd package set-home-activity com.ktcp.launcher.aerial/app.orchard.tv.MainActivity
+adb shell cmd package set-home-activity com.ktcp.launcher.aerial/cn.bentv.launcher.MainActivity
 ```
 
 改完开机和主页键都直接进 Aerial。以下两条**都无效**，开机时被系统服务重置，别浪费时间：
@@ -102,7 +102,7 @@ adb shell settings get secure screensaver_components
 ## 已知问题
 
 - 屏保每次开机被固件写回广告组件，见上。
-- **别用 Aerial 的「检查更新」**：它下载官方 `app.orchard.tv` 包，会装成第二个应用。
+- **别用 Aerial 的「检查更新」**：它下载官方 `cn.bentv.launcher` 包，会装成第二个应用。
   升级要重新改包名编译安装。
 - 盒子休眠后 ADB 断，需遥控器唤醒。
 

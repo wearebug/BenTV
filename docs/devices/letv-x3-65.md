@@ -24,7 +24,7 @@ EUI 的内存管理器会定向强杀非厂商包名的应用（events 日志 `a
 这台是 Android 5.0.1（pre-M），`pm grant` 不可用，WRITE_SECURE_SETTINGS 授不进去，
 守护服务无法自启用，要手动：
 
-    settings put secure enabled_accessibility_services <包名>/app.orchard.tv.guard.HomeGuardService
+    settings put secure enabled_accessibility_services <包名>/cn.bentv.launcher.guard.HomeGuardService
     settings put secure accessibility_enabled 1
 
 ## 传 APK：这台缺一批工具

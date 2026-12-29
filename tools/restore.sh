@@ -6,7 +6,7 @@
 # If you disabled the stock launcher by hand, also: adb shell pm enable <its package>
 set -euo pipefail
 : "${TV:?set TV to the TV IP address}"
-PKG=app.orchard.tv
+PKG=cn.bentv.launcher
 GUARD="$PKG/$PKG.guard.HomeGuardService"
 case "$TV" in *:*) SERIAL="$TV" ;; *) SERIAL="$TV:5555" ;; esac
 export ANDROID_SERIAL="$SERIAL"
@@ -90,7 +90,7 @@ if adb shell pm path com.mitv.tvhome 2>/dev/null | grep -q package: &&
 fi
 
 # Aerial Lite (Android 4.x) takes over only as the home app the owner chose; nothing else to undo.
-LITE=app.orchard.tv.lite
+LITE=cn.bentv.launcher.lite
 LITE_HERE=$(adb shell pm path "$LITE" 2>/dev/null | grep -c package: || true)
 if [ "${1:-}" = --uninstall ]; then
   adb shell pm path "$PKG" 2>/dev/null | grep -q package: && adb uninstall "$PKG"

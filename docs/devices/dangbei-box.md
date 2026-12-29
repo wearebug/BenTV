@@ -1,6 +1,6 @@
 # 当贝盒子 H3S / Max1（RK3566 / RK356x，安卓 11）
 
-- 固件在按主页键时强停第三方 App（`Force stopping app.orchard.tv ... from pid 425`），守护随进程一起没了，
+- 固件在按主页键时强停第三方 App（`Force stopping cn.bentv.launcher ... from pid 425`），守护随进程一起没了，
   靠通知监听复活后再拉回（#849 #1245 #1276）。1.85 起守护回来时会把 Aerial 拉回；1.86 起通知监听一连上就先打开 Aerial
   （`Aerial started before the guard binds`）。Max1 上报告人 1.86 测 23 轮：这条快路径命中 6 轮（3.1–3.3 秒），其余 11 秒左右，中位数和 1.85 一样（#1245）。
 - **默认桌面白名单**（#1245，报告人在 DBBOX5C 上取证）：`PackageRuleProvider`（`content://dangbeipackagerule/package_rule`）里标 `rule=8` 的几个包
@@ -11,12 +11,12 @@
 ## DBX5 Ultra（mt5879，安卓 11，#1525）
 
 - 没有最近任务：SystemUI 没有（`mRecentsComponent=null`，`GLOBAL_ACTION_RECENTS`、`KEYCODE_APP_SWITCH` 都没反应），`com.dangbei.recentstask.action.SHOW_RECENTS_FOR_USER` 也没人接。1.97 打开过当贝桌面里的 `com.dangbei.leard.leradlauncher/.ui.secondary.childpattern.recent.ChildRecentActivity`，报告人复测它是「观看记录」影视海报墙，不是运行中的 App，所以 main 上去掉了（双击 / 长按主页键回到 1.96 的样子，什么都不开）。
-- 第三方语音（夏杰 `com.peasun.aispeech/.AIMonitorService`）从 `enabled_accessibility_services` 里掉出：列表里 Aerial 是短格式 `app.orchard.tv/.guard.HomeGuardService`，这是安卓的无障碍服务自己写回的格式（Aerial 写的是完整类名）。安卓在 App 被强停时会把它的无障碍服务移出列表，当贝固件会定时强停后台 App（#195），所以是固件的问题，不是守护覆盖。Aerial 自己会把自己加回去，别人的服务它不动。
+- 第三方语音（夏杰 `com.peasun.aispeech/.AIMonitorService`）从 `enabled_accessibility_services` 里掉出：列表里 Aerial 是短格式 `cn.bentv.launcher/.guard.HomeGuardService`，这是安卓的无障碍服务自己写回的格式（Aerial 写的是完整类名）。安卓在 App 被强停时会把它的无障碍服务移出列表，当贝固件会定时强停后台 App（#195），所以是固件的问题，不是守护覆盖。Aerial 自己会把自己加回去，别人的服务它不动。
 
 ## 当贝超级盒子 B3（DBB3，galilei / Amlogic g12b，安卓 9，#1546 #1552）
 
-- 固件在 system_server 里：按主页键时对全部后台 App 执行 `forceStop`，包括当前桌面 Aerial（报告人日志：`Force stopping app.orchard.tv ... from pid <system_server>`，和按键同一毫秒；一起被停的还有云视听小电视、搜狗输入法、当贝自己的几个服务）。所以从 App 里按主页键会先回 Aerial 再黑约 1 秒（Aerial 冷启动 `Displayed +907ms`），诊断里 `revivals in 10 min=3 or more`。停用当贝助手、改 `leradlauncher.launchermode.id` 都没用。
-- 同一个钩子拦发给第三方 App 的静态广播（`renbo.gu: skip broadcast is: ComponentInfo{app.orchard.tv/app.orchard.tv.guard.ConfigReceiver}`），所以 `ConfigReceiver` 的所有开关（`device_profile`、`keep_adb` 等）在这台上都写不进去；直接写 `settings put` 是生效的。
+- 固件在 system_server 里：按主页键时对全部后台 App 执行 `forceStop`，包括当前桌面 Aerial（报告人日志：`Force stopping cn.bentv.launcher ... from pid <system_server>`，和按键同一毫秒；一起被停的还有云视听小电视、搜狗输入法、当贝自己的几个服务）。所以从 App 里按主页键会先回 Aerial 再黑约 1 秒（Aerial 冷启动 `Displayed +907ms`），诊断里 `revivals in 10 min=3 or more`。停用当贝助手、改 `leradlauncher.launchermode.id` 都没用。
+- 同一个钩子拦发给第三方 App 的静态广播（`renbo.gu: skip broadcast is: ComponentInfo{cn.bentv.launcher/cn.bentv.launcher.guard.ConfigReceiver}`），所以 `ConfigReceiver` 的所有开关（`device_profile`、`keep_adb` 等）在这台上都写不进去；直接写 `settings put` 是生效的。
 - 报告人请求内置 `filterHomeAlways`（让守护在按键到达系统前接住主页键，系统就不走强停那条路）。没有实测，而且这个开关的代价（有的电视按住音量只走一格）一直是户主决定只按用户自己的配置打开，所以没有内置，交给户主决定。
 
 ## DBF6（tv_hi3751v811 / Huanglong，安卓 12，#1477 #1542 #1544）

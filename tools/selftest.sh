@@ -24,7 +24,7 @@ command -v adb >/dev/null || { echo "adb not found. macOS: brew install android-
 # The timings and timeouts below are perl's: without it every wait ended at once, and a Home that
 # worked was reported FAIL (issue #1208, the reporter's agent).
 command -v perl >/dev/null || { echo "perl not found; this script times each check with it. Linux: install perl; Windows: run it in Git Bash, which has perl." >&2; exit 1; }
-PKG=app.orchard.tv
+PKG=cn.bentv.launcher
 case "$TV" in *:*) SERIAL="$TV" ;; *) SERIAL="$TV:5555" ;; esac
 export ANDROID_SERIAL="$SERIAL"
 
@@ -38,7 +38,7 @@ connect || { echo "Could not connect to $SERIAL. Check that ADB debugging is on,
 # </dev/null: adb forwards stdin, which under `curl | bash` is the rest of this script.
 sh_() { adb shell "$@" </dev/null 2>/dev/null | tr -d '\r'; }
 now() { perl -MTime::HiRes=time -e 'printf "%.1f", time'; }
-config() { sh_ am broadcast -a app.orchard.tv.CONFIG -n "$PKG/.guard.ConfigReceiver" "$@" | sed -n 's/.*data="\(.*\)"$/\1/p'; }
+config() { sh_ am broadcast -a cn.bentv.launcher.CONFIG -n "$PKG/.guard.ConfigReceiver" "$@" | sed -n 's/.*data="\(.*\)"$/\1/p'; }
 
 # The package of the window with focus: mCurrentFocus, else the focused app (Android 5-9 differ).
 fg() {
@@ -88,7 +88,7 @@ echo '```'
 
 # 1. Home Guard bound: everything below depends on it where Aerial is not the default home.
 ACC=$(sh_ settings get secure enabled_accessibility_services)
-BOUND=$(sh_ dumpsys accessibility | grep -c -E "label=(Aerial|$PKG)")
+BOUND=$(sh_ dumpsys accessibility | grep -c -E "label=(BenTV|Aerial|$PKG)")
 # Android 6 and older have neither `cmd` nor `pm resolve-activity`; their "not found" and usage
 # text are not a Home (issue #818).
 HOME_TO=$(sh_ cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME -c android.intent.category.DEFAULT | grep -E '^[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+$' | tail -n1)

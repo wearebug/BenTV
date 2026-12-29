@@ -8,12 +8,12 @@
 
 ## HOME 锁定
 
-- `cmd role add-role-holder android.app.role.HOME app.orchard.tv` 和 `cmd package set-home-activity` 都返回成功，但 `resolve-activity` 仍然返回 `com.mitv.tvhome`。
+- `cmd role add-role-holder android.app.role.HOME cn.bentv.launcher` 和 `cmd package set-home-activity` 都返回成功，但 `resolve-activity` 仍然返回 `com.mitv.tvhome`。
 - 原因：`com.android.server.pm.MitvSettings.isThirdpartyHomeAllowed(pkg)` → `isAppInWhitelistWithFlag(pkg, 4)`。白名单来自 `/data/system/mitv_security_center.xml`（system 0600，shell 读不了，由云控下发）和 `persist.appcontrol_*` 属性，只有系统进程能写。
-- 白名单的内容开机时会打到日志里：重启后马上执行 `logcat -d -s MitvConfigParser`，看 `[White] 包名=标志` 这几行（日志缓冲很快会被覆盖）。2026-10-29 在 OS3.0.101 上读到 127 条白名单、54 条黑名单，其中带 HOME 位（4）的有 42 个，不含 `app.orchard.tv`。像第三方桌面的有：`com.ts.launcher`、`com.thunderstone.idun(.dev)`、`com.tongshi.home`、`com.bytv.launcher(.special)`、`com.meituan.retail.launcher`，都是 511。当贝桌面 `com.dangbei.tvlauncher` 在黑名单里。带待机免杀位（`0x8000`）的只有 `com.tencent.qqmusictv` 和 `com.xiaomi.mitv.light`。
+- 白名单的内容开机时会打到日志里：重启后马上执行 `logcat -d -s MitvConfigParser`，看 `[White] 包名=标志` 这几行（日志缓冲很快会被覆盖）。2026-10-29 在 OS3.0.101 上读到 127 条白名单、54 条黑名单，其中带 HOME 位（4）的有 42 个，不含 `cn.bentv.launcher`。像第三方桌面的有：`com.ts.launcher`、`com.thunderstone.idun(.dev)`、`com.tongshi.home`、`com.bytv.launcher(.special)`、`com.meituan.retail.launcher`，都是 511。当贝桌面 `com.dangbei.tvlauncher` 在黑名单里。带待机免杀位（`0x8000`）的只有 `com.tencent.qqmusictv` 和 `com.xiaomi.mitv.light`。
 - cleanyourtv 的记录（AETP0、MTEQ0、Redmi MTTP0 等，Android 9/10）：用白名单里的包名重新编译后，不停用 PatchWall 也能设为 HOME。在 HyperOS 3 上（ASTR0、MFFU0，以及其他几台 MFTR0）也能接管，但必须先停用 `com.mitv.tvhome`，否则会弹出桌面选择框。这些包名属于别的公司，而且换包名等于装一个新 App，户主数据和授权都要重来，所以 Aerial 没有采用。
-- 2026-10-29 在这台上试过（OS3.0.101，不停用 PatchWall）：把 Aerial 编成 `com.ts.launcher` 装上后，`query-activities` 能列出它，普通的 `app.orchard.tv` 也在列表里。但 `set-home-activity` 和 HOME 角色照样被拒，日志 `addPreferredActivity: Don't set 3-app default home`。HOME 的解析结果从 PatchWall 变成了 `ResolverActivity`（桌面选择框）：白名单包名被留作候选，可是设不成默认。选择框里点「始终」能不能记住，没有试（要按实体遥控器）。试完已卸掉测试包，HOME 角色改回 `app.orchard.tv`，解析回到 PatchWall。
-- 2026-10-29/30 按 #901 的做法实测（户主同意，测完已还原）：装着 `com.ts.launcher` 测试包时停用 `com.mitv.tvhome`，HOME 直接解析到测试包，不弹选择框；`app.orchard.tv` 虽然持有 HOME 角色，也不会被选中。从设置按主页键 130–355 ms 回到测试包，不闪原桌面；8 个信号源和 HDMI 切换正常；重启时先进 FallbackHome，再进测试包，不黑屏；遥控器关机后再唤醒，系统直接拉起测试包，没有出现报告人说的小米应用界面。PatchWall 常驻约 170–180 MB（PSS）。Aerial 的帧时间（`perf.py` 的 row、grid、cc 各两轮）在停用和 PatchWall 后台常驻两种情况下没有差别。坑：① tvhome 启用而测试包还在时，HOME 解析成选择框；② 守护的原桌面名单（`stockHomes`）只在启动和解锁时读，PatchWall 停用期间启动的守护，在 PatchWall 重新启用后不认它，按主页键会停在 PatchWall，重启后恢复（1.69 之后已修：包被启用、停用、安装、卸载时重读，诊断报告的 `guard keeps away` 能看到名单）；③ ADB 发 `POWER` 让电视待机会断网，远程（WoL、6095、米家）都唤不醒；④ PatchWall 重新启用后第一次启动、以及开机时，会按 `boot_auto_play` 自动播放上次的信号源。
+- 2026-10-29 在这台上试过（OS3.0.101，不停用 PatchWall）：把 Aerial 编成 `com.ts.launcher` 装上后，`query-activities` 能列出它，普通的 `cn.bentv.launcher` 也在列表里。但 `set-home-activity` 和 HOME 角色照样被拒，日志 `addPreferredActivity: Don't set 3-app default home`。HOME 的解析结果从 PatchWall 变成了 `ResolverActivity`（桌面选择框）：白名单包名被留作候选，可是设不成默认。选择框里点「始终」能不能记住，没有试（要按实体遥控器）。试完已卸掉测试包，HOME 角色改回 `cn.bentv.launcher`，解析回到 PatchWall。
+- 2026-10-29/30 按 #901 的做法实测（户主同意，测完已还原）：装着 `com.ts.launcher` 测试包时停用 `com.mitv.tvhome`，HOME 直接解析到测试包，不弹选择框；`cn.bentv.launcher` 虽然持有 HOME 角色，也不会被选中。从设置按主页键 130–355 ms 回到测试包，不闪原桌面；8 个信号源和 HDMI 切换正常；重启时先进 FallbackHome，再进测试包，不黑屏；遥控器关机后再唤醒，系统直接拉起测试包，没有出现报告人说的小米应用界面。PatchWall 常驻约 170–180 MB（PSS）。Aerial 的帧时间（`perf.py` 的 row、grid、cc 各两轮）在停用和 PatchWall 后台常驻两种情况下没有差别。坑：① tvhome 启用而测试包还在时，HOME 解析成选择框；② 守护的原桌面名单（`stockHomes`）只在启动和解锁时读，PatchWall 停用期间启动的守护，在 PatchWall 重新启用后不认它，按主页键会停在 PatchWall，重启后恢复（1.69 之后已修：包被启用、停用、安装、卸载时重读，诊断报告的 `guard keeps away` 能看到名单）；③ ADB 发 `POWER` 让电视待机会断网，远程（WoL、6095、米家）都唤不醒；④ PatchWall 重新启用后第一次启动、以及开机时，会按 `boot_auto_play` 自动播放上次的信号源。
 - **不要停用 `com.mitv.tvhome`**（除非白名单包名的桌面已经装好）：停用后 HOME 解析到 FallbackHome，而 FallbackHome 也不认第三方 HOME，会一直黑屏并刷日志「User unlocked but no home」。实测过，之后已立即 `pm enable` 还原。白名单由云控下发，小米删掉某个包名后，靠它接管的电视会落到同样的黑屏。
 - 解决办法：桌面守护（无障碍）。原桌面一到前台就切回 Aerial；按 HOME 时实测从按下到 Aerial 显示约 0.5 秒，中间会闪一下原桌面。
 - 1.11 之前守护服务一直开着按键过滤（`flagRequestFilterKeyEvents`），在系统之前拦 HOME，不闪原桌面。但这样所有按键都要先绕道 Aerial，用户反馈云视听小电视里按一次遥控器移动两格，卸载 Aerial 就好。现在只在用户从「桌面」磁贴主动进入原桌面时才开过滤（`HomeGuardService.filterKeys`），回到 Aerial 或打开别的 App 就关掉。用 `dumpsys accessibility` 看：平时没有 `A11yInputFilter`，在原桌面里是 `[KeyboardInterceptor]`。
@@ -31,7 +31,7 @@
 ## 开机时 HDMI-CEC 自动切信号源（1.15 修复）
 
 - 用户反馈：接了 Apple TV（CEC），开机时电视显示「正在连接 HDMI」，随即被拉回 Aerial。
-- 原因：待机唤醒后守护服务被复活，`onServiceConnected` 立刻接管桌面，不看前台是什么。复现方法：`am force-stop app.orchard.tv` 后马上用 `EXTSRC_PLAY`（`input` 23）打开 HDMI 1，日志里 `ExternalSourceActivity` 比守护绑定早 130ms 启动，接着被 Aerial 盖住。
+- 原因：待机唤醒后守护服务被复活，`onServiceConnected` 立刻接管桌面，不看前台是什么。复现方法：`am force-stop cn.bentv.launcher` 后马上用 `EXTSRC_PLAY`（`input` 23）打开 HDMI 1，日志里 `ExternalSourceActivity` 比守护绑定早 130ms 启动，接着被 Aerial 盖住。
 - 修复：复活、开机、亮屏这三种情况都等 1.5 秒再接管，期间如果有原桌面以外的窗口到了前台（信号源、别的 App），就不动它。`BootReceiver` 在守护已运行时不再直接打开 Aerial。
 - 注意：覆盖安装后 2 分钟内，守护不会因为「被复活」而接管（防止打断正在看的内容），测这条路径要等 2 分钟。
 
@@ -81,7 +81,7 @@
 测试包（不进版本库）用 `settings global aerial_test_*` 开关切换做法，`uinput` 按主页键。录屏在这台上每秒只有约 1 帧，`screencap` 一张要 1.7 秒，perfetto 也没有图层轨迹的数据源，都看不出几百毫秒的闪烁。改用 `dumpsys SurfaceFlinger --frametimeline -all`（最近 64 个显示帧，每帧哪些图层有新 buffer 或事务）：把 PatchWall 的任务层（`Task=1#47`）有没有事务变动，当作它有没有被提到 Aerial 上面。这是推断，没有人眼看过。
 
 - **默认的不过滤做法**（等 PatchWall 的窗口事件再拉回）：抬起主页键后约 6–9ms 守护收到 `homekey` 广播，约 40ms PatchWall 启动，约 220–370ms 守护才看到 PatchWall 的窗口事件，386–518ms Aerial 恢复。3 次都有 PatchWall 任务层的变动（各 4 次），就是那一下闪。
-- **悬浮窗挡住：不行，而且更糟。** 收到 `homekey` 时由守护加一层 `TYPE_ACCESSIBILITY_OVERLAY` 黑色全屏遮罩，遮罩在 PatchWall 启动前就画出来了。但小米的 system_server 每次都在切到 PatchWall 时 `Force stopping app.orchard.tv ... from pid 566`（2 次都是），Aerial 被杀掉，PatchWall 留在前台，要等复活机制再拉回来。`TYPE_APPLICATION_OVERLAY` 没有再试。
+- **悬浮窗挡住：不行，而且更糟。** 收到 `homekey` 时由守护加一层 `TYPE_ACCESSIBILITY_OVERLAY` 黑色全屏遮罩，遮罩在 PatchWall 启动前就画出来了。但小米的 system_server 每次都在切到 PatchWall 时 `Force stopping cn.bentv.launcher ... from pid 566`（2 次都是），Aerial 被杀掉，PatchWall 留在前台，要等复活机制再拉回来。`TYPE_APPLICATION_OVERLAY` 没有再试。
 - **广播后定时拉回：不稳。** 广播后 1ms 就拉回，比 PatchWall 启动还早，PatchWall 反而盖在 Aerial 上面约 1.3 秒，直到重查才拉回；50–110ms 后拉回时，PatchWall 的任务层没动。但主线程的延迟和 PatchWall 的启动时间每次都不一样，定时器靠运气。
 - **Aerial `onPause` 时拉回：逐帧记录里 5 次都没闪，户主在电视前看也不闪（疯狂连按除外，见下一节）。** 守护记下 Aerial 在前台时收到 `homekey` 广播的时间；随后 1 秒内 Aerial 的 `MainActivity.onPause`（即 `HomeGuardService.onAerialPaused`）被调用时，马上 `goHome()`。onPause 在抬键后 31–76ms，正好在 PatchWall 启动之后、被提到前面之前。5 次里 PatchWall 的任务层都没有变动（只在后台画了 1–2 帧），Aerial 在 123–290ms 内恢复。
 - 同一做法下，Aerial 在前台不过滤，按住音量能连发：音量加 1.5 秒收到 18 次按键，音量减 12 次。
@@ -118,7 +118,7 @@
   - 回归：Aerial 前台按主页键不闪、按键过滤仍关着；从 Aerial 开 App、App 内切页、App 叠 App、按返回都没被误拉；「桌面」磁贴留在 PatchWall；HDMI 里按主页键走新路径（HDMI 画面录屏录不到）。
 - 原有、没改的两个问题（户主 2026-11-01 在 MFTR0 上报）：
   - Aerial 里连按两下主页键常露出 PatchWall，停 1–3 秒才被拉回：uinput 间隔 120ms，改前 5 次里 4 次、改后 5 次里 2 次（看日志里的 `stock home ... came to the front`；这台在 Aerial 首页录屏只录到几帧）。
-  - 长按主页键打开小米任务中心、全部清除：SystemUI（pid 2028）把 Aerial 强行停止（`am_kill ... stop app.orchard.tv due to from pid 2028`），PatchWall 停了约 30 秒 Aerial 才被拉起。
+  - 长按主页键打开小米任务中心、全部清除：SystemUI（pid 2028）把 Aerial 强行停止（`am_kill ... stop cn.bentv.launcher due to from pid 2028`），PatchWall 停了约 30 秒 Aerial 才被拉起。
 
 ## 其他
 
@@ -150,7 +150,7 @@
 
 - 1.11 起按 HOME 会先让原桌面到前台。之前 MainActivity 设了 `excludeFromRecents="true"`：Aerial 在这里不是系统认可的 HOME，它的任务一离开前台就会被系统清理（`wm_destroy_activity ... finish-imm:recent-task-trimmed`）。守护服务拉回来时，只能新建一个 MainActivity，焦点于是总回到第一个 App。
 - 守护服务原来用 `CATEGORY_HOME` 拉回 Aerial，系统因此另开一个 `type=home` 的任务，同样会新建界面。现在统一用 `MainActivity.bringBackIntent`（只有 ACTION_MAIN，复用同一个任务），并去掉了 `excludeFromRecents`。
-- 查法：`adb logcat -b events | grep orchard` 看有没有 `wm_create_activity` 和 `recent-task-trimmed`；`dumpsys activity recents` 里应该只有一个 `type=standard` 的 Aerial 任务。
+- 查法：`adb logcat -b events | grep bentv` 看有没有 `wm_create_activity` 和 `recent-task-trimmed`；`dumpsys activity recents` 里应该只有一个 `type=standard` 的 Aerial 任务。
 
 ## 应用内升级（2026-10-22，未发版代码）
 
@@ -180,5 +180,5 @@
 
 - 同一硬件（freeguy / mt9653）有 Android 11 / OS2（PatchWall 3.50，`OS2.0.30.0.RFTMATV`，没有 OS3 OTA）和 Android 14 / OS3（PatchWall 4.8）两种系统。我们手上这台是 Android 14。
 - Android 11 上开机和待机唤醒先恢复 PatchWall 任务，约 3 秒后守护切回 Aerial（PatchWall top-resumed → Aerial 拿焦点 3.0–3.4 秒）；Android 14 那台 PatchWall 被创建但 `NO_WINDOW`，看不到。
-- 报告人另外执行了 `cmd role add-role-holder … HOME app.orchard.tv` 和 `cmd package set-home-activity`：都返回成功，`resolve-activity` 仍是 PatchWall，但之后两次冷启动、一次被息屏强停后的唤醒肉眼都没看到 PatchWall（PatchWall 仍先 top-resumed，约 0.8 秒后 makeInvisible）。样本少，安装脚本在小米上仍不做这两步（#848）。报告人说电源键息屏 / 唤醒正常。
-- 息屏约 2 秒后小米 `killAllThirdApp` 强停不在白名单的 Aerial（`gotoSleepStayAliveProcess current:app.orchard.tv not in whitelist`），唤醒后由通知监听 / 守护拉回。这个白名单第三方加不进去。
+- 报告人另外执行了 `cmd role add-role-holder … HOME cn.bentv.launcher` 和 `cmd package set-home-activity`：都返回成功，`resolve-activity` 仍是 PatchWall，但之后两次冷启动、一次被息屏强停后的唤醒肉眼都没看到 PatchWall（PatchWall 仍先 top-resumed，约 0.8 秒后 makeInvisible）。样本少，安装脚本在小米上仍不做这两步（#848）。报告人说电源键息屏 / 唤醒正常。
+- 息屏约 2 秒后小米 `killAllThirdApp` 强停不在白名单的 Aerial（`gotoSleepStayAliveProcess current:cn.bentv.launcher not in whitelist`），唤醒后由通知监听 / 守护拉回。这个白名单第三方加不进去。

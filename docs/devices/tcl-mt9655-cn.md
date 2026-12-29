@@ -54,7 +54,7 @@ HTTP 服务日志里完全没有来自电视的请求（本机 macOS 防火墙�
 - **关于本机** = 电视名称、本机信息、网络信息、软件更新
 
 `223>>GET` 解出只有 **12 个可启动应用**：云视听小电视、天气预报、应用商店、多屏互动、影视仓、用户中心、
-机顶盒设置、`com.tcl.settings`（设置）、`app.orchard.tv`（Aerial）、VidHub、媒体中心、网易云音乐。
+机顶盒设置、`com.tcl.settings`（设置）、`cn.bentv.launcher`（Aerial）、VidHub、媒体中心、网易云音乐。
 
 ⚠ **每次新建 TCP 连接都会让 TCL 侧边设置面板自动关闭**（相当于「手机已连接」提示抢焦点）。
 所以「打开设置 → 按键导航 → 截图确认」必须**在同一个连接里一口气跑完**，否则按键会全部落到桌面上。
@@ -65,7 +65,7 @@ HTTP 服务日志里完全没有来自电视的请求（本机 macOS 防火墙�
 
 | 指令 | 作用 | 本机实测 |
 |---|---|---|
-| `263>><1 activity / 2 broadcast>><intentJSON>` | 发任意 Intent（等于远程 `am start`），可指定 `component{pkg,cls}` | ✅ 拉起 `app.orchard.tv/.MainActivity` 成功 |
+| `263>><1 activity / 2 broadcast>><intentJSON>` | 发任意 Intent（等于远程 `am start`），可指定 `component{pkg,cls}` | ✅ 拉起 `cn.bentv.launcher/.MainActivity` 成功 |
 | `225>>` | 电视截图，回包带图片 URL | ✅ 可拿到 89 KB PNG（**视频层截不到，字幕/时钟可见**） |
 | `149>><keyCode>` | 模拟遥控按键（up=11/down=12/left=13/right=14/ok=15/back=16/menu=18/home=19） | ✅ 可用于盲导航 |
 | `223>>GET` | 应用列表 | ✅ 解出 12 个应用 |
@@ -118,16 +118,16 @@ TCL Q10L（MT9655，1.67-guard，2026-10-28 报告人实测）：Aerial 的 4K �
 
 ## 75T7M Pro（MT9655，Android 14）：守护开不起来（#829）
 
-诊断里 `enabled_accessibility_services = null`，`appops` 有 `ACCESS_RESTRICTED_SETTINGS: deny`（APK 是用文件装的）。先 `adb shell appops set app.orchard.tv ACCESS_RESTRICTED_SETTINGS allow` 再打开 Aerial，看守护能不能留住；留不住就和雷鸟 T966D5 一样，是固件定时清掉第三方无障碍（见 [ffalcon-t966d5.md](ffalcon-t966d5.md)）。待报告人确认。
+诊断里 `enabled_accessibility_services = null`，`appops` 有 `ACCESS_RESTRICTED_SETTINGS: deny`（APK 是用文件装的）。先 `adb shell appops set cn.bentv.launcher ACCESS_RESTRICTED_SETTINGS allow` 再打开 Aerial，看守护能不能留住；留不住就和雷鸟 T966D5 一样，是固件定时清掉第三方无障碍（见 [ffalcon-t966d5.md](ffalcon-t966d5.md)）。待报告人确认。
 
 ## 75T7L Pro（MT9655，Android 14）：standard 当默认桌面（#983）
 
 报告人的 75T7L Pro（`tcl9655_cn_an64-user 14 UTT2.240216.001 AU01`，无 root）上 standard 1.72 是默认桌面，主页键和开机都直接是 Aerial，没有 TCL 桌面闪现：
 
-- `cmd role add-role-holder android.app.role.HOME app.orchard.tv` 和 `cmd package set-home-activity` 都可用，`resolve-activity -c HOME` 解析到 `app.orchard.tv/.MainActivity`。
-- 开机进 Aerial：`settings put system boot_app_componentname app.orchard.tv/.MainActivity`。日志里 `TclBootAppPolicy: boot launcher, just use native process`，TCL 的开机钩子让位。（MT5879 上同样的设置无效，雷鸟 T966D5 上有效。）
+- `cmd role add-role-holder android.app.role.HOME cn.bentv.launcher` 和 `cmd package set-home-activity` 都可用，`resolve-activity -c HOME` 解析到 `cn.bentv.launcher/.MainActivity`。
+- 开机进 Aerial：`settings put system boot_app_componentname cn.bentv.launcher/.MainActivity`。日志里 `TclBootAppPolicy: boot launcher, just use native process`，TCL 的开机钩子让位。（MT5879 上同样的设置无效，雷鸟 T966D5 上有效。）
 - 屏保：`--ez own_screensaver true` 有效，否则 TCL 每次开机把屏保改回自带的。
-- 应用内更新原来被拒：`W/verifier: fetch signature info from :app.orchard.tv`，接着 `metaData is null,so return false`，`INSTALL_FAILED_VERIFICATION_FAILURE`。签名比的是当前默认桌面（Aerial 自己），能过，只差 `com.tcl.app.type = com.tcl.ui`（逻辑见 [tcl-mt5879-cn.md](tcl-mt5879-cn.md)「安装限制」）。下一版 standard 带上了它，待报告人确认更新能走通。
+- 应用内更新原来被拒：`W/verifier: fetch signature info from :cn.bentv.launcher`，接着 `metaData is null,so return false`，`INSTALL_FAILED_VERIFICATION_FAILURE`。签名比的是当前默认桌面（Aerial 自己），能过，只差 `com.tcl.app.type = com.tcl.ui`（逻辑见 [tcl-mt5879-cn.md](tcl-mt5879-cn.md)「安装限制」）。下一版 standard 带上了它，待报告人确认更新能走通。
 
 
 ## 855S595C Ultra（MT9655，Android 14，#1473，报告人 Agent 实测 1.94-guard）

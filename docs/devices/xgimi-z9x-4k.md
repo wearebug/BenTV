@@ -23,8 +23,8 @@
 官方 `aerial-standard.apk` 可以通过 ADB 正常安装，安装响应为 `Success`，随后执行：
 
 ```sh
-adb shell cmd package compile -m speed -f app.orchard.tv
-adb shell am start -W -n app.orchard.tv/.MainActivity
+adb shell cmd package compile -m speed -f cn.bentv.launcher
+adb shell am start -W -n cn.bentv.launcher/.MainActivity
 ```
 
 实际前台与截图均为 Aerial。已有极米语音无障碍服务 `com.xgimi.duertts/com.xgimi.duertts.MonitorService` 保留；`HomeGuardService` 出现在实际 `Bound services` 中，不能只用 Enabled 列表代替绑定验收。
@@ -38,8 +38,8 @@ adb shell am start -W -n app.orchard.tv/.MainActivity
 随后针对 Aerial 的应用 UID 设置了同一个 app-op：
 
 ```sh
-adb shell appops set --uid app.orchard.tv SYSTEM_ALERT_WINDOW allow
-adb shell appops get --uid app.orchard.tv SYSTEM_ALERT_WINDOW
+adb shell appops set --uid cn.bentv.launcher SYSTEM_ALERT_WINDOW allow
+adb shell appops get --uid cn.bentv.launcher SYSTEM_ALERT_WINDOW
 ```
 
 在这台设备的后续正常重启中，读回可能同时包含：
@@ -63,7 +63,7 @@ com.xgimi.home/com.xgimi.module.cellview.home.ui.HomeActivity
 
 保持已绑定的 Aerial 守护和 UID overlay allowance，再执行正常 `adb reboot`。观察期间没有发送启动 Aerial、Home、唤醒或权限写入命令。约 42.5 秒后观察到：
 
-- 系统报告前台为 `app.orchard.tv/.MainActivity`；
+- 系统报告前台为 `cn.bentv.launcher/.MainActivity`；
 - `Bound services` 中包含 Aerial 桌面守护；
 - UID 级 `SYSTEM_ALERT_WINDOW` 仍为 `allow`。
 
@@ -106,7 +106,7 @@ com.xgimi.xgimiframeworkui/.resolver.ResolverActivity
 
 - 没有 `android.settings.SETTINGS` 的 Activity，自检的「从别的 App 按主页键」退到桌面 App 列表时挑中了 `com.android.newsettings.mock.MockActivity`（起不来）。2026-11-12 起脚本先找 TV 的 App、跳过 mock。报告人手工从 SmartTube、文件管理等按主页键都 0.7–1.4 秒回 Aerial。
 - 信号源：`com.xgimi.tvinput` 列出 HDMI1 / HDMI2，磁贴能切（HDMI1 实测出画面）；passthrough VIEW 没有 Activity 接，`open_source` 原来直接报 `ActivityNotFoundException`，2026-11-12 起和磁贴一样退到极米设置服务的信号源页。
-- `logcat -d` 读不出来（`Logcat read failure`），要看 Aerial 的日志用控制中心「反馈问题」或 `dumpsys activity app.orchard.tv/.MainActivity`。
+- `logcat -d` 读不出来（`Logcat read failure`），要看 Aerial 的日志用控制中心「反馈问题」或 `dumpsys activity cn.bentv.launcher/.MainActivity`。
 - 重启后 `SYSTEM_ALERT_WINDOW` 变 ignore、`REQUEST_INSTALL_PACKAGES` 变 default，UID 级的 allow 也没了（和本页 Z9X 不同）；开机接管照样成功。
 - HOME 有时解析到极米的选择器 `com.xgimi.xgimiframeworkui/.resolver.ResolverActivity`，没写过首选记录，再重启又回极米桌面。
 - 亮度条调的是光机档位（`getDlpLumensLevel`，1–10 档 ×10），Boost 档只能在极米自己的亮度页进，Aerial 显示 `10+`，和当贝 X7 Max 一致。

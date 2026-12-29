@@ -39,7 +39,7 @@ TCL 手机 App 有一个「把手机里的 APK 推到电视」的功能。电视
   - 握手：第一条消息发 `159>>1>>0`，表示不加密。电视会回 `253>>1>>0`，以及一条 `159>>…` 设备信息。
   - 心跳：发 `150>>`，电视回 `150>>YES`。会话安静太久会被电视断开。
   - 安装指令：`223>>INSTALL>>包名>>名字>>下载地址>>2>>versionCode>>大小MB>>>>>>>>apkPathMd5`。来源填 `2`（本地）并带上 `apkPathMd5`，就会跳过商店查询，也跳过版本和签名检查，直接在电视右上角弹「多屏互动：正在发起应用推送，同意后将接收应用并进行安装 [拒绝] [同意]」。
-  - 回复：`223>>INSTALL>>…>>confirm_pending|denied`；同意之后会连续收到 `223>>PROGRESS>>包名>>名字>>阶段>>百分比>>…`，阶段 1 是下载中，3 是安装中，5 是装好了，2 是失败，4 是下载完但被系统校验拒绝（电视上显示「安装失败 100%」）。2026-11-02 实测：推 `aerial-standard.apk` 时校验器日志是 `verifier: fetch signature info from: com.tcl.cyberui` / `signature does not match for tcl app.orchard.tv, will not be installed!`，多屏互动收到 code=3，回 `PROGRESS>>…>>4>>2`（#1163）。所以 TCL 上只能推 guard 版；guard 版同版本覆盖照常成功。
+  - 回复：`223>>INSTALL>>…>>confirm_pending|denied`；同意之后会连续收到 `223>>PROGRESS>>包名>>名字>>阶段>>百分比>>…`，阶段 1 是下载中，3 是安装中，5 是装好了，2 是失败，4 是下载完但被系统校验拒绝（电视上显示「安装失败 100%」）。2026-11-02 实测：推 `aerial-standard.apk` 时校验器日志是 `verifier: fetch signature info from: com.tcl.cyberui` / `signature does not match for tcl cn.bentv.launcher, will not be installed!`，多屏互动收到 code=3，回 `PROGRESS>>…>>4>>2`（#1163）。所以 TCL 上只能推 guard 版；guard 版同版本覆盖照常成功。
 - 下载地址用的是 `adb reverse tcp:8765 tcp:8765` 加上 Mac 本机 `127.0.0.1` 的 HTTP 服务，电视下载的是 `http://127.0.0.1:8765/Aerial.apk`，所以不需要在局域网上开端口。
 - 用遥控器操作时：提示框出现后焦点在「拒绝」上，要先按「右」再按 OK。
 - 有 ADB 时不用人去点：提示框是多屏互动的悬浮窗，`uiautomator dump` 能看到「同意」按钮 `com.tcl.MultiScreenInteraction_TV:id/btn_positive`，对它的中心点 `input tap` 就会开始安装（2026-10-21 实测，按钮在 `[1650,240][1858,304]`）。
@@ -62,22 +62,22 @@ TCL 手机 App 有一个「把手机里的 APK 推到电视」的功能。电视
 
 ## 开机自启：TCL 的自启动管理
 
-- 冷启动后，第三方 App 的服务绑定、广播接收和进程启动，都要经过 `TclAppBootManagerImpl`（在 `/apex/com.tcl.tcore/javalib/tcl-service.jar` 里，由 `ActiveServices` 调用 `getTclAppBootManagerInjector().canBindServiceGo`）。默认会拒绝，日志里是 `ActivityManager: forbid bind service app.orchard.tv/...HomeGuardService`，所以开机后停在 TCL 桌面。
-- 放行条件是两个 TCL 自定义的 AppOps：`APP_AUTO_START`（op 100，系统拉起）和 `APP_ASSOC_START`（op 101，其他 App 关联拉起）。默认分别是 `ignore` 和 `default`。`install.sh` 用 `appops set app.orchard.tv APP_AUTO_START allow`（以及 `APP_ASSOC_START`）放行，`restore.sh` 会改回 `default`。
+- 冷启动后，第三方 App 的服务绑定、广播接收和进程启动，都要经过 `TclAppBootManagerImpl`（在 `/apex/com.tcl.tcore/javalib/tcl-service.jar` 里，由 `ActiveServices` 调用 `getTclAppBootManagerInjector().canBindServiceGo`）。默认会拒绝，日志里是 `ActivityManager: forbid bind service cn.bentv.launcher/...HomeGuardService`，所以开机后停在 TCL 桌面。
+- 放行条件是两个 TCL 自定义的 AppOps：`APP_AUTO_START`（op 100，系统拉起）和 `APP_ASSOC_START`（op 101，其他 App 关联拉起）。默认分别是 `ignore` 和 `default`。`install.sh` 用 `appops set cn.bentv.launcher APP_AUTO_START allow`（以及 `APP_ASSOC_START`）放行，`restore.sh` 会改回 `default`。
 - 2026-10-20 实测：放行后 `adb reboot`，开机约 0.5 秒通知监听就被绑定，Aerial 被拉起，守护服务接管桌面。
-- `system boot_app_mode boot_launcher` 加 `boot_app_componentname app.orchard.tv/.MainActivity`（TCL「开机进入」，`com.tcl.ttvs` 的 MMMService 管）：2026-10-20 试时重启后还是进 TCL 桌面；2026-11-03 在 1.81 测试包、当前固件上重测有效：两次 `adb reboot` 都是 13.7–14.1 秒第一个起来的就是 Aerial（在开机画面结束前），TCL 桌面没到过前台；守护在 20.8 秒还以为原桌面在前、多拉了一次（onPause 到 onResume 7 ms）。不设时对照两次：一次 13.8 秒 TCL 桌面、24 秒守护拉回（TCL 桌面露 10 秒），一次一直停在 TCL 桌面直到 5 分钟后屏保（那次开机日志被冲掉，原因没查到）。测完两项改回空值，户主自己再试也满意，1.81 起 `install.sh` 在装有 `com.tcl.ttvs` 或这项已有值的电视上设它，原值记在 `settings global aerial_boot_app_*`，`restore.sh` 改回。#1185 雷鸟鹤 6 2027（T966D5）也是这个设置。
+- `system boot_app_mode boot_launcher` 加 `boot_app_componentname cn.bentv.launcher/.MainActivity`（TCL「开机进入」，`com.tcl.ttvs` 的 MMMService 管）：2026-10-20 试时重启后还是进 TCL 桌面；2026-11-03 在 1.81 测试包、当前固件上重测有效：两次 `adb reboot` 都是 13.7–14.1 秒第一个起来的就是 Aerial（在开机画面结束前），TCL 桌面没到过前台；守护在 20.8 秒还以为原桌面在前、多拉了一次（onPause 到 onResume 7 ms）。不设时对照两次：一次 13.8 秒 TCL 桌面、24 秒守护拉回（TCL 桌面露 10 秒），一次一直停在 TCL 桌面直到 5 分钟后屏保（那次开机日志被冲掉，原因没查到）。测完两项改回空值，户主自己再试也满意，1.81 起 `install.sh` 在装有 `com.tcl.ttvs` 或这项已有值的电视上设它，原值记在 `settings global aerial_boot_app_*`，`restore.sh` 改回。#1185 雷鸟鹤 6 2027（T966D5）也是这个设置。
 - **提供电视输入的包整个放行**（#1772，2026-11-25 读 `tcl-service.jar` 并实测）：`TclAppBootConfigManager.getTvInputList()` 在开机时（和 `PACKAGE_ADDED` 时）查所有 `android.media.tv.TvInputService`、权限是 `BIND_TV_INPUT` 的服务，把它们的**包名**加进 `inServiceWhiteList`。`canStartServiceGo` / `canBindServiceGo` / `canRestartServiceGo` 在自动管理（默认开）下先查这张表，命中就放行（原因码 20），排在 `APP_AUTO_START` 检查之前；广播（`canReceiverGo`）不查这张表。思路来自 couch-tv 的 `TclPlaceholderInput`（他们自己写着没在真机验证过）。对照实验，都是 `APP_AUTO_START=ignore`、清空上面的开机进入两项、`adb reboot`：
   - 2.19-guard：`forbid bind service` 拦下 `HomeGuardService`、`RevivalListener`、`RevivalSyncService`，一直停在 TCL 桌面、守护没绑定。
   - 同一份代码加一个空的 `TvInputService`（不建会话，`<tv-input/>` 空配置，patch 在本机 `local/issue-1772/`）：两次重启都没有 Aerial 的 `forbid`，`dumpsys tv_input` 里有这个输入，TCL 桌面 55.5 s 起来，58.1 s 守护进程被拉起，06.8 s 守护把 Aerial 拉到前台（约 10 秒露 TCL 桌面，和放行 `APP_AUTO_START` 时一样）。Aerial 自己的信号源仍是原来 7 个（`frameworkSources` 只要直通输入或系统的调谐器，空输入被过滤）。
   - 只在这台安卓 11 的 MT5879 固件上读过代码。T966D5（安卓 14，每次开机把 `AUTO_START` 改回 ignore）、tcl_m7642（安卓 9）上有没有这张表不知道；没试真断电冷启动；TCL 自己的信号源面板会不会多出一项没看。没有进代码。
-- **升级不会清掉开机进入和自启**（#1781，2026-11-26）：多屏互动推送升级（166→167）和 App 内 session 安装（`self_compile`，installer 变成 app.orchard.tv）前后，`boot_app_mode` / `boot_app_componentname` 和 `APP_AUTO_START` / `APP_ASSOC_START` 都没变。85Q10K 报告人升级 2.18 后开机又闪 TCL 桌面，原因待查。
+- **升级不会清掉开机进入和自启**（#1781，2026-11-26）：多屏互动推送升级（166→167）和 App 内 session 安装（`self_compile`，installer 变成 cn.bentv.launcher）前后，`boot_app_mode` / `boot_app_componentname` 和 `APP_AUTO_START` / `APP_ASSOC_START` 都没变。85Q10K 报告人升级 2.18 后开机又闪 TCL 桌面，原因待查。
 - 雷鸟鹤 6（tcl_m7642，安卓 9，#1234）上同样的两项设了没用：开机仍先出 TCL 桌面约 5 秒，等用户解锁、守护绑定后才切到 Aerial。这台 `adb reboot` 等于关机，要手动开机。
 - TCL 开机时有可能把 `screensaver_components` 写回「艺术画报」（实测出现过一次）。所以 `install.sh` 接管屏保时，会通过 ConfigReceiver 发送 `own_screensaver=true`，之后 Aerial 每次启动都会检查，被改回去就再改成 Aerial（`GuardSetup.keepScreensaver`）。
 
 ## HOME 与守护
 
 - 和小米一样，靠桌面守护接管。待机唤醒后会自动回到 Aerial（实测）。
-- 同样是 cyberui、多屏互动装 guard 版的 TCL tc8000_ay30a2（Amlogic，Android 11）：守护运行时，遥控器关机后再也唤不醒，只能拔电；关掉守护就正常（#371，报告人做了对照实验）。怀疑是守护的按键过滤让唤醒的电源键经过了 Aerial 的进程。1.41 起屏幕关闭时不过滤按键，亮屏后再开，等报告人复测。1.43 复测仍唤不醒，关掉应用冻结也一样（#371），同型号刷回 V472 固件正常、V745 才有（#132）。1.44 加了可选的「待机时守护退出」：`adb shell am broadcast -a app.orchard.tv.CONFIG -n app.orchard.tv/.guard.ConfigReceiver --ez guard_off_in_standby true`。息屏时守护用 `disableSelf()` 把自己移出无障碍列表（Android 7 以下改写设置），亮屏时由挂在进程上的接收器加回，加回后照常检查前台、拉回原桌面；进程在待机中被杀时，下一次启动（通知监听重绑、同步）发现还在息屏就只挂接收器，不提前加回。我们的 MT5879 上实测：按待机后 0.5 秒内守护已移出、walleve 两个服务保留；遥控器唤醒后守护加回、walleve 仍在、前台是 Aerial（2026-10-24，测完把选项关回去了）。
+- 同样是 cyberui、多屏互动装 guard 版的 TCL tc8000_ay30a2（Amlogic，Android 11）：守护运行时，遥控器关机后再也唤不醒，只能拔电；关掉守护就正常（#371，报告人做了对照实验）。怀疑是守护的按键过滤让唤醒的电源键经过了 Aerial 的进程。1.41 起屏幕关闭时不过滤按键，亮屏后再开，等报告人复测。1.43 复测仍唤不醒，关掉应用冻结也一样（#371），同型号刷回 V472 固件正常、V745 才有（#132）。1.44 加了可选的「待机时守护退出」：`adb shell am broadcast -a cn.bentv.launcher.CONFIG -n cn.bentv.launcher/.guard.ConfigReceiver --ez guard_off_in_standby true`。息屏时守护用 `disableSelf()` 把自己移出无障碍列表（Android 7 以下改写设置），亮屏时由挂在进程上的接收器加回，加回后照常检查前台、拉回原桌面；进程在待机中被杀时，下一次启动（通知监听重绑、同步）发现还在息屏就只挂接收器，不提前加回。我们的 MT5879 上实测：按待机后 0.5 秒内守护已移出、walleve 两个服务保留；遥控器唤醒后守护加回、walleve 仍在、前台是 Aerial（2026-10-24，测完把选项关回去了）。
 - **升级 App 后，守护服务处于「已启用但没绑定」状态**。`GuardSetup.rebindIfStalled` 会先移除、1.5 秒后再加回，触发重新绑定（两次写入挨得太近会被系统合并，不起作用）。
 - TCL 自己有两个无障碍服务（`com.tcl.walleve`，「小T助手」），改 `enabled_accessibility_services` 时一定要保留。
 - **长按主页键**（#1354，2026-11-07 在这台上复现并验证）：TCL 的后台管理 `com.tcl.cyberui/.taskmanager.view.TaskManagerActivity` 不导出，系统长按时由 `TclPhoneWindowManager.launchAllAppsActionForAll` 发广播 `com.tcl.action.OPEN_GLOBAL_HISTORY` 给 cyberui 导出、无权限的 `com.tcl.global.history.receiver.GlobalHistoryReceiver`，它再打开后台管理。守护过滤主页键时长按原来走 `GLOBAL_ACTION_RECENTS`，在这台上什么都不出；现在按住主页键（长按超时后）发同一个广播。`hid` 造的 USB 遥控器按住 1.5 秒：从 Aerial 和 AIDA64 都打开后台管理，再短按回 Aerial。注意 shell 的 `input keyevent` 不经过守护的按键过滤，用它测会得到误导的结果。
@@ -109,7 +109,7 @@ TCL 手机 App 有一个「把手机里的 APK 推到电视」的功能。电视
 ## 屏保
 
 - 使用 Android 标准 Dream，空闲 `screen_off_timeout`（120000 = 2 分钟）后启动。原组件是 `com.tcl.appreciate.art/.service.screensaver.ScreenSaverBootService`（「艺术画报」，带 VIP 会员推销）。
-- `install.sh` 会把 `secure screensaver_components` 换成 `app.orchard.tv/app.orchard.tv.dream.AerialDream`；`restore.sh` 会换回 `screensaver_default_component`。
+- `install.sh` 会把 `secure screensaver_components` 换成 `cn.bentv.launcher/cn.bentv.launcher.dream.AerialDream`；`restore.sh` 会换回 `screensaver_default_component`。
 - 手动测试：`adb shell am start -n com.android.systemui/.Somnambulator`。
 - 1.14 及以前，按键结束屏保时 Aerial 会崩溃：Android 11 起屏保跑在 Activity 里，窗口先被移除（生命周期变成 DESTROYED），然后才调用 `onDreamingStopped`，往回设成 CREATED 会抛异常。崩溃后无障碍服务处于「已启用但没绑定」，守护失效，按 HOME 就进了 TCL 桌面。1.15 修复了崩溃，并在复活时也检查一次「已启用但没绑定」。
 - 遥控器按一下可能到达两次（户主反馈：从屏保按「下」唤醒后焦点跟着进了 App 列表，小米蓝牙遥控器没有），唤醒后 400ms 内的按键都当作唤醒（2026-10-23）。

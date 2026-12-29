@@ -4,7 +4,8 @@
 
 # BenTV
 
-> **BenTV** 是 [aerial-tv](https://github.com/pengchujin/aerial-tv) 的本地 fork，基于上游 `e771a192`（2.38 / versionCode 202）。下面仍是上游 Aerial 的文档、安装脚本与下载链接，尚未按 BenTV 改写；应用内更新也仍指向上游发布源。
+> **BenTV 是基于 [Aerial](https://github.com/pengchujin/aerial-tv)（aerial-tv）修改的开源项目。** 原项目由 [pengchujin](https://github.com/pengchujin) 开发，采用 MIT 许可。
+> 本仓库是独立的派生版本：应用包名改为 `cn.bentv.launcher`（Lite 为 `cn.bentv.launcher.lite`），代码主体来自 Aerial 2.38（`e771a192`）。下文的功能说明、安装脚本与下载链接大部分仍沿用上游 Aerial 的内容，尚未逐处按 BenTV 改写。
 
 **给国产电视的一块干净桌面。**
 
@@ -104,7 +105,7 @@ adb connect 192.168.1.20:39201   # 无线调试主页面上的另一组 IP:端�
 - 按主页键后的 adb shell "dumpsys window | grep mCurrentFocus"
 ```
 
-手机上的豆包、网页版聊天只会把步骤告诉你，不会执行；要用能跑命令的电脑版 / 工作版（豆包电脑版或豆包工作版、WorkBuddy、千问电脑版、Trae、Claude Code、Codex 等）。Agent 说装好了，看它贴出的 `mCurrentFocus` 输出里有没有 `app.orchard.tv`。
+手机上的豆包、网页版聊天只会把步骤告诉你，不会执行；要用能跑命令的电脑版 / 工作版（豆包电脑版或豆包工作版、WorkBuddy、千问电脑版、Trae、Claude Code、Codex 等）。Agent 说装好了，看它贴出的 `mCurrentFocus` 输出里有没有 `cn.bentv.launcher`。
 
 **没有电脑**：有用户用手机上的甲壳虫 ADB 助手、超级小爱装成功过，本仓库没有逐一实测。步骤和上面的 Windows 步骤一样，装好后建议再用电脑跑一遍验收。
 
@@ -124,11 +125,11 @@ curl -fsSL https://aerial.qust.me/install.sh | KEEP_ADB=1 TV=192.168.1.20 bash
 ```bash
 adb connect 192.168.1.20:5555
 adb install -r aerial-standard.apk
-adb shell pm grant app.orchard.tv android.permission.WRITE_SECURE_SETTINGS
-adb shell cmd notification allow_listener app.orchard.tv/app.orchard.tv.guard.RevivalListener
-adb shell appops set app.orchard.tv SYSTEM_ALERT_WINDOW allow
-adb shell am start -n app.orchard.tv/.MainActivity
-adb shell cmd package compile -m speed -f app.orchard.tv
+adb shell pm grant cn.bentv.launcher android.permission.WRITE_SECURE_SETTINGS
+adb shell cmd notification allow_listener cn.bentv.launcher/cn.bentv.launcher.guard.RevivalListener
+adb shell appops set cn.bentv.launcher SYSTEM_ALERT_WINDOW allow
+adb shell am start -n cn.bentv.launcher/.MainActivity
+adb shell cmd package compile -m speed -f cn.bentv.launcher
 ```
 
 最后一条让 Aerial 在电视上更流畅：等 Aerial 显示出来、过 5 秒再运行，要几十秒。不运行的话，Aerial 要等到下次从控制中心升级时才会编译。
@@ -151,7 +152,7 @@ Windows 用 Agent 装，或照[安装说明](site/agent.md)里的 Windows 步骤
 
 ### Android 4.0–4.4 老电视：Aerial Lite（测试版）
 
-Android 4.0–4.4 的老电视、老盒子装不了完整版（界面框架最低要 Android 5.0），所以有一个单独的 **Aerial Lite**：包名 `app.orchard.tv.lite`，外观和完整版一样。
+Android 4.0–4.4 的老电视、老盒子装不了完整版（界面框架最低要 Android 5.0），所以有一个单独的 **Aerial Lite**：包名 `cn.bentv.launcher.lite`，外观和完整版一样。
 
 > **Lite 现在是第一版（1.0），属于测试版。** 只在 Android 4.0.4 / 4.4.4 虚拟机，以及小米、TCL 的新电视上测过，还没在真实的 4.x 电视上用过，可能有不少小问题。**只适配 Android 4.0–4.4**；Android 5.0 及以上请用上面的完整版。遇到问题请用[机型适配模板](https://github.com/pengchujin/aerial-tv/issues/new?template=device.yml)反馈，标题写上 Lite。
 
@@ -166,8 +167,8 @@ curl -fsSL https://aerial.qust.me/install.sh | TV=192.168.1.20 bash -s lite
 ```bash
 adb connect 192.168.1.20:5555
 adb install -r aerial-lite.apk
-adb shell pm grant app.orchard.tv.lite android.permission.WRITE_SECURE_SETTINGS   # 调亮度用；Android 4.0 会报错，可以忽略
-adb shell am start -n app.orchard.tv.lite/.HomeActivity
+adb shell pm grant cn.bentv.launcher.lite android.permission.WRITE_SECURE_SETTINGS   # 调亮度用；Android 4.0 会报错，可以忽略
+adb shell am start -n cn.bentv.launcher.lite/.HomeActivity
 ```
 
 **U 盘**：把 `aerial-lite.apk` 拷进 U 盘，用电视的文件管理器打开安装。
@@ -176,7 +177,7 @@ adb shell am start -n app.orchard.tv.lite/.HomeActivity
 
 **和完整版的区别**：没有桌面守护（无障碍接管），开机和主页键全靠系统的默认桌面；没有航拍壁纸、「我的视频」壁纸、信号源磁贴（4.x 没有电视输入框架，信号源按钮打开电视自己的信号源面板）、应用内升级（升级就是再装一次，设置保留）。航拍屏保、照片和每日一图、时钟、文件夹、长按菜单、控制中心、个性化、手机配置页都有。详细说明见 [docs/LITE.md](docs/LITE.md)。
 
-**还原**：电视上 设置 → 应用 → Aerial Lite → 清除默认设置，再按主页键选原来的桌面；或者直接卸载：`adb uninstall app.orchard.tv.lite`（一行命令的 `bash -s restore --uninstall` 也会卸载它）。
+**还原**：电视上 设置 → 应用 → Aerial Lite → 清除默认设置，再按主页键选原来的桌面；或者直接卸载：`adb uninstall cn.bentv.launcher.lite`（一行命令的 `bash -s restore --uninstall` 也会卸载它）。
 
 ### 还原
 
@@ -242,7 +243,7 @@ curl -fsSL https://aerial.qust.me/install.sh | TV=192.168.1.20 bash -s restore
 | TCL | Smart TV Pro（BeyondTV4，R51MT02） | Android 11 | ✅ 2.23 起信号源磁贴切到对应的口（固件读 `targetSource`），主页键回 Aerial（[#1878](https://github.com/pengchujin/aerial-tv/issues/1878)） |
 | TCL | Smart TV Pro（T966D5） | Android 14 | ✅ guard 版（多屏互动安装）：重启后开机第 1 秒起就是 Aerial，主页键回 Aerial，HDMI 1–4 磁贴对应正确，待机唤醒回 Aerial（[#2050](https://github.com/pengchujin/aerial-tv/issues/2050)） |
 | TCL | 65P8L（Google TV） | Android 14 | ✅ standard 版，开机直达、主页键、待机、信号源、屏保都正常；报告人停用了原桌面，我们不建议这样做（[#2066](https://github.com/pengchujin/aerial-tv/issues/2066)） |
-| TCL | 65V6EA（ak30a5，Amlogic T5） | Android 9 | ✅ guard 版；安全管家里的自启动重启后失效，用 `appops set app.orchard.tv APP_AUTO_START allow`、`APP_ASSOC_START allow` 再 `cmd appops write-settings` 后，开机 2–3 秒切回 Aerial（[#2070](https://github.com/pengchujin/aerial-tv/issues/2070)） |
+| TCL | 65V6EA（ak30a5，Amlogic T5） | Android 9 | ✅ guard 版；安全管家里的自启动重启后失效，用 `appops set cn.bentv.launcher APP_AUTO_START allow`、`APP_ASSOC_START allow` 再 `cmd appops write-settings` 后，开机 2–3 秒切回 Aerial（[#2070](https://github.com/pengchujin/aerial-tv/issues/2070)） |
 | 雷鸟 | 55S595C Ultra、鹤 6 2025 Ultra | Android 11+ | ❌ 无线调试连不上时能装、接管不了主页键（[笔记](docs/devices/tcl-mt9655-cn.md)） |
 | 雷鸟 | 855S595C Ultra（MT9655，固件 V8-0015T11） | Android 14 | ✅ 用 USB A 对 A 线授权 ADB（C 对 A 线不行），多屏互动装 guard 版，主页键和开机都进 Aerial；重启后要重新接线 `adb tcpip 5555`（[#1473](https://github.com/pengchujin/aerial-tv/issues/1473)） |
 | 索尼 | A80J 国行、BRAVIA VH1 | Android 10 / 12 | ✅ |
@@ -380,6 +381,15 @@ BUILD=1 KEEP_ADB=1 TV=<电视IP> tools/install.sh
 ```
 
 代码结构见 [ARCHITECTURE.md](docs/ARCHITECTURE.md)，现状和规则见 [HANDOFF.md](docs/HANDOFF.md)，各机型笔记在 [docs/devices/](docs/devices/)。
+
+## 关于 BenTV
+
+BenTV 基于 [Aerial](https://github.com/pengchujin/aerial-tv) 修改而来。原项目是一个 tvOS 风格的 Android TV 桌面，作者 [pengchujin](https://github.com/pengchujin)，以 MIT 许可开源。本仓库保留了上游的提交历史，并按 MIT 许可的要求保留原始版权声明（见 [LICENSE](LICENSE)）；上游保留为 `upstream` 远端，便于合并原项目的更新。
+
+相对上游已做的改动：
+
+- 应用名改为 BenTV / BenTV Lite，包名改为 `cn.bentv.launcher` / `cn.bentv.launcher.lite`，可与原版 Aerial 同时安装。
+- 其余功能文案、文档与脚本仍在逐步按 BenTV 调整。
 
 ## 许可
 

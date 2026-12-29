@@ -56,6 +56,6 @@ EUI 5.0.1 的框架在处理 HOME 时会强杀非厂商桌面，守护（HomeGua
 Aerial 拉回来，机制与强杀表现见 [letv-x3-65.md](letv-x3-65.md)
 的“为什么接管不稳定”一节（同代同固件版本）。无障碍绑定与使用情况访问要手动开：
 
-    settings put secure enabled_accessibility_services app.orchard.tv/app.orchard.tv.guard.HomeGuardService
+    settings put secure enabled_accessibility_services cn.bentv.launcher/cn.bentv.launcher.guard.HomeGuardService
     settings put secure accessibility_enabled 1
-    appops set --user 0 app.orchard.tv android:get_usage_stats allow
+    appops set --user 0 cn.bentv.launcher android:get_usage_stats allow

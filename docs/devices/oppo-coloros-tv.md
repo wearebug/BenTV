@@ -43,7 +43,7 @@ INSTALL_FAILED_DUPLICATE_PERMISSION: App installation is banned, because of laun
 
 1. **广播权限** `<新包名>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
    不改的话，一打开就闪退，报 `Permission … is required`。
-2. **ContentProvider** `app.orchard.tv.androidx-startup`（AndroidX 启动组件）。
+2. **ContentProvider** `cn.bentv.launcher.androidx-startup`（AndroidX 启动组件）。
    不改的话，官方包和 `guard` 版会装不进来，报
    `INSTALL_FAILED_CONFLICTING_PROVIDER … is already used by …`。
 
@@ -52,7 +52,7 @@ INSTALL_FAILED_DUPLICATE_PERMISSION: App installation is banned, because of laun
 ## 不要停用原桌面（#862）
 
 另一台 K9（`OPPOCNM632`，ColorOS TV 2.4 / Android 9，m7642，2026-10-29 报告人实测）**原桌面 `com.heytap.tv.launcher` 保持启用**也能开机直进 Aerial：改包名、在 HOME 里加下面的 `MODERN_HOME` 标记，然后
-`cmd package set-home-activity com.oneplus.tv.launcher2/app.orchard.tv.MainActivity`，`resolve-activity` 显示 `isDefault=true`。
+`cmd package set-home-activity com.oneplus.tv.launcher2/cn.bentv.launcher.MainActivity`，`resolve-activity` 显示 `isDefault=true`。
 
 - 停用原桌面后，如果第三方桌面没被系统认可，系统只剩 FallbackHome，会一直停在开机动画（系统其实已经起来了，`adb` 还能连）。所以先 `cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.HOME -c com.heytap.tv.launcher.category.MODERN_HOME` 确认 Aerial 在里面，再设默认桌面；原桌面一直留着当兜底。
 - 想退回原桌面：`adb shell cmd package set-home-activity com.heytap.tv.launcher/com.oneplus.tv.launcher2.HomeLauncher`（`...modern.ModernLauncher` 不能当桌面）。
@@ -76,8 +76,8 @@ OPPO 开机时只认带 `com.heytap.tv.launcher.category.MODERN_HOME` 的桌面�
 adb shell pm grant com.oneplus.tv.launcher2 android.permission.WRITE_SECURE_SETTINGS
 adb shell appops set com.oneplus.tv.launcher2 SYSTEM_ALERT_WINDOW allow
 adb shell appops set com.oneplus.tv.launcher2 WRITE_SETTINGS allow
-adb shell cmd notification allow_listener com.oneplus.tv.launcher2/app.orchard.tv.guard.RevivalListener
-adb shell cmd package set-home-activity com.oneplus.tv.launcher2/app.orchard.tv.MainActivity
+adb shell cmd notification allow_listener com.oneplus.tv.launcher2/cn.bentv.launcher.guard.RevivalListener
+adb shell cmd package set-home-activity com.oneplus.tv.launcher2/cn.bentv.launcher.MainActivity
 ```
 
 无障碍里的「Aerial 桌面守护」由 Aerial 自己打开（依赖上面的 `WRITE_SECURE_SETTINGS`）。
@@ -90,7 +90,7 @@ adb shell dumpsys package com.oneplus.tv.launcher2 | grep -E 'versionName|lastUp
 adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
 ```
 
-第二行应该返回 `com.oneplus.tv.launcher2/app.orchard.tv.MainActivity`。
+第二行应该返回 `com.oneplus.tv.launcher2/cn.bentv.launcher.MainActivity`。
 
 ## 开机时的两个老问题（1.47 起已修）
 
@@ -141,7 +141,7 @@ adb install -r -g Aerial-<版本>-oppo.apk
   手动打开一次就恢复。最简单的修法是重启电视；不想重启就执行
   `adb shell am force-stop com.oneplus.tv.launcher2`，通知监听会把它拉回来，守护也会重新连上。
 - 装第二个「桌面」应用会清掉默认桌面的选择。装完把默认桌面指回 Aerial：
-  `adb shell cmd package set-home-activity com.oneplus.tv.launcher2/app.orchard.tv.MainActivity`。
+  `adb shell cmd package set-home-activity com.oneplus.tv.launcher2/cn.bentv.launcher.MainActivity`。
   这台机器的设置里也有「设置主屏幕」一项，可以当开关用。
 
 ## 「原桌面」误开工厂模式（#1028，OPPOCNM632，m7332）

@@ -10,12 +10,12 @@ plugins {
 }
 
 android {
-    namespace = "app.orchard.tv.lite"
+    namespace = "cn.bentv.launcher.lite"
     compileSdk = 36
 
     defaultConfig {
         // Its own package: the 4.x TVs never get the full app, and the two update separately.
-        applicationId = "app.orchard.tv.lite"
+        applicationId = "cn.bentv.launcher.lite"
         // Android 4.0.
         minSdk = 14
         targetSdk = 34
@@ -82,30 +82,30 @@ val copyAerials by tasks.registering(Copy::class) {
 }
 val sharedSources = layout.buildDirectory.dir("generated/shared")
 val copySources by tasks.registering(Copy::class) {
-    from(rootProject.file("app/src/main/java/app/orchard/tv/ui/theme/GlyphPaths.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/apps/TileRecipes.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/weather/Cities.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/apps/LayoutStore.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/apps/AppNames.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/apps/CustomIcons.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/wallpaper/ScreensaverVideos.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/wallpaper/DailyIndex.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/wallpaper/PhotoUpload.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/system/MitvPanel.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/system/JamdeoBinder.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/system/VidaaBacklight.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/system/VendorBacklight.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/system/DeviceProfile.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/system/OutputDevice.kt"))
-    from(rootProject.file("app/src/main/java/app/orchard/tv/system/HomeReturn.kt"))
-    into(sharedSources.map { it.dir("app/orchard/tv/lite") })
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/ui/theme/GlyphPaths.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/apps/TileRecipes.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/weather/Cities.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/apps/LayoutStore.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/apps/AppNames.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/apps/CustomIcons.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/wallpaper/ScreensaverVideos.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/wallpaper/DailyIndex.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/wallpaper/PhotoUpload.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/system/MitvPanel.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/system/JamdeoBinder.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/system/VidaaBacklight.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/system/VendorBacklight.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/system/DeviceProfile.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/system/OutputDevice.kt"))
+    from(rootProject.file("app/src/main/java/cn/bentv/launcher/system/HomeReturn.kt"))
+    into(sharedSources.map { it.dir("cn/bentv/launcher/lite") })
     // Into Lite's package; Compose's state and AndroidX's prefs.edit {} come from Lite's Shims.kt.
     filter { line ->
         when {
             line.startsWith("import androidx.compose.runtime.") || line == "import androidx.core.content.edit" -> ""
-            line.startsWith("import app.orchard.tv.") -> ""
-            else -> line.replace(Regex("^package app\\.orchard\\.tv(\\.[a-z.]+)?$"), "package app.orchard.tv.lite")
-                .replace("app.orchard.tv.ui.theme.Glyph", "app.orchard.tv.lite.Glyph")
+            line.startsWith("import cn.bentv.launcher.") -> ""
+            else -> line.replace(Regex("^package cn\\.bentv\\.launcher(\\.[a-z.]+)?$"), "package cn.bentv.launcher.lite")
+                .replace("cn.bentv.launcher.ui.theme.Glyph", "cn.bentv.launcher.lite.Glyph")
         }
     }
 }

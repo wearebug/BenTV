@@ -28,7 +28,7 @@
 
 ### 默认桌面
 
-- Android 8 没有 `cmd role`（报 `Can't find service: role`），只能用 `cmd package set-home-activity --user 0 app.orchard.tv/.MainActivity`：返回 `Success`，**当次开机有效**。
+- Android 8 没有 `cmd role`（报 `Can't find service: role`），只能用 `cmd package set-home-activity --user 0 cn.bentv.launcher/.MainActivity`：返回 `Success`，**当次开机有效**。
 - **每次开机固件都会把 `com.xgimi.home/...HomeActivity` 重新写成首选桌面**：`dumpsys package` 的 `Preferred Activities User 0` 里，Aerial 是 `mAlways=false`，极米是 `mAlways=true`。开机能看到 Aerial，靠的是 Aerial 自己启动后守护把它拉到前台，不是默认桌面。
 - 不带 `-c android.intent.category.DEFAULT` 的 `resolve-activity` 会返回 `android/com.android.internal.app.ResolverActivity`：极米的 `com.android.newsettings/.FallbackHome` 只声明 HOME、没有 DEFAULT，查询集合变成三个。带 DEFAULT 的查询才是真实结果，系统按 Home 键时也用 DEFAULT 集合。
 - 守护被杀、首选桌面又被改回极米时，Home 键会停在极米桌面：重跑一次 `set-home-activity`，或从应用列表打开一次 Aerial 即可恢复。
@@ -36,8 +36,8 @@
 
 ### 后台清理与守护
 
-- 切到别的 App 后，Aerial 进程约 **15–45 秒**被整进程杀掉（`dumpsys activity services` 里的 `HomeGuardService` ServiceRecord 消失）。此时守护仍是无障碍服务、进程 `adj=100`；Doze 白名单、`am set-inactive app.orchard.tv false`、`appops set app.orchard.tv 63 allow`（`RUN_IN_BACKGROUND`）都加上也一样。
-- 杀进程后 `settings get secure enabled_accessibility_services` 里**仍然有守护**，但系统不会重新绑定；`RevivalSync` 只调用 `GuardSetup.ensureEnabled()`，它看到设置里已有此项就返回 `false`，于是不会走到 `rebindIfStalled()`。结果：设置里有、`dumpsys activity services` 里没有 `ServiceRecord`，`pidof app.orchard.tv` 只剩一个空的缓存进程。这是本项目可以改进的一处：守护被固件停掉、设置仍在时不会重绑。**main 上已改（#1326，下个版本）**：同步框架那条路看到「设置里有、没绑定」也会重绑，每分钟最多一次；没在这台上验证。
+- 切到别的 App 后，Aerial 进程约 **15–45 秒**被整进程杀掉（`dumpsys activity services` 里的 `HomeGuardService` ServiceRecord 消失）。此时守护仍是无障碍服务、进程 `adj=100`；Doze 白名单、`am set-inactive cn.bentv.launcher false`、`appops set cn.bentv.launcher 63 allow`（`RUN_IN_BACKGROUND`）都加上也一样。
+- 杀进程后 `settings get secure enabled_accessibility_services` 里**仍然有守护**，但系统不会重新绑定；`RevivalSync` 只调用 `GuardSetup.ensureEnabled()`，它看到设置里已有此项就返回 `false`，于是不会走到 `rebindIfStalled()`。结果：设置里有、`dumpsys activity services` 里没有 `ServiceRecord`，`pidof cn.bentv.launcher` 只剩一个空的缓存进程。这是本项目可以改进的一处：守护被固件停掉、设置仍在时不会重绑。**main 上已改（#1326，下个版本）**：同步框架那条路看到「设置里有、没绑定」也会重绑，每分钟最多一次；没在这台上验证。
 - `ro.config.low_ram=true` 上第三方通知监听不会真正绑定（`dumpsys notification` 的 `Live notification listeners (0)`）；同步复活只在系统设置被写入时触发，极米的清理不写设置，也指望不上。
 - 结果：只有 Aerial 刚被打开、守护还活着的那段时间 Home 键有效。
 
@@ -50,7 +50,7 @@
 ### 安装时遇到的两处 Android 8 差异
 
 - `cmd notification allow_listener ...` 报 `No shell command implementation.`：改用 `settings get/put secure enabled_notification_listeners`，原有的监听项要保留。
-- `cmd package compile -m speed -f app.orchard.tv` 报 `java.lang.RuntimeException: Can't create handler inside thread that has not called Looper.prepare()`（Android 8 的 `PackageDexOptimizer$ForcedUpdatePackageDexOptimizer`）；去掉 `-f` 重跑返回 `Success`，`dumpsys package dexopt` 仍是 `compilation_filter=speed`。
+- `cmd package compile -m speed -f cn.bentv.launcher` 报 `java.lang.RuntimeException: Can't create handler inside thread that has not called Looper.prepare()`（Android 8 的 `PackageDexOptimizer$ForcedUpdatePackageDexOptimizer`）；去掉 `-f` 重跑返回 `Success`，`dumpsys package dexopt` 仍是 `compilation_filter=speed`。
 
 ### 对应办法
 

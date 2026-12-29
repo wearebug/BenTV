@@ -4,7 +4,8 @@
 
 # BenTV
 
-> **BenTV** is a local fork of [aerial-tv](https://github.com/pengchujin/aerial-tv), based on upstream `e771a192` (2.38 / versionCode 202). Everything below is still upstream Aerial's documentation, install scripts and download links, not yet rewritten for BenTV; in-app updates still point at the upstream release channel.
+> **BenTV is a modified version of [Aerial](https://github.com/pengchujin/aerial-tv) (aerial-tv).** The original project is by [pengchujin](https://github.com/pengchujin) and released under the MIT license.
+> This repository is an independent derivative: the application package is now `cn.bentv.launcher` (Lite: `cn.bentv.launcher.lite`), and the code is based on Aerial 2.38 (`e771a192`). Most of the feature text, install scripts and download links below still come from upstream Aerial and have not been rewritten for BenTV yet.
 
 **A calm home screen for Android TV.**
 
@@ -106,7 +107,7 @@ At the end, paste the raw output of these commands from the "Check" section, not
 - adb shell "dumpsys window | grep mCurrentFocus" after pressing Home
 ```
 
-Phone apps and web chats, including Doubao on a phone, only tell you the steps; they can't run anything. Use a desktop build that can (Doubao for desktop or Doubao Work, WorkBuddy, Qwen for desktop, Trae, Claude Code, Codex…). When the agent says it's done, check that the `mCurrentFocus` output it pastes includes `app.orchard.tv`.
+Phone apps and web chats, including Doubao on a phone, only tell you the steps; they can't run anything. Use a desktop build that can (Doubao for desktop or Doubao Work, WorkBuddy, Qwen for desktop, Trae, Claude Code, Codex…). When the agent says it's done, check that the `mCurrentFocus` output it pastes includes `cn.bentv.launcher`.
 
 **USB drive (no computer)**: copy an APK to a USB drive and open it with the TV's file manager.
 
@@ -136,11 +137,11 @@ On a TV that only offers Wireless debugging (step 1), `export ADB_PAIR=<pairing-
 ```bash
 adb connect 192.168.1.20:5555
 adb install -r aerial-standard.apk
-adb shell pm grant app.orchard.tv android.permission.WRITE_SECURE_SETTINGS
-adb shell cmd notification allow_listener app.orchard.tv/app.orchard.tv.guard.RevivalListener
-adb shell appops set app.orchard.tv SYSTEM_ALERT_WINDOW allow
-adb shell am start -n app.orchard.tv/.MainActivity
-adb shell cmd package compile -m speed -f app.orchard.tv
+adb shell pm grant cn.bentv.launcher android.permission.WRITE_SECURE_SETTINGS
+adb shell cmd notification allow_listener cn.bentv.launcher/cn.bentv.launcher.guard.RevivalListener
+adb shell appops set cn.bentv.launcher SYSTEM_ALERT_WINDOW allow
+adb shell am start -n cn.bentv.launcher/.MainActivity
+adb shell cmd package compile -m speed -f cn.bentv.launcher
 ```
 
 The last line makes Aerial smoother on the TV: run it about 5 seconds after Aerial shows, and it takes some tens of seconds. Without it, Aerial is only compiled at its next update from Control Center.
@@ -153,7 +154,7 @@ On Windows, use an agent, or follow the Windows steps in the [install guide](sit
 
 ### Android 4.0–4.4: Aerial Lite (beta)
 
-TVs and boxes on Android 4.0–4.4 cannot run the full app (its UI framework needs Android 5.0), so there is a separate **Aerial Lite**: package `app.orchard.tv.lite`, looking the same as the full app.
+TVs and boxes on Android 4.0–4.4 cannot run the full app (its UI framework needs Android 5.0), so there is a separate **Aerial Lite**: package `cn.bentv.launcher.lite`, looking the same as the full app.
 
 > **Lite is at its first release (1.0), a beta.** It was tested on Android 4.0.4 / 4.4.4 emulators and on newer Xiaomi and TCL TVs, not yet on a real 4.x TV, and may still have many small problems. **It is for Android 4.0–4.4 only**; on Android 5.0 and later use the full app above. Report problems with the [device support form](https://github.com/pengchujin/aerial-tv/issues/new?template=device.yml), with Lite in the title.
 
@@ -168,8 +169,8 @@ curl -fsSL https://aerial.qust.me/install.sh | TV=192.168.1.20 bash -s lite
 ```bash
 adb connect 192.168.1.20:5555
 adb install -r aerial-lite.apk
-adb shell pm grant app.orchard.tv.lite android.permission.WRITE_SECURE_SETTINGS   # for brightness; Android 4.0 refuses it, which is fine
-adb shell am start -n app.orchard.tv.lite/.HomeActivity
+adb shell pm grant cn.bentv.launcher.lite android.permission.WRITE_SECURE_SETTINGS   # for brightness; Android 4.0 refuses it, which is fine
+adb shell am start -n cn.bentv.launcher.lite/.HomeActivity
 ```
 
 **USB drive**: copy `aerial-lite.apk` to a drive and open it with the TV's file manager.
@@ -178,7 +179,7 @@ adb shell am start -n app.orchard.tv.lite/.HomeActivity
 
 **Differences from the full app**: no Home Guard (accessibility takeover), so Home and boot depend on Android's default home; no aerial wallpaper, My Videos wallpaper, input tiles (4.x has no TV input framework; the Inputs button opens the TV's own input panel) or in-app updates (update by installing again; settings are kept). The aerial screensaver, photos and the daily picture, clocks, folders, the press-and-hold menu, Control Center, Personalize and the phone page are all there. More in [docs/LITE.md](docs/LITE.md) (Chinese).
 
-**Undo**: on the TV, Settings → Apps → Aerial Lite → Clear defaults, then press Home and pick the old launcher; or uninstall it: `adb uninstall app.orchard.tv.lite` (the one command's `bash -s restore --uninstall` removes it too).
+**Undo**: on the TV, Settings → Apps → Aerial Lite → Clear defaults, then press Home and pick the old launcher; or uninstall it: `adb uninstall cn.bentv.launcher.lite` (the one command's `bash -s restore --uninstall` removes it too).
 
 ### Undo
 
@@ -244,7 +245,7 @@ Most TVs sold in China only accept their own home screen and clear third-party a
 | TCL | Smart TV Pro (BeyondTV4, R51MT02) | Android 11 | ✅ from 2.23 the input tiles switch to their ports (the firmware reads `targetSource`); Home returns to Aerial ([#1878](https://github.com/pengchujin/aerial-tv/issues/1878)) |
 | TCL | Smart TV Pro (T966D5) | Android 14 | ✅ guard flavor (installed over 多屏互动): boots straight into Aerial, Home returns to Aerial, HDMI 1–4 tiles open the right ports, back in Aerial after standby ([#2050](https://github.com/pengchujin/aerial-tv/issues/2050)) |
 | TCL | 65P8L (Google TV) | Android 14 | ✅ Standard build: boots into Aerial, Home, standby, inputs and screensaver work; the reporter disabled the stock launcher, which we do not recommend ([#2066](https://github.com/pengchujin/aerial-tv/issues/2066)) |
-| TCL | 65V6EA (ak30a5, Amlogic T5) | Android 9 | ✅ Guard build; auto-start allowed in the TV manager was lost after a restart. After `appops set app.orchard.tv APP_AUTO_START allow`, `APP_ASSOC_START allow` and `cmd appops write-settings`, boot comes back to Aerial in 2–3 s ([#2070](https://github.com/pengchujin/aerial-tv/issues/2070)) |
+| TCL | 65V6EA (ak30a5, Amlogic T5) | Android 9 | ✅ Guard build; auto-start allowed in the TV manager was lost after a restart. After `appops set cn.bentv.launcher APP_AUTO_START allow`, `APP_ASSOC_START allow` and `cmd appops write-settings`, boot comes back to Aerial in 2–3 s ([#2070](https://github.com/pengchujin/aerial-tv/issues/2070)) |
 | FFALCON | 55S595C Ultra, Crane 6 2025 Ultra | Android 11+ | ❌ Without a wireless debugging connection it installs but can't take over Home ([notes](docs/devices/tcl-mt9655-cn.md)) |
 | FFALCON | 855S595C Ultra (MT9655, firmware V8-0015T11) | Android 14 | ✅ ADB authorized over a USB A-to-A cable (C-to-A did not work), guard build pushed with 多屏互动; Home and boot both reach Aerial; after a restart, plug in again and `adb tcpip 5555` ([#1473](https://github.com/pengchujin/aerial-tv/issues/1473)) |
 | Sony | A80J (China), BRAVIA VH1 | Android 10 / 12 | ✅ |
@@ -381,6 +382,15 @@ BUILD=1 KEEP_ADB=1 TV=<TV-IP> tools/install.sh
 ```
 
 See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the code, [HANDOFF.md](docs/HANDOFF.md) for the current state and rules, and [docs/devices/](docs/devices/) for notes on each TV.
+
+## About BenTV
+
+BenTV is based on [Aerial](https://github.com/pengchujin/aerial-tv), a tvOS-style Android TV home screen by [pengchujin](https://github.com/pengchujin), released under the MIT license. This repository keeps the upstream commit history and the original copyright notice as the MIT license requires (see [LICENSE](LICENSE)); upstream is kept as the `upstream` remote so its changes can still be merged.
+
+Changes from upstream so far:
+
+- The app is renamed to BenTV / BenTV Lite and the package to `cn.bentv.launcher` / `cn.bentv.launcher.lite`, so it installs alongside the original Aerial.
+- Other feature text, docs and scripts are still being adjusted for BenTV.
 
 ## License
 

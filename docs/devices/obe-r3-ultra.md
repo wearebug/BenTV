@@ -7,14 +7,14 @@
 - 原桌面是优酷/CIBN 那套：按主页键后前台窗口先是 `com.cibn.tv/com.youku.tv.home.activity.HomeActivity`。
 - 一点小矛盾：`ro.board.platform = mt5879` 但 `ro.hardware = mt9679`，安全补丁 `2024-08-01`。
 - 固件自带的屏保是 `com.obe.dreams/com.obe.dreams.service.ObeDreamService`，装上 Aerial 后
-  `secure screensaver_components` 被换成 `app.orchard.tv/app.orchard.tv.dream.AerialDream`。
+  `secure screensaver_components` 被换成 `cn.bentv.launcher/cn.bentv.launcher.dream.AerialDream`。
 - 固件里有开机自启应用的设置键，但都是空的：`system boot_app_mode = null`、`system boot_app_componentname = null`。
   也就是说这台**支持**"由固件在开机时启动指定组件"这条路（[FFALCON 笔记](ffalcon-t966d5.md) 用的就是它），
   需要时可以拿它做兜底。
 - `cmd role add-role-holder` 生效，但 `cmd role get-role-holders` 这个构建不支持
   （`Unknown command: get-role-holders`）——和[#551](https://github.com/pengchujin/aerial-tv/issues/551) 里 XGIMI 的 Android 11 是同一种情况，
   `tools/report.sh` 已经在处理了，只是提醒一句别把 `role holder: Unknown command` 当成失败。
-- 日志里有 `COMPAT FOR PKG app.orchard.tv: {213dpi always-compat}`：Aerial 在这台上走的是 213dpi 的兼容缩放。
+- 日志里有 `COMPAT FOR PKG cn.bentv.launcher: {213dpi always-compat}`：Aerial 在这台上走的是 213dpi 的兼容缩放。
 - 装的 flavor：`standard`（1.65）。`adb install` 直接可用，没有被系统校验拦。
 
 ## 打开 ADB：开发者选项默认没有，但 USB 调试一开就监听网络
@@ -33,7 +33,7 @@
 
 ## 主页键接管：会被固件先抢一次，约 13 秒后回来
 
-`cmd role add-role-holder` 生效之后 `resolve-activity` 已经报 `app.orchard.tv/.MainActivity` 且 `isDefault=true`，
+`cmd role add-role-holder` 生效之后 `resolve-activity` 已经报 `cn.bentv.launcher/.MainActivity` 且 `isDefault=true`，
 但按主页键后前台窗口仍先落到 `com.cibn.tv`，随后被 HomeGuard 切回：
 
 ```bash
@@ -41,15 +41,15 @@ adb shell input keyevent KEYCODE_HOME
 adb shell "sleep 8; dumpsys window | grep mCurrentFocus"
 #   mCurrentFocus=Window{... u0 com.cibn.tv/com.youku.tv.home.activity.HomeActivity}
 adb shell "sleep 5; dumpsys window | grep mCurrentFocus"
-#   mCurrentFocus=Window{... u0 app.orchard.tv/app.orchard.tv.MainActivity}     ← 约 13 秒
+#   mCurrentFocus=Window{... u0 cn.bentv.launcher/cn.bentv.launcher.MainActivity}     ← 约 13 秒
 ```
 
-`com.cibn.tv` 并不在 `query-activities -a MAIN -c HOME` 的候选里（那三个是 `com.ktcp.launcher`、`app.orchard.tv`、`FallbackHome`），
+`com.cibn.tv` 并不在 `query-activities -a MAIN -c HOME` 的候选里（那三个是 `com.ktcp.launcher`、`cn.bentv.launcher`、`FallbackHome`），
 所以这不是"两个 launcher 抢 HOME"，而是**固件自己拦下主页键去开优酷桌面**，再由无障碍守护把 Aerial 拉回前台。
 
 - 无障碍服务：`enabled_accessibility_services` 追加
-  `app.orchard.tv/app.orchard.tv.guard.HomeGuardService`，原来的 `com.ktcp.aiagent`（极光语音）保留不动；`dumpsys accessibility` 里能数到 1 个。
-- **开机实测直达 Aerial**（`adb reboot` 后 `mCurrentFocus` 就是 `app.orchard.tv`），不受那 13 秒影响。
+  `cn.bentv.launcher/cn.bentv.launcher.guard.HomeGuardService`，原来的 `com.ktcp.aiagent`（极光语音）保留不动；`dumpsys accessibility` 里能数到 1 个。
+- **开机实测直达 Aerial**（`adb reboot` 后 `mCurrentFocus` 就是 `cn.bentv.launcher`），不受那 13 秒影响。
 - `KEEP_ADB=1` 已开，固件关掉 USB 调试后 Aerial 会自己再打开。
 
 ## ADB 没开时的安装通道

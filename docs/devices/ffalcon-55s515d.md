@@ -35,7 +35,7 @@ Error: Unknown operation string: AUTO_START
 Error: Unknown operation string: ASSOC_START
 ```
 
-启动 Aerial 返回 `Status: ok`，`cmd package compile -m speed -f app.orchard.tv` 返回 `Success`。守护自动加入无障碍列表，原有小T助手服务保留；`dumpsys accessibility` 中 Aerial 标签计数为 `1`。
+启动 Aerial 返回 `Status: ok`，`cmd package compile -m speed -f cn.bentv.launcher` 返回 `Success`。守护自动加入无障碍列表，原有小T助手服务保留；`dumpsys accessibility` 中 Aerial 标签计数为 `1`。
 
 保持 ADB 常开的配置广播返回：
 
@@ -55,7 +55,7 @@ com.tcl.cyberui/.MainActivity
 无障碍服务列表：
 
 ```text
-com.tcl.walleve/com.tcl.walleve.first.accessibility.AiAccessibilityService:app.orchard.tv/app.orchard.tv.guard.HomeGuardService
+com.tcl.walleve/com.tcl.walleve.first.accessibility.AiAccessibilityService:cn.bentv.launcher/cn.bentv.launcher.guard.HomeGuardService
 ```
 
 经用户同意执行一次 `adb reboot`。之后曾黑屏且原 IP 暂时不可访问；用户被提示按电源键，随后反馈亮屏后先出现旧桌面，再自动进入 Aerial。未精确计时，不能把这次记录当成全程无人操作的冷启动验证。
@@ -63,7 +63,7 @@ com.tcl.walleve/com.tcl.walleve.first.accessibility.AiAccessibilityService:app.o
 亮屏后可重新连接 ADB 5555，`sys.boot_completed` 为 `1`，当前前台为 Aerial。再次模拟主页键并等待 8 秒，原始输出为：
 
 ```text
-  mCurrentFocus=Window{417b1a8 u0 app.orchard.tv/app.orchard.tv.MainActivity}
+  mCurrentFocus=Window{417b1a8 u0 cn.bentv.launcher/cn.bentv.launcher.MainActivity}
 ```
 
 用户另反馈：日常待机唤醒时，偶尔短暂显示旧桌面，随后自动进入 Aerial。「闪一下」指唤醒后的桌面切换，不是待机黑屏期间自行亮屏。

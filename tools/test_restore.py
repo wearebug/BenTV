@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 SCRIPT = Path(os.environ.get('RESTORE_SCRIPT', Path(__file__).with_name('restore.sh'))).resolve()
-LISTENER = 'app.orchard.tv/app.orchard.tv.guard.RevivalListener'
+LISTENER = 'cn.bentv.launcher/cn.bentv.launcher.guard.RevivalListener'
 OTHER = 'org.example.first/org.example.first.Listener'
 ANOTHER = 'org.example.second/org.example.second.Listener'
 
@@ -24,7 +24,7 @@ case "$*" in
   'shell cmd notification disallow_listener '*) exit "$CMD_STATUS" ;;
   'shell settings get secure enabled_notification_listeners') printf '%s\\n' "$LISTENERS" ;;
   'shell settings get secure screensaver_components') echo org.example/.Screensaver ;;
-  'shell settings get secure enabled_accessibility_services') echo app.orchard.tv/app.orchard.tv.guard.HomeGuardService ;;
+  'shell settings get secure enabled_accessibility_services') echo cn.bentv.launcher/cn.bentv.launcher.guard.HomeGuardService ;;
   'shell settings get global aerial_vt_home_pkg') echo "${VT_SAVED:-null}" ;;
   'shell settings get global aerial_boot_source_pkg') echo "${BOOT_SOURCE_SAVED:-null}" ;;
   "shell setprop persist.sys.boot.source_pkg ''") ;;
@@ -32,7 +32,7 @@ case "$*" in
   'shell settings get global aerial_boot_app_componentname') echo null ;;
   'shell settings get system boot_app_componentname') echo null ;;
   'shell getprop persist.vt.use_home_pkg') ;;
-  'shell pm path com.mitv.tvhome'|'shell pm path app.orchard.tv.lite') exit 1 ;;
+  'shell pm path com.mitv.tvhome'|'shell pm path cn.bentv.launcher.lite') exit 1 ;;
   'shell cmd role remove-role-holder '*) exit "$CMD_STATUS" ;;
   'shell cmd package resolve-activity '*) echo org.example/.Home ;;
   'shell am broadcast '*|'shell pm revoke '*|'shell appops set '*|'shell am force-stop '*|\
@@ -53,8 +53,8 @@ esac
 
     def assert_restored(self, result, calls):
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('shell pm revoke app.orchard.tv android.permission.WRITE_SECURE_SETTINGS', calls)
-        self.assertIn('shell am force-stop app.orchard.tv', calls)
+        self.assertIn('shell pm revoke cn.bentv.launcher android.permission.WRITE_SECURE_SETTINGS', calls)
+        self.assertIn('shell am force-stop cn.bentv.launcher', calls)
         self.assertIn('shell input keyevent KEYCODE_HOME', calls)
         self.assertIn('Home now: org.example/.Home', result.stdout)
         self.assertNotIn('unexpected adb:', result.stderr)

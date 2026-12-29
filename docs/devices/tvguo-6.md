@@ -1,7 +1,7 @@
 # 电视果 6（tvguo，Amlogic s4，Android 11）
 
 一台爱奇艺电视果 6 投屏器，Aerial 1.72 `standard`，用
-`cmd role add-role-holder --user 0 android.app.role.HOME app.orchard.tv` 设为默认 Home。
+`cmd role add-role-holder --user 0 android.app.role.HOME cn.bentv.launcher` 设为默认 Home。
 
 | 项 | 值 |
 |---|---|
@@ -19,17 +19,17 @@ Aerial 在 6 毫秒内就被杀，进程都没了，所以 App 侧的守护拦�
 
 ```
 18:52:50.507 START u0 {act=android.settings.SETTINGS cmp=com.android.settings/.homepage.SettingsHomepageActivity} from uid 10066
-18:52:50.525 I/WindowManager: do forceStopPackage app.orchard.tv
+18:52:50.525 I/WindowManager: do forceStopPackage cn.bentv.launcher
 18:52:50.525 D/WindowManager: AcName: com.android.settings/.homepage.SettingsHomepageActivity index:1
 
-18:54:15.423 I/WindowManager: do forceStopPackage app.orchard.tv
+18:54:15.423 I/WindowManager: do forceStopPackage cn.bentv.launcher
 18:54:15.423 D/WindowManager: AcName: com.android.systemui/.Somnambulator index:1        # 屏保启动
 
-18:57:55.813 I/WindowManager: do forceStopPackage app.orchard.tv
+18:57:55.813 I/WindowManager: do forceStopPackage cn.bentv.launcher
 18:57:55.813 D/WindowManager: AcName: com.tencent.start.tv/com.tencent.start.ui.EntryActivity index:1
 ```
 
-紧接着 `ActivityManager: Force stopping app.orchard.tv … Killing …:app.orchard.tv (adj 0)`。
+紧接着 `ActivityManager: Force stopping cn.bentv.launcher … Killing …:cn.bentv.launcher (adj 0)`。
 `AcName` 是新到前台的那个 Activity，被杀的是上一个前台应用。
 
 **对照实验**：让腾讯视频（`com.tencent.start.tv`）在前台，再打开系统设置 —— 腾讯视频的进程同样消失，
@@ -37,7 +37,7 @@ Aerial 在 6 毫秒内就被杀，进程都没了，所以 App 侧的守护拦�
 对所有应用一视同仁，不是针对第三方 Launcher。
 
 **已排除按包名写死**：`framework.jar`、`services.jar` 以及 `/system`、`/vendor` 下所有 `.jar` / `.apk`
-都没有 `orchard` 字样（只有地址正则的误报）。
+都没有 `bentv` 字样（只有地址正则的误报）。
 
 ## 实际体验
 
@@ -58,7 +58,7 @@ Aerial 在 6 毫秒内就被杀，进程都没了，所以 App 侧的守护拦�
 
 ```sh
 adb shell setprop persist.adb.tcp.port 5555
-adb shell am broadcast -a app.orchard.tv.CONFIG -n app.orchard.tv/.guard.ConfigReceiver --ez keep_adb true
+adb shell am broadcast -a cn.bentv.launcher.CONFIG -n cn.bentv.launcher/.guard.ConfigReceiver --ez keep_adb true
 ```
 
 第 2 步就是 `tools/install.sh` 里 `KEEP_ADB=1` 做的事。**手动 `adb install` 装 APK 会漏掉它**：
@@ -76,5 +76,5 @@ adb shell am broadcast -a app.orchard.tv.CONFIG -n app.orchard.tv/.guard.ConfigR
 
 - `pm disable-user --user 0 com.tvpdsg.launcher` 不持久：重启后被固件重新启用（`enabled=0`，
   即 `COMPONENT_ENABLED_STATE_DEFAULT`）。Aerial 是默认 Home，厂商桌面不会自启，所以影响不大。
-- 应用数据在 `/data/user/0/app.orchard.tv`，`allowBackup=false`，**卸载即丢**（壁纸、上传的照片、
+- 应用数据在 `/data/user/0/cn.bentv.launcher`，`allowBackup=false`，**卸载即丢**（壁纸、上传的照片、
   图标排序、家长密码），没有 root 备份不了。换成自己签名的包只能卸载重装，升级前要先知道这一点。

@@ -7,7 +7,7 @@
 ## 安装与授权
 
 - 这台**只测过改包名的版本**：`applicationId` 改成 `com.stv.tvhome`（Java namespace 仍是
-  `app.orchard.tv`），官方包没有在这台上装过。改包名是为了进 EUI 的白名单，**不推荐**：
+  `cn.bentv.launcher`），官方包没有在这台上装过。改包名是为了进 EUI 的白名单，**不推荐**：
   它是另一个包、另一把钥匙签的，官方 Release 不能覆盖升级，换官方包得先
   `pm uninstall com.stv.tvhome`，会丢壁纸、照片和排序；这和项目「只装 Aerial 自己、官方包
   能直接覆盖升级」的原则也冲突。
@@ -15,9 +15,9 @@
   App」，但没有在官方包上验证过。网络 ADB 已开（`persist.adb.tcp.port=5555`）。这台
   **待机后整个网络会断**，连不上时先用遥控器唤醒并保持亮屏。
 - 安装后需要这几项授权（`tools/install.sh` 也是做这些）：
-  - `enabled_accessibility_services=app.orchard.tv/app.orchard.tv.guard.HomeGuardService`
+  - `enabled_accessibility_services=cn.bentv.launcher/cn.bentv.launcher.guard.HomeGuardService`
   - `accessibility_enabled=1`
-  - `enabled_notification_listeners=app.orchard.tv/app.orchard.tv.guard.RevivalListener`
+  - `enabled_notification_listeners=cn.bentv.launcher/cn.bentv.launcher.guard.RevivalListener`
   - `WRITE_SECURE_SETTINGS`、`GET_USAGE_STATS` 等 appops 也由脚本加上。
 - 改包名版重启后约 30–45 秒（含开机广告）自动进 Aerial，无障碍仍绑定。
 
@@ -71,7 +71,7 @@
 
 ## 还原
 
-本机装的是改包名版（`com.stv.tvhome`），卸载时按这个包名来；官方包对应 `app.orchard.tv`。
+本机装的是改包名版（`com.stv.tvhome`），卸载时按这个包名来；官方包对应 `cn.bentv.launcher`。
 
     adb shell pm uninstall com.stv.tvhome
     adb shell settings put secure enabled_accessibility_services ''
@@ -100,7 +100,7 @@
 ## 2026-11-21（#1127 #1623 #1528，超4 X43 原厂 EUI，同固件 V2401RCN02C080080B04121S，Aerial 2.13，另一位报告人的 Agent 实测）
 
 - #1623 确认：从设置按返回前后 Aerial 的进程号变了（3001 → 5458），是 EUI 回收了进程再由通知监听复活；这台 2.13 上逐帧采样没看到乐视桌面出帧（守护日志有一次 `stock launcher com.stv.deskplatform in front by usage stats; bringing Aerial back`）。
-- 这台的 `pidof` 不按包名过滤（`pidof app.orchard.tv` 返回整张进程表，`-s` 返回 1），查进程号用 `adb shell ps | grep orchard`。
+- 这台的 `pidof` 不按包名过滤（`pidof cn.bentv.launcher` 返回整张进程表，`-s` 返回 1），查进程号用 `adb shell ps | grep bentv`。
 - 重启：开机约 55 秒后 60 秒内都是 Aerial，没有先出原桌面；`screensaver_components`、无障碍、通知监听都保持。
 - 原厂 EUI 上不加 `filterHomeAlways`，实体遥控器主页键也停在 Aerial（`input keyevent` 在这台是假阴性）。和 #1528 的当贝精简系统不同，所以乐视全系自动打开 `filterHomeAlways` 仍不做。
 - 没有 `tv_input`：控制中心「信号源」打开 `com.stv.signalsourcemanager/.MainActivity`（Aerial 自己起的独立任务），用户看到的「乐视桌面」就是它的全屏界面。

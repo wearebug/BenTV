@@ -42,7 +42,7 @@ copy of 1.36 (no HOME declaration, PatchWall stays the default Home, key filter 
 cold reboot finished in 36 s: the system started `com.mitv.tvhome`, the guard brought Aerial back.
 The official guard flavor has not been tried there yet. The same report found that Home on this
 firmware force-stops the app in front (`moveActivityTaskToBack: task.isSystemApp`, then
-`Force stopping app.orchard.tv`) unless the filter takes Home first, and that with the filter on a
+`Force stopping cn.bentv.launcher`) unless the filter takes Home first, and that with the filter on a
 held volume key moves one step only: on mt5873 a Home without the flash and a held volume key
 exclude each other.
 

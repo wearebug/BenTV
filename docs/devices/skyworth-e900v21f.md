@@ -29,7 +29,7 @@ adb install -r aerial-guard.apk
 1. 开机和按 Home 键时，固件按组件直接拉起乐家，不走 HOME 解析。
    `cmd package resolve-activity -a android.intent.action.MAIN -c android.intent.category.HOME`
    在这台盒子上永远返回 `com.android.tv.settings/.system.FallbackHome`。
-2. `cmd package set-home-activity --user 0 com.ktcp.launcher.aerial/app.orchard.tv.MainActivity`
+2. `cmd package set-home-activity --user 0 com.ktcp.launcher.aerial/cn.bentv.launcher.MainActivity`
    → `java.lang.IllegalArgumentException: cannot be home on user 0`。
    framework 在把包写进 HOME 之前会先看它自己的候选列表，第三方包进不去。
 3. 守护能正常绑定（`dumpsys accessibility` 里有这个服务，`eventTypes=TYPE_WINDOW_STATE_CHANGED`），
