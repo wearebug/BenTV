@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Source: docs/brand/icon.svg (same mark as the website logo). -->
+<!-- Source: docs/brand/icon.png. The gradient sits behind the house mark (ic_launcher_foreground.png),
+     matching the orange of the artwork so the two meet without a seam under any mask shape. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp"
@@ -8,7 +9,7 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="linear" android:startX="18" android:startY="18"
                 android:endX="90" android:endY="90"
-                android:startColor="#FF2FD0A5" android:endColor="#FF5B5BF0" />
+                android:startColor="#FFFFC370" android:endColor="#FFD94F20" />
         </aapt:attr>
     </path>
 </vector>
