@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="docs/brand/icon.png" width="96" alt="Aerial 图标">
+![Aerial 图标](docs/brand/icon.png)
 
 # BenTV
 
-> **BenTV 是基于 [Aerial](https://github.com/pengchujin/aerial-tv)（aerial-tv）修改的开源项目。** 原项目由 [pengchujin](https://github.com/pengchujin) 开发，采用 MIT 许可。
-> 本仓库是独立的派生版本：应用包名改为 `cn.bentv.launcher`（Lite 为 `cn.bentv.launcher.lite`），代码主体来自 Aerial 2.38（`e771a192`）。下文的功能说明与部分下载链接仍沿用上游 Aerial 的内容，尚未逐处按 BenTV 改写。
+> **BenTV 是基于 [Aerial](https://github.com/pengchujin/aerial-tv)（aerial-tv）修改的开源项目。** 原项目由 [pengchujin](https://github.com/pengchujin) 开发，采用 MIT 许可。  
+> 本仓库是独立的派生版本，代码主体来自 Aerial 2.38（`e771a192`）。下文的功能说明与部分下载链接仍沿用上游 Aerial 的内容，尚未逐处按 BenTV 改写。
 
 **给国产电视的一块干净桌面。**
 
-参照 Apple TV 做的 Android TV 桌面：没有广告，没有推荐流，只有你的 App、壁纸和航拍屏保。<br>
+参照 Apple TV 做的 Android TV 桌面：没有广告，没有推荐流，只有你的 App、壁纸和投屏。  
 适合小米、TCL、创维、索尼等国产电视，也能装在盒子和投影仪上。开机自动进入，待机也不会被清理。
 
 **中文** · [English](README.en.md)
@@ -25,17 +25,17 @@
 
 ![Aerial 首页](site/img/home.jpg)
 
-| 电视自带的桌面 | 换上 Aerial 之后 |
-|:---:|:---:|
-| <img src="site/img/stock-xiaomi.jpg" alt="电视自带的桌面：满屏剧集推荐、会员和限免角标"> | <img src="site/img/home.jpg" alt="Aerial 首页"> |
+|                        电视自带的桌面                       |           换上 Aerial 之后          |
+| :--------------------------------------------------: | :-----------------------------: |
+| ![电视自带的桌面：满屏剧集推荐、会员和限免角标](site/img/stock-xiaomi.jpg) | ![Aerial 首页](site/img/home.jpg) |
 
 </div>
 
 ## 功能
 
-<p align="center">
-  <img src="site/img/focus.jpg" width="49%" alt="第一排的玻璃底板">
-  <img src="site/img/grid.jpg" width="49%" alt="往下滚动后的应用网格，中间有一个文件夹">
+<p align="center">  
+  <img src="site/img/focus.jpg" width="49%" alt="第一排的玻璃底板">  
+  <img src="site/img/grid.jpg" width="49%" alt="往下滚动后的应用网格，中间有一个文件夹">  
 </p>
 
 - **首页**：常用的一排 App 放在屏幕下方的玻璃底板上，往下是全部 App。小米「应用中心」「米家」这类藏起来的系统 App 也在。
@@ -47,14 +47,14 @@
 - **壁纸**：必应每日精选、14 张内置壁纸、用手机扫码传的照片和视频，或者航拍：停在主屏幕 10 秒后在磁贴后面播放，按任意键停在当前画面。
 - **个性化**：每排 4、5 或 6 个 App，单排或双排、时钟大小和位置、App 名称、焦点样式、按键声音，都能改。
 
-<p align="center">
-  <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">
-  <img src="site/img/control-center.jpg" width="49%" alt="控制中心">
+<p align="center">  
+  <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">  
+  <img src="site/img/control-center.jpg" width="49%" alt="控制中心">  
 </p>
 
-<p align="center">
-  <img src="site/img/screensaver-aerial.jpg" width="49%" alt="航拍屏保">
-  <img src="site/img/columns.jpg" width="49%" alt="个性化：每排 App 选 4、5 或 6 个">
+<p align="center">  
+  <img src="site/img/screensaver-aerial.jpg" width="49%" alt="航拍屏保">  
+  <img src="site/img/columns.jpg" width="49%" alt="个性化：每排 App 选 4、5 或 6 个">  
 </p>
 
 ## 安装
@@ -63,14 +63,14 @@
 
 ### 1. 打开电视的 ADB 调试
 
-| 电视 | 怎么打开 |
-|---|---|
-| **小米 / Redmi** | 设置 → 关于 → 连续按「产品型号/产品类型」进入开发者模式，再到 设置 → 账号与安全，打开「ADB 调试」和「安装未知来源的应用」 |
-| **TCL / 雷鸟** | 设置 → 关于 → 本机信息，快速按遥控器「上下左右」，在底部的「更多」里打开 ADB |
-| **海尔 / 模卡** | 按电视机身上的信号源键，再用遥控器按「左左上右」，在工厂菜单里打开「ADB 调试开关」，别动其他选项 |
-| **海信 / Vidda** | 设置 → 声音，关闭杜比全景声；在 专业音响设置 → 声音平衡 里快速交替按「确认」「菜单」，左上角出现 M 后按「菜单」进工厂菜单，把「选项」里的 To Fac 从 U 改成 M 后重启，别动其他选项；再到 设置 → 全部设置，连按「菜单」打开原生设置，连按版本号后在开发者选项里打开「USB 调试」和「无线调试」。工厂菜单按错有风险，反复改 To Fac 可能让 USB 失灵、要重置电视，只改一次（[详细](docs/devices/adb-by-brand.md)） |
-| **OPPO（含 S1）** | 设置 → 系统 → 关于本机 → 设备型号，按「上上右右」再按确认；再到 设置 → 系统 → 开发者选项，打开「USB 调试」。IP 在 设置 → 网络 → 已连接的网络 最下面 |
-| **其他 Android TV** | 设置 → 设备偏好设置 → 关于 → 连按「内部版本号」7 次，再在开发者选项里打开「USB 调试」 |
+| 电视                | 怎么打开                                                                                                                                                                                                                                          |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **小米 / Redmi**    | 设置 → 关于 → 连续按「产品型号/产品类型」进入开发者模式，再到 设置 → 账号与安全，打开「ADB 调试」和「安装未知来源的应用」                                                                                                                                                                          |
+| **TCL / 雷鸟**      | 设置 → 关于 → 本机信息，快速按遥控器「上下左右」，在底部的「更多」里打开 ADB                                                                                                                                                                                                   |
+| **海尔 / 模卡**       | 按电视机身上的信号源键，再用遥控器按「左左上右」，在工厂菜单里打开「ADB 调试开关」，别动其他选项                                                                                                                                                                                            |
+| **海信 / Vidda**    | 设置 → 声音，关闭杜比全景声；在 专业音响设置 → 声音平衡 里快速交替按「确认」「菜单」，左上角出现 M 后按「菜单」进工厂菜单，把「选项」里的 To Fac 从 U 改成 M 后重启，别动其他选项；再到 设置 → 全部设置，连按「菜单」打开原生设置，连按版本号后在开发者选项里打开「USB 调试」和「无线调试」。工厂菜单按错有风险，反复改 To Fac 可能让 USB 失灵、要重置电视，只改一次（[详细](docs/devices/adb-by-brand.md)） |
+| **OPPO（含 S1）**    | 设置 → 系统 → 关于本机 → 设备型号，按「上上右右」再按确认；再到 设置 → 系统 → 开发者选项，打开「USB 调试」。IP 在 设置 → 网络 → 已连接的网络 最下面                                                                                                                                                     |
+| **其他 Android TV** | 设置 → 设备偏好设置 → 关于 → 连按「内部版本号」7 次，再在开发者选项里打开「USB 调试」                                                                                                                                                                                            |
 
 电视的 IP 在「设置 → 网络 → 已连接的网络」里。第一次连接时，有 USB 调试开关的电视会问是否允许调试，选「始终允许」；只有无线调试的电视不弹这个窗，见下一段。
 
@@ -138,19 +138,17 @@ Windows 用 Agent 装，或照[安装说明](site/agent.md)里的 Windows 步骤
 
 **U 盘（不用电脑）**：下载 APK 拷进 U 盘，用电视的文件管理器打开安装。
 
-| 下载 | 用在 |
-|---|---|
-| [aerial-standard.apk](https://aerial.qust.me/download/aerial-standard.apk) | Android 5.0 及以上，先装这个 |
-| [aerial-guard.apk](https://aerial.qust.me/download/aerial-guard.apk) | standard 装不上、提示不允许安装桌面类 App 时 |
-| [aerial-lite.apk](https://aerial.qust.me/download/aerial-lite.apk) | Android 4.0–4.4（见下面的 [Aerial Lite](#lite)） |
+| 下载                                                                         | 用在                                         |
+| -------------------------------------------------------------------------- | ------------------------------------------ |
+| [aerial-standard.apk](https://aerial.qust.me/download/aerial-standard.apk) | Android 5.0 及以上，先装这个                       |
+| [aerial-guard.apk](https://aerial.qust.me/download/aerial-guard.apk)       | standard 装不上、提示不允许安装桌面类 App 时              |
+| [aerial-lite.apk](https://aerial.qust.me/download/aerial-lite.apk)         | Android 4.0–4.4（见下面的 [Aerial Lite](#lite)） |
 
 装好后按主页键：系统问「使用哪个应用」时选 Aerial、再选「始终」就设好了（原生 Android TV 一般是这样）。直接回到原桌面、不问（国产电视大多这样）时，从「我的应用」打开 Aerial，它会弹出「设为主屏幕」，按里面的入口去电视设置里打开桌面守护（无障碍）和通知使用权；电视设置里没有这些入口时，Aerial 只能当普通 App 用，要接管主页键还得用上面的命令或 Agent 设置一次（覆盖安装，不丢设置）。
 
 **升级**：1.32 起，有新版本时控制中心会出现「有新版本」，点进去选「下载并安装」，在电视自己的安装界面确认（小米、TCL 上验证过），装完回到 Aerial，设置都保留。电视不让 App 安装应用时，升级就是再运行一次安装命令：升级页上有二维码，手机扫码能直接复制这台电视的命令，或者交给 Agent。1.31 及以前没有这个按钮，这一次还是要再运行一次安装命令。
 
-<a id="lite"></a>
-
-### Android 4.0–4.4 老电视：Aerial Lite（测试版）
+### <a id="lite"></a>Android 4.0–4.4 老电视：Aerial Lite（测试版）
 
 Android 4.0–4.4 的老电视、老盒子装不了完整版（界面框架最低要 Android 5.0），所以有一个单独的 **Aerial Lite**：包名 `cn.bentv.launcher.lite`，外观和完整版一样。
 
@@ -193,6 +191,7 @@ curl -fsSL https://aerial.qust.me/install.sh | TV=192.168.1.20 bash -s restore
 请按 https://aerial.qust.me/agent.md 里「还原」一节的步骤，把我电视（IP：<电视IP>）的桌面还原成原来的，Aerial 先不卸载。
 请在我的电脑上亲自运行命令，最后把 settings get secure enabled_accessibility_services 和按主页键后的 dumpsys window | grep mCurrentFocus 原始输出贴给我。
 ```
+
 
 ### 常见问题
 

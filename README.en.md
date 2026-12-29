@@ -5,11 +5,11 @@
 # BenTV
 
 > **BenTV is a modified version of [Aerial](https://github.com/pengchujin/aerial-tv) (aerial-tv).** The original project is by [pengchujin](https://github.com/pengchujin) and released under the MIT license.
-> This repository is an independent derivative: the application package is now `cn.bentv.launcher` (Lite: `cn.bentv.launcher.lite`), and the code is based on Aerial 2.38 (`e771a192`). The feature text and some download links below still come from upstream Aerial and have not been rewritten for BenTV yet.
+> This repository is an independent derivative, with its code based on Aerial 2.38 (`e771a192`). The feature text and some download links below still come from upstream Aerial and have not been rewritten for BenTV yet.
 
 **A calm home screen for Android TV.**
 
-A home screen modeled on Apple TV, with no ads and no recommendation feeds: just your apps, your wallpaper and aerial screensavers.<br>
+A home screen modeled on Apple TV, with no ads and no recommendation feeds: just your apps, your wallpaper and screen casting.<br>
 Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on boxes and projectors too. It starts at boot and survives standby.
 
 [中文](README.md) · **English**
