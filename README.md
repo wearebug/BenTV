@@ -2,7 +2,9 @@
 
 <img src="docs/brand/icon.png" width="96" alt="Aerial 图标">
 
-# Aerial
+# BenTV
+
+> **BenTV** 是 [aerial-tv](https://github.com/pengchujin/aerial-tv) 的本地 fork，基于上游 `e771a192`（2.38 / versionCode 202）。下面仍是上游 Aerial 的文档、安装脚本与下载链接，尚未按 BenTV 改写；应用内更新也仍指向上游发布源。
 
 **给国产电视的一块干净桌面。**
 

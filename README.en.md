@@ -2,7 +2,9 @@
 
 <img src="docs/brand/icon.png" width="96" alt="Aerial icon">
 
-# Aerial
+# BenTV
+
+> **BenTV** is a local fork of [aerial-tv](https://github.com/pengchujin/aerial-tv), based on upstream `e771a192` (2.38 / versionCode 202). Everything below is still upstream Aerial's documentation, install scripts and download links, not yet rewritten for BenTV; in-app updates still point at the upstream release channel.
 
 **A calm home screen for Android TV.**
 
