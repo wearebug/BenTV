@@ -922,6 +922,17 @@ fun HomeScreen(
                     saving = vm.screensaverVisible,
                 )
             }
+            // Over the screensaver it is drawn again (below), so here it leaves with Home.
+            if (!vm.screensaverVisible) CastChip(
+                device = vm.castDevice,
+                modifier = Modifier
+                    .diagLayer("pill")
+                    .padding(end = 10.dp)
+                    .graphicsLayer {
+                        alpha = 1f - (toSaver.value * 2f).coerceIn(0f, 1f)
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                    },
+            )
             StatusPill(
                 now = now,
                 network = vm.network,
@@ -1174,5 +1185,10 @@ fun HomeScreen(
                 else -> null
             },
         )
+
+        // Over the screensaver too: Home (and the chip in its top row) is covered while it plays,
+        // so the chip stands above it in the same corner, and a phone looking for where to cast
+        // still reads the TV's name and address. The system dream draws its own (AerialDream).
+        if (vm.screensaverVisible) SaverCastChip(vm.castDevice)
     }
 }

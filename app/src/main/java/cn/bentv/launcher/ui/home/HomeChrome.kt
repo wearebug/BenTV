@@ -1,5 +1,6 @@
 package cn.bentv.launcher.ui.home
 
+import cn.bentv.launcher.cast.CastDevice
 import cn.bentv.launcher.system.Receivers
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -32,6 +33,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.text.TextLayoutResult
@@ -77,6 +79,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
@@ -954,6 +957,37 @@ fun StatusPill(
             }
             GlyphIcon(Glyph.Switches, fg, 17.dp)
         }
+    }
+}
+
+
+/**
+ * Left of the network pill: the name phones list the TV under in 小柚投屏, with the TV's LAN
+ * address in brackets. Only drawn while that app's cast service advertises the name on mDNS;
+ * without one ([device] null) there is nothing to show.
+ */
+@Composable
+fun CastChip(device: CastDevice?, modifier: Modifier = Modifier) {
+    if (device == null) return
+    val shadow = Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), blurRadius = 6f)
+    Box(
+        modifier = modifier
+            .widthIn(max = 320.dp)
+            .clip(RoundedCornerShape(50))
+            .drawBehind { drawRect(Color.Black.copy(alpha = 0.28f)) }
+            .height(30.dp)
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        BasicText(
+            text = buildAnnotatedString {
+                withStyle(SpanStyle(color = Color.White.copy(alpha = 0.94f))) { append(device.name) }
+                withStyle(SpanStyle(color = Color.White.copy(alpha = 0.62f))) { append(" (${device.ip})") }
+            },
+            style = Type.Headline.copy(fontSize = 13.sp, shadow = shadow),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

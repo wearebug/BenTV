@@ -7,8 +7,11 @@ import android.content.IntentFilter
 import android.os.SystemClock
 import android.service.dreams.DreamService
 import android.view.KeyEvent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
@@ -26,8 +29,10 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import cn.bentv.launcher.ui.home.LiveFilm
+import cn.bentv.launcher.ui.home.SaverCastChip
 import cn.bentv.launcher.ui.home.Screensaver
 import cn.bentv.launcher.ui.home.ScreensaverSkips
+import cn.bentv.launcher.ui.home.rememberCastDevice
 import cn.bentv.launcher.ui.home.rememberNow
 import cn.bentv.launcher.wallpaper.Wallpapers
 
@@ -72,7 +77,12 @@ class AerialDream : DreamService(), LifecycleOwner, SavedStateRegistryOwner {
                 setContent {
                     CompositionLocalProvider(LocalDensity provides Density(canvas, LocalDensity.current.fontScale)) {
                         val now by rememberNow()
-                        Screensaver(visible = true, apps = emptyList(), now = now, skips = skips)
+                        Box(Modifier.fillMaxSize()) {
+                            Screensaver(visible = true, apps = emptyList(), now = now, skips = skips)
+                            // Over the dream's screensaver too, as on Home: Home is paused behind it,
+                            // so the advertisement is read here.
+                            SaverCastChip(rememberCastDevice())
+                        }
                     }
                 }
             },

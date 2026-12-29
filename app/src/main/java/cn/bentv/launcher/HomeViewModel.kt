@@ -25,6 +25,8 @@ import cn.bentv.launcher.apps.TileArt
 import cn.bentv.launcher.apps.TileArtFactory
 import cn.bentv.launcher.apps.folderEntry
 import cn.bentv.launcher.apps.sourceEntry
+import cn.bentv.launcher.cast.CastBeacon
+import cn.bentv.launcher.cast.CastDevice
 import cn.bentv.launcher.settings.AerialSettings
 import cn.bentv.launcher.settings.Restricted
 import cn.bentv.launcher.system.XgimiBoost
@@ -47,7 +49,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -115,6 +119,8 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     var movingInFolder by mutableStateOf<String?>(null); private set
 
     var network by mutableStateOf(NetworkStatus()); private set
+    /** 小柚投屏 as phones list it (mDNS name and LAN address); null while its cast service is not advertising. */
+    var castDevice by mutableStateOf<CastDevice?>(null); private set
     var volume by mutableStateOf(VolumeStatus()); private set
     var sources by mutableStateOf<List<TvSource>>(emptyList()); private set
     /** [sources] without the ones the owner took out of the list (AerialSettings.hiddenSources). */
@@ -223,6 +229,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         // Library pictures that arrived, or the library turned on or off.
         viewModelScope.launch { snapshotFlow { IconLibrary.version }.drop(1).collect { reload() } }
         offerSetupOnce()
+        watchCast()
         // An input's device or name, chosen from its tile's menu or the phone page.
         viewModelScope.launch { snapshotFlow { SourceLooks.all }.drop(1).collect { if (loaded) arrange() } }
         // An app renamed on the phone page.
@@ -656,6 +663,27 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun refreshNetwork() { network = SystemProbe.network(context) }
+
+    /**
+     * Keeps [castDevice] in step with 小柚投屏's mDNS advertisement while Home is in front: queried at
+     * once on coming back to Home, then every few seconds (its service takes a moment to register,
+     * and drops the name when it stops). Stops while Home is paused or the screen is off.
+     */
+    private fun watchCast() {
+        viewModelScope.launch {
+            snapshotFlow { resumed && !screenOff }.collectLatest { front ->
+                if (!front) return@collectLatest
+                while (isActive) {
+                    val seen = withContext(Dispatchers.IO) { CastBeacon.probe(context) }
+                    if (seen != castDevice) {
+                        castDevice = seen
+                        DiagLog.i(seen?.let { "cast: ${it.name} (${it.ip})" } ?: "cast: service not advertising")
+                    }
+                    delay(CastBeacon.POLL_MS)
+                }
+            }
+        }
+    }
 
     /**
      * For the volume broadcast, one per step. It used to run refreshSystem, which read the level,
