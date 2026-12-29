@@ -24,7 +24,7 @@
     $('#restoreprompt').textContent = T.restore(ip, GUIDE);
     $('#manualcmd').textContent =
 `adb connect ${ip}:5555
-adb install -r aerial-standard.apk
+adb install -r bentv-standard.apk
 adb shell pm grant cn.bentv.launcher android.permission.WRITE_SECURE_SETTINGS
 adb shell cmd notification allow_listener cn.bentv.launcher/cn.bentv.launcher.guard.RevivalListener
 adb shell appops set cn.bentv.launcher SYSTEM_ALERT_WINDOW allow

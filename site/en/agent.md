@@ -70,7 +70,7 @@ adb shell getprop ro.build.version.release
 
 Aerial comes in two builds. **Pick by the first number and install only that one**:
 
-- **21 or higher** (Android 5.0+): the full Aerial (package `cn.bentv.launcher`); go on to step 3. **Don't install `aerial-lite.apk`**: Android won't stop it, but it adds a second home-screen candidate and the TV may drop its current default launcher.
+- **21 or higher** (Android 5.0+): the full Aerial (package `cn.bentv.launcher`); go on to step 3. **Don't install `bentv-lite.apk`**: Android won't stop it, but it adds a second home-screen candidate and the TV may drop its current default launcher.
 - **14 to 20** (Android 4.0-4.4): Aerial Lite (package `cn.bentv.launcher.lite`). **Skip step 3 and "Check"** and follow "Android 4.0-4.4: Aerial Lite" below instead. The full app can't be installed on these TVs (`INSTALL_FAILED_OLDER_SDK`).
 - **Below 14** (Android 3.x or older): not supported; tell the user.
 - **No output, or an error**: find out why first (is the connection still there, does `adb devices` say `device`); don't guess the version.
@@ -98,15 +98,15 @@ Run these in PowerShell, with the adb from step 1. Everything inside `adb shell 
 
 1. Download the APK:
    ```powershell
-   curl.exe -fL -o aerial-standard.apk https://bentv.cn/download/aerial-standard.apk
+   curl.exe -fL -o bentv-standard.apk https://bentv.cn/download/bentv-standard.apk
    ```
-   If that fails, use `https://github.com/wearebug/BenTV/releases/latest/download/aerial-standard.apk`.
+   If that fails, use `https://github.com/wearebug/BenTV/releases/latest/download/bentv-standard.apk`.
 
-2. Install it: `adb install -r aerial-standard.apk`. Go on when it prints `Success`. If it fails:
+2. Install it: `adb install -r bentv-standard.apk`. Go on when it prints `Success`. If it fails:
    - With **`INSTALL_FAILED_VERIFICATION_FAILURE`**, or `install apk has be disabled from pm` (TCL on Android 5.1): this is a TCL, which refuses every adb install. Follow "TCL" below, then continue from item 3.
    - With **`INSTALL_FAILED_USER_RESTRICTED`** (Skyworth and others): see the Skyworth entry under "Common cases", then install again.
    - With **`INSTALL_PARSE_FAILED_INCONSISTENT_CERTIFICATES`** or `INSTALL_FAILED_UPDATE_INCOMPATIBLE`: the Aerial on the TV was signed with someone else's key and cannot be updated in place. Ask the owner first: uninstalling it (`adb uninstall cn.bentv.launcher`) drops its settings, wallpapers and photos. Some firmwares (TCL, Android 5.1) exit 0 on a failed install, so go by the `Success` line only.
-   - Otherwise (for example, the firmware refuses home-screen apps; OPPO TVs print `INSTALL_FAILED_DUPLICATE_PERMISSION: App installation is banned, because of launcher categories`): install `aerial-guard.apk` instead (same address with `guard` in place of `standard`).
+   - Otherwise (for example, the firmware refuses home-screen apps; OPPO TVs print `INSTALL_FAILED_DUPLICATE_PERMISSION: App installation is banned, because of launcher categories`): install `bentv-guard.apk` instead (same address with `guard` in place of `standard`).
 
 3. Grant the permissions only adb can grant. If one fails, go on with the next:
    ```
@@ -191,12 +191,12 @@ Run these in PowerShell, with the adb from step 1. Everything inside `adb shell 
 TCL installs only through the TV's own 多屏互动 (screen sharing) service, and only the guard build. The macOS / Linux one-liner does this by itself. On Windows it needs Python 3 (`python --version`; if missing, ask the user to install Python first):
 
 ```powershell
-mkdir aerial-tcl; cd aerial-tcl
-curl.exe -fL -o Aerial.apk https://bentv.cn/download/aerial-guard.apk
+mkdir bentv-tcl; cd bentv-tcl
+curl.exe -fL -o bentv-guard.apk https://bentv.cn/download/bentv-guard.apk
 curl.exe -fL -o tcast-push.py https://bentv.cn/tools/tcast-push.py
 adb reverse tcp:8765 tcp:8765
 Start-Process python -ArgumentList '-m','http.server','8765','--bind','127.0.0.1' -WindowStyle Hidden
-python tcast-push.py <IP> http://127.0.0.1:8765/Aerial.apk cn.bentv.launcher Aerial 0 180
+python tcast-push.py <IP> http://127.0.0.1:8765/bentv-guard.apk cn.bentv.launcher BenTV 0 180
 ```
 
 After the last command, ask the user to answer the prompt in the top-right corner of the TV: **press Right, then OK, to choose 同意 (Agree)**. Once the script reports the app installed, stop the `python -m http.server` process, run `adb reverse --remove tcp:8765`, and continue from Windows item 3.
@@ -216,13 +216,13 @@ curl -fsSL https://bentv.cn/install.sh | TV=<IP> bash
 **Windows**, one at a time:
 
 ```powershell
-curl.exe -fL -o aerial-lite.apk https://bentv.cn/download/aerial-lite.apk
-adb install -r aerial-lite.apk
+curl.exe -fL -o bentv-lite.apk https://bentv.cn/download/bentv-lite.apk
+adb install -r bentv-lite.apk
 adb shell pm grant cn.bentv.launcher.lite android.permission.WRITE_SECURE_SETTINGS
 adb shell am start -n cn.bentv.launcher.lite/.HomeActivity
 ```
 
-If the site's download fails, use `https://github.com/wearebug/BenTV/releases/latest/download/aerial-lite.apk`. `adb install` must print `Success`. The third line is for the brightness slider; Android 4.0 refuses it, which is fine.
+If the site's download fails, use `https://github.com/wearebug/BenTV/releases/latest/download/bentv-lite.apk`. `adb install` must print `Success`. The third line is for the brightness slider; Android 4.0 refuses it, which is fine.
 
 **Make it the home screen**: Android 4.x has no command for this. Ask the user to **press Home on the remote**; when Android asks which app to use, choose **Aerial Lite**, then **Always** (some systems say "Set as default").
 

@@ -25,7 +25,7 @@ class DownloadTest(unittest.TestCase):
             (root / 'crc').write_bytes(valid.replace(b'fixture dex payload', b'corrupt dex payload'))
             (root / 'html').write_bytes(b'<html>gateway error</html>')
             (root / 'empty').write_bytes(b'')
-            old = root / ('aerial-' + flavor + '.apk')
+            old = root / ('bentv-' + flavor + '.apk')
             old.write_bytes(b'previous file: do not remove on failure')
             scripts = {
                 'curl': '''#!/usr/bin/env bash
@@ -88,7 +88,7 @@ esac
                 'downloads': (root/'curl.log').read_text().splitlines() if (root/'curl.log').exists() else [],
                 'installed': (root/'installed').read_bytes() if (root/'installed').exists() else None,
                 'valid': valid, 'output': old.read_bytes(),
-                'leftovers': [p.name for p in root.glob('aerial-*') if p != old],
+                'leftovers': [p.name for p in root.glob('bentv-*') if p != old],
             }
 
     def test_missing_unzip_fails_closed_before_download(self):
@@ -110,7 +110,7 @@ esac
             with self.subTest(flavor=flavor):
                 got = self.run_download(flavor=flavor)
                 self.assertEqual(len(got['downloads']), 1)
-                self.assertIn('https://github.com/wearebug/BenTV/releases/latest/download/aerial-' + flavor + '.apk',
+                self.assertIn('https://github.com/wearebug/BenTV/releases/latest/download/bentv-' + flavor + '.apk',
                               got['downloads'][0])
                 self.assertEqual(got['installed'], got['valid'])
                 self.assertEqual(got['leftovers'], [])

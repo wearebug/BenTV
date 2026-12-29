@@ -100,7 +100,7 @@ def main():
                     return 1
                 if stage == "4":
                     print("The TV downloaded the APK but refused to install it. TCL refuses any APK that "
-                          "declares a home screen: push aerial-guard.apk.", file=sys.stderr)
+                          "declares a home screen: push bentv-guard.apk.", file=sys.stderr)
                     return 1
         # The TV drops a quiet session, and with it the pending install.
         if time.monotonic() - last_beat > 5:

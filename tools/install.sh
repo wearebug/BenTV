@@ -167,11 +167,11 @@ grant() {
 # Never pass an interrupted or corrupt download to the TV, even if curl exits successfully.
 # A subshell keeps this temporary-file trap separate from the ADB disconnect trap.
 download_apk() (
-  local flavor=$1 out="${TMPDIR:-/tmp}/aerial-$1.apk" partial url
+  local flavor=$1 out="${TMPDIR:-/tmp}/bentv-$1.apk" partial url
   command -v unzip >/dev/null || { echo "unzip is required to check downloaded APKs. Install unzip and run again." >&2; return 1; }
-  partial=$(mktemp "${TMPDIR:-/tmp}/aerial-$flavor.XXXXXX") || return 1
+  partial=$(mktemp "${TMPDIR:-/tmp}/bentv-$flavor.XXXXXX") || return 1
   trap 'rm -f "$partial"' EXIT
-  for url in "https://github.com/$REPO/releases/latest/download/aerial-$flavor.apk"; do
+  for url in "https://github.com/$REPO/releases/latest/download/bentv-$flavor.apk"; do
     echo "Downloading $url" >&2
     if curl -fL --progress-bar --connect-timeout 10 -o "$partial" "$url"; then
       if unzip -tq "$partial" </dev/null >/dev/null 2>&1; then
@@ -182,7 +182,7 @@ download_apk() (
       echo "Downloaded APK is incomplete or corrupt: $url" >&2
     fi
   done
-  echo "Could not download a complete aerial-$flavor.apk" >&2
+  echo "Could not download a complete bentv-$flavor.apk" >&2
   return 1
 )
 

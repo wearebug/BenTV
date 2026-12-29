@@ -1170,13 +1170,13 @@ adb -s $XIAOMI_TV:5555 shell "dumpsys package dexopt | grep -A2 'cn.bentv.launch
 
 1. `app/build.gradle.kts` 里 `versionCode` 加 1，并更新 `versionName`。2.1 之后版本名每次加 0.01：2.11、2.12、2.13……（户主 2026-11-19 定）。不要在 2.11 之后写 2.2：`Updates.newer` 按数字逐段比，2.2 比 2.11 旧，电视不会提示升级；到 2.99 之后怎么排先问户主。
 2. `./gradlew assembleStandardRelease assembleGuardRelease`（必须有 `local/signing.*`，否则签名不一致，用户无法覆盖安装）。
-3. 发布时 APK 要改名为 `aerial-standard.apk` 和 `aerial-guard.apk`，`tools/install.sh` 和官网都按这两个名字从 `releases/latest/download/` 下载：
+3. 发布时 APK 要改名为 `bentv-standard.apk` 和 `bentv-guard.apk`，`tools/install.sh` 和官网都按这两个名字从 `releases/latest/download/` 下载：
    ```bash
-   cp app/build/outputs/apk/standard/release/app-standard-release.apk /tmp/aerial-standard.apk
-   cp app/build/outputs/apk/guard/release/app-guard-release.apk /tmp/aerial-guard.apk
-   gh release create vX.Y /tmp/aerial-standard.apk /tmp/aerial-guard.apk /tmp/aerial-lite.apk --title "Aerial X.Y" --notes "..."
+   cp app/build/outputs/apk/standard/release/app-standard-release.apk /tmp/bentv-standard.apk
+   cp app/build/outputs/apk/guard/release/app-guard-release.apk /tmp/bentv-guard.apk
+   gh release create vX.Y /tmp/bentv-standard.apk /tmp/bentv-guard.apk /tmp/bentv-lite.apk --title "Aerial X.Y" --notes "..."
    ```
-   1.59 起附上 Lite：`./gradlew :lite:assembleRelease`（不要带 `-Pnohome`）后 `cp lite/build/outputs/apk/release/lite-release.apk /tmp/aerial-lite.apk`。Lite 的 versionCode 独立，改了 Lite 才加 1。
+   1.59 起附上 Lite：`./gradlew :lite:assembleRelease`（不要带 `-Pnohome`）后 `cp lite/build/outputs/apk/release/lite-release.apk /tmp/bentv-lite.apk`。Lite 的 versionCode 独立，改了 Lite 才加 1。
 4. 运行 `tools/deploy-site.sh`（在 main 上、`tools/` 已提交）。国内访问 GitHub 慢或打不开，所以官网自己放一份最新 Release 的 APK 和安装脚本：脚本把 Release 的两个 APK 下载到 `site/download/`，把 `tools/get.sh` 复制成 `site/install.sh`，把 `install.sh`、`restore.sh`、`tcast-push.py` 复制到 `site/tools/`，再部署官网；图标库的图从 `local/dangbei-icons/icons` 生成到 `site/icons/`，没有 `local/` 时脚本拒绝部署。这些副本不进版本库（见 `.gitignore`）。**每次发版都要跑一次**，否则官网上的 APK 还是旧版。`get.sh`、`install.sh` 先从官网下载，失败再从 GitHub 下载。
 5. 官网 `site/` 有中文（`index.html`）和英文（`en/index.html`）两页，共用 `style.css` 和 `app.js`（页面里的 `window.T` 放各自的文案和 Agent 提示词）。页面开头的小脚本按浏览器语言跳转，用户点过语言切换后以用户的选择为准（`localStorage` 的 `aerial-lang`）。改文案时两页都要改，README 也一样（`README.md` 中文、`README.en.md` 英文）。改了 `style.css` 或 `app.js` 要把页面里引用的 `?v=` 加 1。官网是 Cloudflare Worker 静态资源（配置见 `wrangler.jsonc`），绑定在 https://aerial.qust.me 和 https://tv.qust.me。改完官网也用 `tools/deploy-site.sh` 部署（直接 `npx wrangler@4 deploy` 会把官网上的 APK 和脚本删掉）。`site/_headers` 让图片在浏览器里缓存 7 天，所以替换截图时要把 `index.html` 里图片地址的 `?v=` 加 1，否则用户看到的还是旧图。`site/_redirects` 把旧地址 `/download/standard`、`/download/guard` 跳转到 `site/download/` 里的 APK。`site/agent.md`（中文）和 `site/en/agent.md`（英文）是给 Agent 看的安装说明，官网和 README 的 Agent 提示词只让 Agent 去读它；里面的 Windows 逐条步骤照抄了 `tools/install.sh` 和 `tools/restore.sh`，改这两个脚本时要一起改。
 

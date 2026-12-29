@@ -70,7 +70,7 @@ adb shell getprop ro.build.version.release
 
 Aerial 有两个版本，**按第一条的数字选，只装对应的那一个**：
 
-- **21 及以上**（Android 5.0+）：装完整版 Aerial（包名 `cn.bentv.launcher`），继续第 3 步。**不要装 `aerial-lite.apk`**：系统不会拦它，但装上会多出一个桌面候选，可能让电视清掉现在的默认桌面。
+- **21 及以上**（Android 5.0+）：装完整版 Aerial（包名 `cn.bentv.launcher`），继续第 3 步。**不要装 `bentv-lite.apk`**：系统不会拦它，但装上会多出一个桌面候选，可能让电视清掉现在的默认桌面。
 - **14–20**（Android 4.0–4.4）：装 Aerial Lite（包名 `cn.bentv.launcher.lite`），**跳过第 3 步和后面的「验收」**，改做下面的「Android 4.0–4.4：装 Aerial Lite」。完整版在这些电视上装不上（`INSTALL_FAILED_OLDER_SDK`）。
 - **小于 14**（Android 3.x 及更老）：不支持，直接告诉用户。
 - **没有输出或报错**：先弄清原因（连接是否还在、`adb devices` 是否是 `device`），不要猜版本。
@@ -98,15 +98,15 @@ curl -fsSL https://bentv.cn/install.sh | KEEP_ADB=1 TV=<IP> bash
 
 1. 下载 APK：
    ```powershell
-   curl.exe -fL -o aerial-standard.apk https://bentv.cn/download/aerial-standard.apk
+   curl.exe -fL -o bentv-standard.apk https://bentv.cn/download/bentv-standard.apk
    ```
-   官网下载失败时改用 `https://github.com/wearebug/BenTV/releases/latest/download/aerial-standard.apk`。
+   官网下载失败时改用 `https://github.com/wearebug/BenTV/releases/latest/download/bentv-standard.apk`。
 
-2. 安装：`adb install -r aerial-standard.apk`，输出 `Success` 继续。失败时：
+2. 安装：`adb install -r bentv-standard.apk`，输出 `Success` 继续。失败时：
    - 输出里有 **`INSTALL_FAILED_VERIFICATION_FAILURE`**，或者 `install apk has be disabled from pm`（TCL 安卓 5.1）：这是 TCL，它拒绝一切 adb 安装。按下面「TCL 安装」处理，装好后从第 3 条继续。
    - 输出里有 **`INSTALL_FAILED_USER_RESTRICTED`**（创维等）：见「常见情况」里的创维一条，处理后再装。
    - 输出里有 **`INSTALL_PARSE_FAILED_INCONSISTENT_CERTIFICATES`** 或 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`：电视上的 Aerial 是别人用另一把钥匙签的，不能覆盖。先问户主：卸载（`adb uninstall cn.bentv.launcher`）会丢掉它的设置、壁纸和照片，同意后再装。有的固件（TCL 安卓 5.1）失败时 `adb` 照样返回 0，只看输出里有没有 `Success`。
-   - 其他失败（比如固件不许装桌面类 App，OPPO 电视报 `INSTALL_FAILED_DUPLICATE_PERMISSION: App installation is banned, because of launcher categories`）：改用 `aerial-guard.apk`（同一个地址，把 `standard` 换成 `guard`）再装。
+   - 其他失败（比如固件不许装桌面类 App，OPPO 电视报 `INSTALL_FAILED_DUPLICATE_PERMISSION: App installation is banned, because of launcher categories`）：改用 `bentv-guard.apk`（同一个地址，把 `standard` 换成 `guard`）再装。
 
 3. 授予只有 adb 能给的权限（某条报错可以忽略，继续下一条）：
    ```
@@ -191,12 +191,12 @@ curl -fsSL https://bentv.cn/install.sh | KEEP_ADB=1 TV=<IP> bash
 TCL 只能通过电视自带的「多屏互动」安装，要用 guard 版。macOS / Linux 的一行命令会自动处理，Windows 上需要 Python 3（`python --version`；没有就让用户先装 Python）：
 
 ```powershell
-mkdir aerial-tcl; cd aerial-tcl
-curl.exe -fL -o Aerial.apk https://bentv.cn/download/aerial-guard.apk
+mkdir bentv-tcl; cd bentv-tcl
+curl.exe -fL -o bentv-guard.apk https://bentv.cn/download/bentv-guard.apk
 curl.exe -fL -o tcast-push.py https://bentv.cn/tools/tcast-push.py
 adb reverse tcp:8765 tcp:8765
 Start-Process python -ArgumentList '-m','http.server','8765','--bind','127.0.0.1' -WindowStyle Hidden
-python tcast-push.py <IP> http://127.0.0.1:8765/Aerial.apk cn.bentv.launcher Aerial 0 180
+python tcast-push.py <IP> http://127.0.0.1:8765/bentv-guard.apk cn.bentv.launcher BenTV 0 180
 ```
 
 运行最后一条后，请用户在电视右上角的提示里**先按「右」再按确认，选「同意」**。脚本打印装好后，结束 `python -m http.server` 进程，运行 `adb reverse --remove tcp:8765`，再回到上面 Windows 第 3 条。
@@ -216,13 +216,13 @@ curl -fsSL https://bentv.cn/install.sh | TV=<IP> bash
 **Windows** 逐条运行：
 
 ```powershell
-curl.exe -fL -o aerial-lite.apk https://bentv.cn/download/aerial-lite.apk
-adb install -r aerial-lite.apk
+curl.exe -fL -o bentv-lite.apk https://bentv.cn/download/bentv-lite.apk
+adb install -r bentv-lite.apk
 adb shell pm grant cn.bentv.launcher.lite android.permission.WRITE_SECURE_SETTINGS
 adb shell am start -n cn.bentv.launcher.lite/.HomeActivity
 ```
 
-官网下载失败时改用 `https://github.com/wearebug/BenTV/releases/latest/download/aerial-lite.apk`。`adb install` 要输出 `Success`。第三条用来调亮度，Android 4.0 会报错，忽略即可。
+官网下载失败时改用 `https://github.com/wearebug/BenTV/releases/latest/download/bentv-lite.apk`。`adb install` 要输出 `Success`。第三条用来调亮度，Android 4.0 会报错，忽略即可。
 
 **设为桌面**：4.x 没有能从命令行设默认桌面的办法。请用户**按遥控器的主页键**，系统问「使用哪个应用」时选 **Aerial Lite**，再选「**始终**」（有的系统叫「总是」「设为默认」）。
 

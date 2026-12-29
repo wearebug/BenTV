@@ -262,7 +262,7 @@
       </div>
 
       <div class="panel" data-panel="manual">
-        <p>Download <a href="../download/aerial-standard.apk"><b>aerial-standard.apk</b></a>, then run:</p>
+        <p>Download <a href="../download/bentv-standard.apk"><b>bentv-standard.apk</b></a>, then run:</p>
         <div class="code"><button class="copy" data-copy="manualcmd">Copy</button><pre id="manualcmd"></pre></div>
         <p class="note">TVs that only offer Wireless debugging (step 1) come in two kinds:<br><b>With a pairing-code entry</b> (Sony BRAVIA on Android 14 and similar): pair first as in step 1, then run <code>adb tcpip 5555</code> once connected, so the first line of the commands is 5555; without that, use the IP:port from the main Wireless debugging screen on the first line.<br><b>Without a pairing-code entry</b> (TCL Q10M, Q10L, Crane 6 Ultra and similar): follow the <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/adb-by-brand.md">by-brand guide</a> (Chinese) and connect the TV to a computer with a USB cable, then run <code>adb tcpip 5555</code> once authorized; until you do, the first line's <code>:5555</code> will not connect.</p>
       </div>
@@ -281,9 +281,9 @@
       <div class="panel" data-panel="usb">
         <p>No computer, and no need for steps 1 and 2 above: copy the APK to a USB drive, plug it into the TV, and open it with the TV's file manager to install.</p>
         <ul>
-          <li><a href="../download/aerial-standard.apk"><b>aerial-standard.apk</b></a>: try this first on Android 5.0 and later.</li>
-          <li><a href="../download/aerial-guard.apk"><b>aerial-guard.apk</b></a>: use this if the first is refused because the TV won't install home-screen apps.</li>
-          <li><a href="../download/aerial-lite.apk"><b>aerial-lite.apk</b></a>: Aerial Lite (a beta) for old TVs and boxes on Android 4.0-4.4. The Agent and One command tabs pick Lite on their own, never the wrong one.</li>
+          <li><a href="../download/bentv-standard.apk"><b>bentv-standard.apk</b></a>: try this first on Android 5.0 and later.</li>
+          <li><a href="../download/bentv-guard.apk"><b>bentv-guard.apk</b></a>: use this if the first is refused because the TV won't install home-screen apps.</li>
+          <li><a href="../download/bentv-lite.apk"><b>bentv-lite.apk</b></a>: Aerial Lite (a beta) for old TVs and boxes on Android 4.0-4.4. The Agent and One command tabs pick Lite on their own, never the wrong one.</li>
         </ul>
         <p>Once it's installed, <b>press Home on the remote</b>. If Android asks which app to use, choose <b>Aerial</b>, then <b>Always</b>, and you're done; stock Android TV usually works this way.</p>
         <p>If Home goes straight back to the old home screen without asking (most Chinese-brand TVs): open Aerial from the app list. It shows "Make Aerial Your Home Screen", whose entries open the TV's settings for the home guard (Accessibility) and notification access. If the TV's settings don't have them, Aerial works only as an ordinary app opened from the app list; to take over Home, set it up once with a computer or an agent (it installs over, settings stay).</p>
@@ -331,7 +331,7 @@
       </details>
       <details>
         <summary>My firmware won't install home-screen apps?</summary>
-        <p>Install the build that doesn't declare itself a home screen: add <code>-s guard</code> to the end of the one-line command, or download <a href="../download/aerial-guard.apk">aerial-guard.apk</a> for a manual install.</p>
+        <p>Install the build that doesn't declare itself a home screen: add <code>-s guard</code> to the end of the one-line command, or download <a href="../download/bentv-guard.apk">bentv-guard.apk</a> for a manual install.</p>
       </details>
       <details>
         <summary>Do my subscriptions, Xiaoai, Xiaomi account or cable TV change?</summary>
@@ -375,7 +375,7 @@
       Aerial is an independent open-source project (MIT), not affiliated with Apple, Xiaomi, TCL, Haier, OPPO or Sony; brand logos belong to their owners.<br>
       Aerial films © Apple. Daily photos from Bing, © their respective owners.
     </div>
-    <div><a href="https://github.com/wearebug/BenTV">GitHub</a> · <a href="../download/aerial-standard.apk">Download</a> · <a href="https://github.com/wearebug/BenTV/issues">Feedback</a> · <a href="../" data-lang="zh" lang="zh-CN">中文</a></div>
+    <div><a href="https://github.com/wearebug/BenTV">GitHub</a> · <a href="../download/bentv-standard.apk">Download</a> · <a href="https://github.com/wearebug/BenTV/issues">Feedback</a> · <a href="../" data-lang="zh" lang="zh-CN">中文</a></div>
   </div>
 </footer>
 

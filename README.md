@@ -25,18 +25,13 @@
 
 ![Aerial 首页](site/img/home.jpg)
 
-|                        电视自带的桌面                       |           换上 Aerial 之后          |
+|                        电视自带的桌面                       |             换上 BenTV 之后            |
 | :--------------------------------------------------: | :-----------------------------: |
 | ![电视自带的桌面：满屏剧集推荐、会员和限免角标](site/img/stock-xiaomi.jpg) | ![Aerial 首页](site/img/home.jpg) |
 
 </div>
 
 ## 功能
-
-<p align="center">  
-  <img src="site/img/focus.jpg" width="49%" alt="第一排的玻璃底板">  
-  <img src="site/img/grid.jpg" width="49%" alt="往下滚动后的应用网格，中间有一个文件夹">  
-</p>
 
 - **首页**：常用的一排 App 放在屏幕下方的玻璃底板上，往下是全部 App。小米「应用中心」「米家」这类藏起来的系统 App 也在。
 - **整理**：长按 OK 键（或按菜单键）可以移动、放进文件夹、隐藏、卸载，或者设成「开机时打开」（开机、待机醒来直接进这个 App 或信号源）。固定到主屏幕的 HDMI 可以选接的是 Apple TV、PlayStation、Switch、Xbox、电脑等，换成对应的图标，也能在手机上起名字。
@@ -47,14 +42,14 @@
 - **壁纸**：必应每日精选、14 张内置壁纸、用手机扫码传的照片和视频，或者航拍：停在主屏幕 10 秒后在磁贴后面播放，按任意键停在当前画面。
 - **个性化**：每排 4、5 或 6 个 App，单排或双排、时钟大小和位置、App 名称、焦点样式、按键声音，都能改。
 
-<p align="center">  
-  <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">  
-  <img src="site/img/control-center.jpg" width="49%" alt="控制中心">  
+<p align="center">    
+  <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">    
+  <img src="site/img/control-center.jpg" width="49%" alt="控制中心">    
 </p>
 
-<p align="center">  
-  <img src="site/img/screensaver-aerial.jpg" width="49%" alt="航拍屏保">  
-  <img src="site/img/columns.jpg" width="49%" alt="个性化：每排 App 选 4、5 或 6 个">  
+<p align="center">    
+  <img src="site/img/screensaver-aerial.jpg" width="49%" alt="航拍屏保">    
+  <img src="site/img/columns.jpg" width="49%" alt="个性化：每排 App 选 4、5 或 6 个">    
 </p>
 
 ## 安装
@@ -117,14 +112,14 @@ curl -fsSL https://bentv.cn/install.sh | KEEP_ADB=1 TV=192.168.1.20 bash
 
 只有无线调试的电视（见第 1 步）先 `export ADB_PAIR=<配对屏 IP:端口> ADB_CODE=<6 位配对码> ADB_CONNECT=<无线调试主页 IP:端口>`，再跑上面的命令；没有配对码入口的（TCL Q10M、Q10L、鹤 6 Ultra 等）先按[分品牌说明](docs/devices/adb-by-brand.md)用数据线连一次、运行 `adb tcpip 5555`，之后照常跑上面的命令。
 
-**手动**：下载 [aerial-standard.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-standard.apk)。只有无线调试的电视（见第 1 步）按下面两种情况之一先处理好，再运行命令：
+**手动**：下载 [bentv-standard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-standard.apk)。只有无线调试的电视（见第 1 步）按下面两种情况之一先处理好，再运行命令：
 
 - **有配对码入口**（索尼 BRAVIA 的 Android 14 等）：按第 1 步配对，连上后运行一次 `adb tcpip 5555`，命令的第一行才用 5555；不运行的话，第一行换成无线调试主页面的 IP:端口，其余不变。
 - **没有配对码入口**（TCL Q10M、Q10L、鹤 6 Ultra 等）：按[分品牌说明](docs/devices/adb-by-brand.md)用数据线把电视连到电脑，授权后运行一次 `adb tcpip 5555`；没走这一步时，命令第一行的 `adb connect <电视IP>:5555` 不适用。
 
 ```bash
 adb connect 192.168.1.20:5555
-adb install -r aerial-standard.apk
+adb install -r bentv-standard.apk
 adb shell pm grant cn.bentv.launcher android.permission.WRITE_SECURE_SETTINGS
 adb shell cmd notification allow_listener cn.bentv.launcher/cn.bentv.launcher.guard.RevivalListener
 adb shell appops set cn.bentv.launcher SYSTEM_ALERT_WINDOW allow
@@ -138,15 +133,16 @@ Windows 用 Agent 装，或照[安装说明](site/agent.md)里的 Windows 步骤
 
 **U 盘（不用电脑）**：下载 APK 拷进 U 盘，用电视的文件管理器打开安装。
 
-| 下载                                                                         | 用在                                         |
-| -------------------------------------------------------------------------- | ------------------------------------------ |
-| [aerial-standard.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-standard.apk) | Android 5.0 及以上，先装这个                       |
-| [aerial-guard.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-guard.apk)       | standard 装不上、提示不允许安装桌面类 App 时              |
-| [aerial-lite.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-lite.apk)         | Android 4.0–4.4（见下面的 [Aerial Lite](#lite)） |
+| 下载                                                                                                    | 用在                                         |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| [bentv-standard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-standard.apk) | Android 5.0 及以上，先装这个                       |
+| [bentv-guard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-guard.apk)       | standard 装不上、提示不允许安装桌面类 App 时              |
+| [bentv-lite.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-lite.apk)         | Android 4.0–4.4（见下面的 [Aerial Lite](#lite)） |
 
 装好后按主页键：系统问「使用哪个应用」时选 Aerial、再选「始终」就设好了（原生 Android TV 一般是这样）。直接回到原桌面、不问（国产电视大多这样）时，从「我的应用」打开 Aerial，它会弹出「设为主屏幕」，按里面的入口去电视设置里打开桌面守护（无障碍）和通知使用权；电视设置里没有这些入口时，Aerial 只能当普通 App 用，要接管主页键还得用上面的命令或 Agent 设置一次（覆盖安装，不丢设置）。
 
 **升级**：1.32 起，有新版本时控制中心会出现「有新版本」，点进去选「下载并安装」，在电视自己的安装界面确认（小米、TCL 上验证过），装完回到 Aerial，设置都保留。电视不让 App 安装应用时，升级就是再运行一次安装命令：升级页上有二维码，手机扫码能直接复制这台电视的命令，或者交给 Agent。1.31 及以前没有这个按钮，这一次还是要再运行一次安装命令。
+
 
 ### <a id="lite"></a>Android 4.0–4.4 老电视：Aerial Lite（测试版）
 
@@ -160,16 +156,16 @@ Android 4.0–4.4 的老电视、老盒子装不了完整版（界面框架最�
 curl -fsSL https://bentv.cn/install.sh | TV=192.168.1.20 bash -s lite
 ```
 
-**手动**：下载 [aerial-lite.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-lite.apk)，然后：
+**手动**：下载 [bentv-lite.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-lite.apk)，然后：
 
 ```bash
 adb connect 192.168.1.20:5555
-adb install -r aerial-lite.apk
+adb install -r bentv-lite.apk
 adb shell pm grant cn.bentv.launcher.lite android.permission.WRITE_SECURE_SETTINGS   # 调亮度用；Android 4.0 会报错，可以忽略
 adb shell am start -n cn.bentv.launcher.lite/.HomeActivity
 ```
 
-**U 盘**：把 `aerial-lite.apk` 拷进 U 盘，用电视的文件管理器打开安装。
+**U 盘**：把 `bentv-lite.apk` 拷进 U 盘，用电视的文件管理器打开安装。
 
 **装好以后**：按遥控器的**主页键**，系统问「使用哪个应用」时选 **Aerial Lite**，再选「**始终**」。不弹出选择、直接回到原桌面，说明固件把主页键锁在了自家桌面，这时只能从应用列表打开 Lite。
 
@@ -192,15 +188,13 @@ curl -fsSL https://bentv.cn/install.sh | TV=192.168.1.20 bash -s restore
 请在我的电脑上亲自运行命令，最后把 settings get secure enabled_accessibility_services 和按主页键后的 dumpsys window | grep mCurrentFocus 原始输出贴给我。
 ```
 
-
 ### 常见问题
 
 - **我的电视能用吗**：见下面的[支持的机型](#支持的机型)。
-
 - **只用 U 盘装了 APK**：1.32 起「我的应用」里有 Aerial 的图标，打开后会提示怎么设为主屏幕。只装 APK 时按主页键、开机和待机后还是原桌面，要用上面的命令或 Agent 再设置一次（会覆盖安装，不丢设置）。
 - **TCL 弹出「多屏互动」**：按遥控器「右」再按确认，选「同意」。
 - **创维 `adb install` 报 `INSTALL_FAILED_USER_RESTRICTED`**：先运行 `adb shell settings put global verifier_verify_adb_installs 0` 再装（用户反馈，详见[安装说明](site/agent.md#常见情况)）。
-- **提示不允许安装桌面类 App**：命令最后加 `-s guard`，或下载 [aerial-guard.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-guard.apk)。
+- **提示不允许安装桌面类 App**：命令最后加 `-s guard`，或下载 [bentv-guard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-guard.apk)。
 - **`KEEP_ADB=1` 是什么**：小米待机后会关掉 ADB，加上它 Aerial 会重新打开，方便以后升级。
 - **电视开了 ADB，电脑却连不上**：电脑上的代理或 VPN 开着 TUN 模式时，局域网连接可能被它接管，先关掉 TUN 再连（[#1923](https://github.com/pengchujin/aerial-tv/issues/1923)）。
 - **原来的桌面、会员、小爱、账号和有线电视还在吗**：都在。Aerial 只换桌面，原来的桌面在 App 列表里（小米影视、PatchWall 从「桌面」磁贴进），小爱同学、小米账号、有线电视照常。开机广告是固件播的，去不掉。
@@ -213,32 +207,32 @@ curl -fsSL https://bentv.cn/install.sh | TV=192.168.1.20 bash -s restore
 
 ✅ 能用　⚠️ 能用，有限制　❌ 暂时接管不了。大多来自用户反馈，带「笔记」的有详细记录。
 
-| 品牌 | 机型 | 系统 | 情况 |
-|---|---|---|---|
-| 小米 / Redmi | MiTV-MFTR0（Redmi X65 2026）、MFFU0、MTSU0（S65 Mini LED 2026 至尊版） | Android 14 | ✅ 日常使用（[MFTR0](docs/devices/xiaomi-mitv-mftr0.md)、[MFFU0](docs/devices/xiaomi-mitv-mffu0.md)、[MTSU0](docs/devices/xiaomi-mitv-mtsu0.md)） |
-| 小米 / Redmi | MiTV-ASTR0（红米 A Pro 75，HyperOS 2） | Android 11 | ✅ 主页键、重启、待机唤醒、音量亮度正常（[#1042](https://github.com/pengchujin/aerial-tv/issues/1042)）；机身只有 2 个 HDMI，固件登记了 4 个，下个版本只列 2 个；实体遥控器按主页键会先闪一下小米桌面（[#1517](https://github.com/pengchujin/aerial-tv/issues/1517)） |
-| 小米 / Redmi | MiTV-ASTR0（HyperOS，安卓 14 固件） | Android 14 | ✅ 主页键、断电重启、待机唤醒、信号源、音量亮度、航拍屏保、手机页都正常；开机先出几秒小米桌面再切到 Aerial（[#1942](https://github.com/pengchujin/aerial-tv/issues/1942)） |
-| 小米 | MiTV-ASTP0、ASTP1、NSOP0、MFTP0 | Android 9 | ✅ MFTP0 被系统清理后约 30–60 秒才回来（[笔记](docs/devices/xiaomi-mitv-mftp0.md)） |
-| 小米 | 小米电视 4 / 4A / 4X / 3S、小米盒子 4 | Android 6 | ✅ 1.43 起；按主页键后几秒才回到 Aerial（[笔记](docs/devices/xiaomi-android6.md)）；4X55 在 2.35 上不用另外适配（[#2112](https://github.com/pengchujin/aerial-tv/issues/2112)） |
-| 小米 | 小米电视 2S（MIUITV 1.3.33） | Android 5.1 | ✅ U 盘装全量版，在控制中心打开桌面守护后主页键、断电重启、待机唤醒都回到 Aerial（[#1237](https://github.com/pengchujin/aerial-tv/issues/1237)） |
-| 小米 | 小米电视 2（MiTV2-49） | Android 4.3 | ❌ Aerial Lite 能装能跑，但主页键由系统直接打开小米桌面，当不了桌面（[#770](https://github.com/pengchujin/aerial-tv/issues/770)） |
-| 华为 | M330 盒子 | Android 4.4 | ❌ Aerial Lite 能装，但固件每次开机把默认桌面改回华为桌面（[#850](https://github.com/pengchujin/aerial-tv/issues/850)） |
-| 华为 | Vision 智慧屏 86（KEPL-280D，HarmonyOS 4.3） | Android 10 | ⚠️ 默认桌面、守护、屏保、开机进入、主页键都正常；控制中心的设置 / 网络 / 声音打不开（华为签名权限），亮度条调不动背光，没有信号源列表（[#1830](https://github.com/pengchujin/aerial-tv/issues/1830)） |
-| 小米（峰米） | Ultraman 系列投影仪 | Android 9 | ✅（[笔记](docs/devices/xiaomi-ultraman-projector.md)） |
-| TCL | MT5879 国行、98T8H | Android 11 | ✅ 日常使用（[笔记](docs/devices/tcl-mt5879-cn.md)；98T8H 见 [#803](https://github.com/pengchujin/aerial-tv/issues/803)） |
-| TCL | Q9L Pro | Android 14 | ⚠️ 只能 USB 线连 adb；要在电视管家里允许 Aerial 自启；信号源 1.77 起能切（[#792](https://github.com/pengchujin/aerial-tv/issues/792)） |
-| TCL | 85T7L Pro（MT9655_4K_CN） | Android 14 | ⚠️ 只能 USB 线连 adb（无线 adb 只在 IPv6 上监听，连不上）；standard 装不上，guard 版把 `boot_app_componentname` 设成 Aerial 后重启进 Aerial，守护保持（[#1398](https://github.com/pengchujin/aerial-tv/issues/1398)） |
-| TCL | 85Q9L Pro（MT9655_4K_CN） | Android 14 | ✅ standard 版完整接管（先多屏互动装 guard，再应用内升级成 standard）；无线 adb 只有 TLS、配对不了，用 USB A 对 A 线授权；断电和长时间待机还没试（[#1726](https://github.com/pengchujin/aerial-tv/issues/1726)） |
-| TCL | 65T7L（MT9655_4K_CN） | Android 14 | ✅ guard 版，USB A 对 A 线授权后 `adb install` 被拒，走多屏互动推送装上；主页键、待机唤醒正常，重启还没试（[#1547](https://github.com/pengchujin/aerial-tv/issues/1547)） |
-| TCL | 65V8E（tc8000 ay30a2） | Android 11 | ✅ 断电开机先显示原桌面 6–8 秒（[#1137](https://github.com/pengchujin/aerial-tv/issues/1137)） |
-| TCL | 65V8M Pro（T966D5，V066） | Android 14 | ⚠️ guard 版重启后自行进入 Aerial，从设置按主页键能返回。重启后桌面守护曾短暂未绑定。[实机记录](docs/devices/ffalcon-t966d5.md#tcl-65v8m-pro) |
-| 雷鸟 | 75S78A Plus（FFALCON T966D5） | Android 14 | ❌ 固件约每分钟清掉无障碍，主页键接管不了；`boot_app_componentname` 能让开机进 Aerial（[笔记](docs/devices/ffalcon-t966d5.md)） |
-| 雷鸟 | 鹤 6 2027 款 55 英寸（T966D5 / AU01） | Android 14 | ⚠️ guard 版，把 `boot_app_componentname` 设成 Aerial 后重启进 Aerial，守护在；只试过一次重启（[#1185](https://github.com/pengchujin/aerial-tv/issues/1185)） |
-| TCL | 75V2（m7221） | Android 8 | ✅ 免 root，开机直达（[笔记](docs/devices/tcl-m7221-cn.md)） |
-| TCL | 55Q9（X5，m7221） | Android 8 | ✅ guard 版，主页键、重启、待机、音量亮度、屏保、手机页都正常；设置里 ADB 开关是隐藏的，要用遥控器打开（[#1371](https://github.com/pengchujin/aerial-tv/issues/1371)） |
+| 品牌         | 机型                                                            | 系统             | 情况                                                                                                                                                                                                                                                                                      |
+| ---------- | ------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 小米 / Redmi | MiTV-MFTR0（Redmi X65 2026）、MFFU0、MTSU0（S65 Mini LED 2026 至尊版） | Android 14     | ✅ 日常使用（[MFTR0](docs/devices/xiaomi-mitv-mftr0.md)、[MFFU0](docs/devices/xiaomi-mitv-mffu0.md)、[MTSU0](docs/devices/xiaomi-mitv-mtsu0.md)）                                                                                                                                                |
+| 小米 / Redmi | MiTV-ASTR0（红米 A Pro 75，HyperOS 2）                             | Android 11     | ✅ 主页键、重启、待机唤醒、音量亮度正常（[#1042](https://github.com/pengchujin/aerial-tv/issues/1042)）；机身只有 2 个 HDMI，固件登记了 4 个，下个版本只列 2 个；实体遥控器按主页键会先闪一下小米桌面（[#1517](https://github.com/pengchujin/aerial-tv/issues/1517)）                                                                                  |
+| 小米 / Redmi | MiTV-ASTR0（HyperOS，安卓 14 固件）                                  | Android 14     | ✅ 主页键、断电重启、待机唤醒、信号源、音量亮度、航拍屏保、手机页都正常；开机先出几秒小米桌面再切到 Aerial（[#1942](https://github.com/pengchujin/aerial-tv/issues/1942)）                                                                                                                                                                 |
+| 小米         | MiTV-ASTP0、ASTP1、NSOP0、MFTP0                                  | Android 9      | ✅ MFTP0 被系统清理后约 30–60 秒才回来（[笔记](docs/devices/xiaomi-mitv-mftp0.md)）                                                                                                                                                                                                                     |
+| 小米         | 小米电视 4 / 4A / 4X / 3S、小米盒子 4                                  | Android 6      | ✅ 1.43 起；按主页键后几秒才回到 Aerial（[笔记](docs/devices/xiaomi-android6.md)）；4X55 在 2.35 上不用另外适配（[#2112](https://github.com/pengchujin/aerial-tv/issues/2112)）                                                                                                                                     |
+| 小米         | 小米电视 2S（MIUITV 1.3.33）                                        | Android 5.1    | ✅ U 盘装全量版，在控制中心打开桌面守护后主页键、断电重启、待机唤醒都回到 Aerial（[#1237](https://github.com/pengchujin/aerial-tv/issues/1237)）                                                                                                                                                                             |
+| 小米         | 小米电视 2（MiTV2-49）                                              | Android 4.3    | ❌ Aerial Lite 能装能跑，但主页键由系统直接打开小米桌面，当不了桌面（[#770](https://github.com/pengchujin/aerial-tv/issues/770)）                                                                                                                                                                                    |
+| 华为         | M330 盒子                                                       | Android 4.4    | ❌ Aerial Lite 能装，但固件每次开机把默认桌面改回华为桌面（[#850](https://github.com/pengchujin/aerial-tv/issues/850)）                                                                                                                                                                                         |
+| 华为         | Vision 智慧屏 86（KEPL-280D，HarmonyOS 4.3）                        | Android 10     | ⚠️ 默认桌面、守护、屏保、开机进入、主页键都正常；控制中心的设置 / 网络 / 声音打不开（华为签名权限），亮度条调不动背光，没有信号源列表（[#1830](https://github.com/pengchujin/aerial-tv/issues/1830)）                                                                                                                                                   |
+| 小米（峰米）     | Ultraman 系列投影仪                                                | Android 9      | ✅（[笔记](docs/devices/xiaomi-ultraman-projector.md)）                                                                                                                                                                                                                                      |
+| TCL        | MT5879 国行、98T8H                                               | Android 11     | ✅ 日常使用（[笔记](docs/devices/tcl-mt5879-cn.md)；98T8H 见 [#803](https://github.com/pengchujin/aerial-tv/issues/803)）                                                                                                                                                                          |
+| TCL        | Q9L Pro                                                       | Android 14     | ⚠️ 只能 USB 线连 adb；要在电视管家里允许 Aerial 自启；信号源 1.77 起能切（[#792](https://github.com/pengchujin/aerial-tv/issues/792)）                                                                                                                                                                           |
+| TCL        | 85T7L Pro（MT9655_4K_CN）                                       | Android 14     | ⚠️ 只能 USB 线连 adb（无线 adb 只在 IPv6 上监听，连不上）；standard 装不上，guard 版把 `boot_app_componentname` 设成 Aerial 后重启进 Aerial，守护保持（[#1398](https://github.com/pengchujin/aerial-tv/issues/1398)）                                                                                                        |
+| TCL        | 85Q9L Pro（MT9655_4K_CN）                                       | Android 14     | ✅ standard 版完整接管（先多屏互动装 guard，再应用内升级成 standard）；无线 adb 只有 TLS、配对不了，用 USB A 对 A 线授权；断电和长时间待机还没试（[#1726](https://github.com/pengchujin/aerial-tv/issues/1726)）                                                                                                                            |
+| TCL        | 65T7L（MT9655_4K_CN）                                           | Android 14     | ✅ guard 版，USB A 对 A 线授权后 `adb install` 被拒，走多屏互动推送装上；主页键、待机唤醒正常，重启还没试（[#1547](https://github.com/pengchujin/aerial-tv/issues/1547)）                                                                                                                                                      |
+| TCL        | 65V8E（tc8000 ay30a2）                                          | Android 11     | ✅ 断电开机先显示原桌面 6–8 秒（[#1137](https://github.com/pengchujin/aerial-tv/issues/1137)）                                                                                                                                                                                                        |
+| TCL        | 65V8M Pro（T966D5，V066）                                        | Android 14     | ⚠️ guard 版重启后自行进入 Aerial，从设置按主页键能返回。重启后桌面守护曾短暂未绑定。[实机记录](docs/devices/ffalcon-t966d5.md#tcl-65v8m-pro)                                                                                                                                                                                  |
+| 雷鸟         | 75S78A Plus（FFALCON T966D5）                                   | Android 14     | ❌ 固件约每分钟清掉无障碍，主页键接管不了；`boot_app_componentname` 能让开机进 Aerial（[笔记](docs/devices/ffalcon-t966d5.md)）                                                                                                                                                                                       |
+| 雷鸟         | 鹤 6 2027 款 55 英寸（T966D5 / AU01）                               | Android 14     | ⚠️ guard 版，把 `boot_app_componentname` 设成 Aerial 后重启进 Aerial，守护在；只试过一次重启（[#1185](https://github.com/pengchujin/aerial-tv/issues/1185)）                                                                                                                                                   |
+| TCL        | 75V2（m7221）                                                   | Android 8      | ✅ 免 root，开机直达（[笔记](docs/devices/tcl-m7221-cn.md)）                                                                                                                                                                                                                                       |
+| TCL        | 55Q9（X5，m7221）                                                | Android 8      | ✅ guard 版，主页键、重启、待机、音量亮度、屏保、手机页都正常；设置里 ADB 开关是隐藏的，要用遥控器打开（[#1371](https://github.com/pengchujin/aerial-tv/issues/1371)）                                                                                                                                                                 |
 | TCL / 雷鸟 | 60A730U、55V2 Pro（x32a0）、65Q10E 与鹤 6（m7642）、75S365C、75Q10L | Android 5.1–14 | ✅ 60A730U 只能装 guard 版；55V2 Pro 先 `setprop persist.tcl.debug.installapk 1` 才能 adb 安装（[#620](https://github.com/pengchujin/aerial-tv/issues/620；55V2 Pro 固件 20210121 拒装 standard（非 TCL 签名的桌面），装 guard，主页键约 5 秒回到 Aerial（[#1827](https://github.com/pengchujin/aerial-tv/issues/1827)） |
-| 雷鸟 | FF55S515D-E674（tcl_m7642） | Android 9 | ✅ 多屏互动安装 guard，主页键可接管；重启亮屏后先出原桌面再切入 Aerial，待机唤醒偶尔同样短暂切换（[实测与限制](docs/devices/ffalcon-55s515d.md)） |
-| 雷鸟 | 鹤 7 Pro 65R675C（tcl_mt5879_cn） | Android 11 | ✅ standard 被拒（`INSTALL_FAILED_VERIFICATION_FAILURE`），guard 走多屏互动；装好后开机组件指向 Aerial，重启直接进 Aerial，主页键回 Aerial（[#1432](https://github.com/pengchujin/aerial-tv/issues/1432)） |
+| 雷鸟         | FF55S515D-E674（tcl_m7642）                                     | Android 9      | ✅ 多屏互动安装 guard，主页键可接管；重启亮屏后先出原桌面再切入 Aerial，待机唤醒偶尔同样短暂切换（[实测与限制](docs/devices/ffalcon-55s515d.md)）                                                                                                                                                                                       |
+| 雷鸟         | 鹤 7 Pro 65R675C（tcl_mt5879_cn）                                | Android 11     | ✅ standard 被拒（`INSTALL_FAILED_VERIFICATION_FAILURE`），guard 走多屏互动；装好后开机组件指向 Aerial，重启直接进 Aerial，主页键回 Aerial（[#1432](https://github.com/pengchujin/aerial-tv/issues/1432)）                                                                                                                |
 | TCL | Smart TV Pro（BeyondTV4，R51MT02） | Android 11 | ✅ 2.23 起信号源磁贴切到对应的口（固件读 `targetSource`），主页键回 Aerial（[#1878](https://github.com/pengchujin/aerial-tv/issues/1878)） |
 | TCL | Smart TV Pro（T966D5） | Android 14 | ✅ guard 版（多屏互动安装）：重启后开机第 1 秒起就是 Aerial，主页键回 Aerial，HDMI 1–4 磁贴对应正确，待机唤醒回 Aerial（[#2050](https://github.com/pengchujin/aerial-tv/issues/2050)） |
 | TCL | 65P8L（Google TV） | Android 14 | ✅ standard 版，开机直达、主页键、待机、信号源、屏保都正常；报告人停用了原桌面，我们不建议这样做（[#2066](https://github.com/pengchujin/aerial-tv/issues/2066)） |
@@ -349,6 +343,7 @@ curl -fsSL https://bentv.cn/install.sh | TV=192.168.1.20 bash -s restore
 - **老电视或内存小的电视会卡**：1.48 起自动改用「流畅」效果（面板用纯色、去掉高光），也可以在 个性化 → 效果 里手动选。
 
 <a id="adapt"></a>
+
 
 ### 装好了，但有地方不对？帮 Aerial 适配你的电视
 

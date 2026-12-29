@@ -113,9 +113,9 @@ Phone apps and web chats, including Doubao on a phone, only tell you the steps; 
 
 | Download | For |
 |---|---|
-| [aerial-standard.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-standard.apk) | Android 5.0 and later; try this first |
-| [aerial-guard.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-guard.apk) | when standard is refused because the TV won't install home-screen apps |
-| [aerial-lite.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-lite.apk) | Android 4.0-4.4 (see [Aerial Lite](#lite) below) |
+| [bentv-standard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-standard.apk) | Android 5.0 and later; try this first |
+| [bentv-guard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-guard.apk) | when standard is refused because the TV won't install home-screen apps |
+| [bentv-lite.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-lite.apk) | Android 4.0-4.4 (see [Aerial Lite](#lite) below) |
 
 Then press Home: if Android asks which app to use, choose Aerial, then Always, and you're done (stock Android TV usually works this way). If Home goes straight back to the old launcher without asking (most Chinese-brand TVs), open Aerial from the app list; it shows "Make Aerial Your Home Screen", whose entries open the TV's settings for the home guard (Accessibility) and notification access. If the TV's settings don't have them, Aerial works only as an ordinary app; to take over Home, run the command below or hand it to an agent once (it installs over, settings stay).
 
@@ -129,14 +129,14 @@ curl -fsSL https://bentv.cn/install.sh | KEEP_ADB=1 TV=192.168.1.20 bash
 
 On a TV that only offers Wireless debugging (step 1), `export ADB_PAIR=<pairing-screen IP:port> ADB_CODE=<6-digit code> ADB_CONNECT=<main-screen IP:port>` before running that command; one with no pairing-code entry (TCL Q10M, Q10L, Crane 6 Ultra and similar) first follows the [by-brand guide](docs/devices/adb-by-brand.md), authorizing once over a USB cable and running `adb tcpip 5555`, then runs the command as usual.
 
-**By hand**: download [aerial-standard.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-standard.apk). On a TV that only offers Wireless debugging (step 1), do one of these first, then run the commands:
+**By hand**: download [bentv-standard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-standard.apk). On a TV that only offers Wireless debugging (step 1), do one of these first, then run the commands:
 
 - **With a pairing-code entry** (Sony BRAVIA on Android 14 and similar): pair as in step 1 and run `adb tcpip 5555` once connected, so the first line of the commands is 5555; without that, use the IP:port from the main Wireless debugging screen on the first line; the rest is the same.
 - **Without a pairing-code entry** (TCL Q10M, Q10L, Crane 6 Ultra and similar): follow the [by-brand guide](docs/devices/adb-by-brand.md) to connect the TV to a computer with a USB cable, then run `adb tcpip 5555` once authorized; until then, the first line's `adb connect <TV-IP>:5555` does not work.
 
 ```bash
 adb connect 192.168.1.20:5555
-adb install -r aerial-standard.apk
+adb install -r bentv-standard.apk
 adb shell pm grant cn.bentv.launcher android.permission.WRITE_SECURE_SETTINGS
 adb shell cmd notification allow_listener cn.bentv.launcher/cn.bentv.launcher.guard.RevivalListener
 adb shell appops set cn.bentv.launcher SYSTEM_ALERT_WINDOW allow
@@ -164,16 +164,16 @@ TVs and boxes on Android 4.0–4.4 cannot run the full app (its UI framework nee
 curl -fsSL https://bentv.cn/install.sh | TV=192.168.1.20 bash -s lite
 ```
 
-**By hand**: download [aerial-lite.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-lite.apk), then:
+**By hand**: download [bentv-lite.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-lite.apk), then:
 
 ```bash
 adb connect 192.168.1.20:5555
-adb install -r aerial-lite.apk
+adb install -r bentv-lite.apk
 adb shell pm grant cn.bentv.launcher.lite android.permission.WRITE_SECURE_SETTINGS   # for brightness; Android 4.0 refuses it, which is fine
 adb shell am start -n cn.bentv.launcher.lite/.HomeActivity
 ```
 
-**USB drive**: copy `aerial-lite.apk` to a drive and open it with the TV's file manager.
+**USB drive**: copy `bentv-lite.apk` to a drive and open it with the TV's file manager.
 
 **Afterwards**: press **Home** on the remote; when Android asks which app to use, choose **Aerial Lite**, then **Always**. If no question comes and the old launcher opens, the firmware keeps Home for its own launcher: open Lite from the app list.
 
@@ -203,7 +203,7 @@ Run the commands yourself on my computer, and at the end paste the raw output of
 - **Installed only the APK from a USB stick**: from 1.32 Aerial has an icon in the TV's app list and, when opened, shows how to make it the Home screen. With the APK alone, Home, power-on and wake still go to the old launcher; run the command above or hand it to an agent once more (it installs over, settings stay).
 - **TCL shows a 多屏互动 prompt**: press Right, then OK, to choose 同意 (Agree).
 - **Skyworth: `adb install` fails with `INSTALL_FAILED_USER_RESTRICTED`**: run `adb shell settings put global verifier_verify_adb_installs 0`, then install again (from a user's report; see the [agent guide](site/en/agent.md#common-cases)).
-- **The firmware won't install home-screen apps**: add `-s guard` to the end of the command, or use [aerial-guard.apk](https://github.com/wearebug/BenTV/releases/latest/download/aerial-guard.apk).
+- **The firmware won't install home-screen apps**: add `-s guard` to the end of the command, or use [bentv-guard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-guard.apk).
 - **What `KEEP_ADB=1` does**: Xiaomi turns ADB off after standby; with it, Aerial turns it back on so you can update later.
 - **ADB is on but the computer cannot connect**: a proxy or VPN on the computer in TUN mode can take over local connections; turn TUN off and connect again ([#1923](https://github.com/pengchujin/aerial-tv/issues/1923)).
 - **Do my apps, subscriptions, Xiaoai, account and cable TV stay?** Yes. Aerial only replaces the home screen. The old home screen is in the app list (Xiaomi Video and PatchWall open from the 桌面 tile), and Xiaoai, the Xiaomi account and cable TV work as before. A boot ad comes from the firmware and stays.

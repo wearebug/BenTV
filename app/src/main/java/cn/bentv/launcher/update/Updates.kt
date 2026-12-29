@@ -640,7 +640,7 @@ object Updates {
             if (Build.VERSION.SDK_INT < 24) file.setReadable(true, false)
             return verify(context, file)
         }
-        val name = "aerial-${BuildConfig.FLAVOR}.apk"
+        val name = "bentv-${BuildConfig.FLAVOR}.apk"
         val sources = listOf(
             "https://github.com/wearebug/BenTV/releases/latest/download/$name",
         )

@@ -14,7 +14,7 @@ git diff --quiet HEAD -- tools || echo "warning: tools/ has uncommitted changes;
 
 rm -rf site/download site/tools site/install.sh
 mkdir -p site/download site/tools
-gh release download --repo "$REPO" --pattern 'aerial-*.apk' --dir site/download
+gh release download --repo "$REPO" --pattern 'bentv-*.apk' --dir site/download
 gh release view --repo "$REPO" --json tagName -q .tagName > site/download/version.txt
 # What changed, for the TV's update page (Updates.notes): the releases an owner may be coming from.
 gh api "repos/$REPO/releases?per_page=12" | python3 tools/release-notes.py > site/download/notes.json
