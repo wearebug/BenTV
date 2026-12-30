@@ -1,6 +1,6 @@
 <div align="center">
 
-![BenTV 图标](docs/brand/icon.png)
+<img src="docs/brand/icon.png" width="96" alt="BenTV 图标">
 
 # BenTV
 
@@ -12,14 +12,14 @@
 
 **中文** · [English](README.en.md)
 
-[\<img alt="官网" src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-1f6feb?style=for-the-badge\&logo=safari\&logoColor=white">](https://bentv.cn)  
-[\<img alt="下载 APK" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-34a853?style=for-the-badge\&logo=android\&logoColor=white">](https://github.com/wearebug/BenTV/releases/latest)  
-[\<img alt="安装" src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85-d97757?style=for-the-badge\&logo=gnubash\&logoColor=white">](#安装)
+<a href="https://bentv.cn"><img alt="官网" src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-1f6feb?style=for-the-badge&logo=safari&logoColor=white"></a>
+<a href="https://github.com/wearebug/BenTV/releases/latest"><img alt="下载 APK" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-34a853?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="#安装"><img alt="安装" src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85-d97757?style=for-the-badge&logo=gnubash&logoColor=white"></a>
 
-[\<img alt="版本" src="https://img.shields.io/github/v/release/wearebug/BenTV?style=flat-square\&label=%E7%89%88%E6%9C%AC\&color=2997ff">](https://github.com/wearebug/BenTV/releases/latest)  
-[\<img alt="许可证 MIT" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-555555?style=flat-square">](LICENSE)  
-<img alt="Android TV 5.0+" src="https://img.shields.io/badge/Android%20TV-5.0%2B-3ddc84?style=flat-square\&logo=android\&logoColor=white">  
-[\<img alt="Lite 4.0–4.4 测试版" src="https://img.shields.io/badge/Lite-4.0%E2%80%934.4%20%E6%B5%8B%E8%AF%95%E7%89%88-f5a623?style=flat-square\&logo=android\&logoColor=white">](#lite)
+<a href="https://github.com/wearebug/BenTV/releases/latest"><img alt="版本" src="https://img.shields.io/github/v/release/wearebug/BenTV?style=flat-square&label=%E7%89%88%E6%9C%AC&color=2997ff"></a>
+<a href="LICENSE"><img alt="许可证 MIT" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-555555?style=flat-square"></a>
+<img alt="Android TV 5.0+" src="https://img.shields.io/badge/Android%20TV-5.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white">
+<a href="#lite"><img alt="Lite 4.0–4.4 测试版" src="https://img.shields.io/badge/Lite-4.0%E2%80%934.4%20%E6%B5%8B%E8%AF%95%E7%89%88-f5a623?style=flat-square&logo=android&logoColor=white"></a>
 
 ![Aerial 首页](site/img/home.jpg)
 
@@ -31,14 +31,14 @@
 - 增加投屏图标，点击下载小柚投屏，通过小柚投屏支持 AirPlay、DLNA、华为 Cast+ 和电视小程序投屏；
 - 增加野草图标，点击下载野草，通过野草助手实现三方软件安装。
 
-<p align="center">      
-  <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">      
-  <img src="site/img/control-center.jpg" width="49%" alt="控制中心">      
+<p align="center">
+  <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">
+  <img src="site/img/control-center.jpg" width="49%" alt="控制中心">
 </p>
 
-<p align="center">      
-  <img src="site/img/screensaver-aerial.jpg" width="49%" alt="航拍屏保">      
-  <img src="site/img/columns.jpg" width="49%" alt="个性化：每排 App 选 4、5 或 6 个">      
+<p align="center">
+  <img src="site/img/screensaver-aerial.jpg" width="49%" alt="航拍屏保">
+  <img src="site/img/columns.jpg" width="49%" alt="个性化：每排 App 选 4、5 或 6 个">
 </p>
 
 ## 安装
@@ -353,8 +353,6 @@ curl -fsSL https://bentv.cn/install.sh | TV=192.168.1.20 bash -s restore
 
 **2. 用手机提交**：控制中心 → 个性化，扫二维码，手机页最下面「反馈问题 → 显示诊断信息 → 去 GitHub 反馈」。型号和版本会自动填进[机型适配模板](https://github.com/wearebug/BenTV/issues/new?template=device.yml)，诊断信息自动复制，粘贴进去就行。
 
-|  |  |  |
-| --- | --- | --- |
 电脑上也可以自己跑：`curl -fsSL https://bentv.cn/tools/report.sh | TV=<电视IP> bash`（只读）和 `curl -fsSL https://bentv.cn/tools/selftest.sh | TV=<电视IP> bash`（按主页键、打开设置，看 Aerial 能不能回来），把两份输出贴进模板。诊断信息不含账号、IP、Wi-Fi 名称和 App 列表。你的电视能正常用，也欢迎用[实测可用模板](https://github.com/wearebug/BenTV/issues/new?template=works.yml)告诉大家。
 
 ## 开发
