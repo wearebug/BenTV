@@ -161,6 +161,11 @@
             android:name=".cast.XiaoyouInstallResult"
             android:exported="false" />
 
+        <!-- The package installer session answer for 野草助手 (yecao/Yecao.kt). -->
+        <receiver
+            android:name=".yecao.YecaoInstallResult"
+            android:exported="false" />
+
         <receiver
             android:name=".guard.ConfigReceiver"
             android:exported="true"

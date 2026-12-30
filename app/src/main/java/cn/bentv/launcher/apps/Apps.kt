@@ -11,6 +11,7 @@ import cn.bentv.launcher.R
 import cn.bentv.launcher.guard.HomeGuardService
 import cn.bentv.launcher.system.CoocaaHome
 import cn.bentv.launcher.system.TvSource
+import cn.bentv.launcher.yecao.Yecao
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import kotlinx.coroutines.Dispatchers
@@ -48,6 +49,11 @@ data class AppEntry(
     val folder: Folder? = null,
     /** Set for a place inside a firmware app (AppCatalog.shortcuts); [packageName] is then its key. */
     val shortcut: Intent? = null,
+    /**
+     * True for 野草助手's tile before the app is installed: Home veils it grey, and tapping it
+     * downloads the build for this TV and opens the installer (yecao/Yecao.kt).
+     */
+    val installable: Boolean = false,
 ) {
     val key: String get() = packageName
 
@@ -321,6 +327,8 @@ object AppCatalog {
         // The firmware's own "Apps" drawer (AppDrawerATV): a bare grid icon that listed the apps
         // Home already holds, and read as a meaningless tile in the first slot of the shelf.
         found.remove(APP_DRAWER)
+        // 野草助手 has one fixed tile at the end of Home, installed or not (yecao/Yecao.kt).
+        Yecao.PACKAGES.forEach { found.remove(it) }
 
         val byCategory = HashMap<String, SystemTile>()
         for ((category, tile) in SYSTEM_CATEGORIES) {
@@ -354,6 +362,19 @@ object AppCatalog {
             TileDiskCache.keepOnly(it.mapTo(HashSet()) { app -> app.packageName })
         }
     }
+
+    /**
+     * The tile an installed app has in Home's own list, for 野草助手's fixed last tile (Yecao.entry):
+     * its own banner or icon, name and launch entry. Null when [pkg] has no launcher entry.
+     */
+    fun entryOf(context: Context, pkg: String): AppEntry? = runCatching {
+        val pm = context.packageManager
+        val leanback = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0)
+            .firstOrNull { it.activityInfo.packageName == pkg }?.activityInfo
+        val info = leanback ?: pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+            .firstOrNull { it.activityInfo.packageName == pkg }?.activityInfo ?: return null
+        entry(pm, info, leanback != null, emptyMap())
+    }.getOrNull()
 
     /**
      * Places inside firmware apps worth a tile of their own. Xiaomi's children's mode lives in

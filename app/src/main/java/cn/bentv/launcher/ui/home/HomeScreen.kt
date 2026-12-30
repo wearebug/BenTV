@@ -91,6 +91,7 @@ import cn.bentv.launcher.ui.components.liquidGlass
 import cn.bentv.launcher.ui.theme.LocalReducedMotion
 import cn.bentv.launcher.ui.theme.Motion
 import cn.bentv.launcher.ui.theme.Type
+import cn.bentv.launcher.yecao.Yecao
 import cn.bentv.launcher.ui.components.diagLayer
 import androidx.compose.runtime.snapshotFlow
 import cn.bentv.launcher.system.DiagLog
@@ -863,7 +864,8 @@ fun HomeScreen(
                             },
                             onLongPress = { bounds ->
                                 // Nothing to rearrange in Kids and Elders mode (#1013), nor on a locked Home.
-                                if (moving == null && !Restricted.active && !vm.noteHomeLocked()) {
+                                // 野草助手's fixed last tile (yecao/Yecao.kt) has no menu: it cannot be moved or hidden.
+                                if (app.key != Yecao.KEY && moving == null && !Restricted.active && !vm.noteHomeLocked()) {
                                     focusAfterOverlay = app.key
                                     indexAfterOverlay = index
                                     vm.overlay = Overlay.AppMenu(app.key, bounds ?: Rect.Zero)

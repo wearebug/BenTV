@@ -74,7 +74,9 @@ import cn.bentv.launcher.ui.home.asFocusedTile
 import cn.bentv.launcher.ui.theme.LocalReducedMotion
 import cn.bentv.launcher.ui.home.TileFaces
 import cn.bentv.launcher.ui.theme.FontWarmup
+import cn.bentv.launcher.ui.theme.Glyph
 import cn.bentv.launcher.ui.theme.canvasDensity
+import cn.bentv.launcher.yecao.Yecao
 import cn.bentv.launcher.ui.components.UhdCanvas
 import cn.bentv.launcher.settings.AerialSettings
 import cn.bentv.launcher.settings.Restricted
@@ -1286,6 +1288,24 @@ class MainActivity : ComponentActivity() {
         runCatching { getSystemService<ConnectivityManager>()?.unregisterNetworkCallback(networkCallback) }
     }
 
+    /**
+     * 野草助手's tile before it is installed (yecao/Yecao.kt): downloads the build for this TV from
+     * yecao.me and hands it to the system installer. What it is doing shows in the notice at the
+     * top of Home.
+     */
+    private fun installYecao() {
+        Yecao.requestInstall(this) { event ->
+            val text = when (event) {
+                Yecao.Event.Downloading -> R.string.yecao_downloading
+                Yecao.Event.Installing -> R.string.yecao_installing
+                Yecao.Event.Permission -> R.string.yecao_permission
+                Yecao.Event.DownloadFailed -> R.string.yecao_download_failed
+                Yecao.Event.InstallFailed -> R.string.yecao_install_failed
+            }
+            vm.notify(getString(text), Glyph.Download)
+        }
+    }
+
     /** Opens an app, growing it out of its tile. */
     private fun launch(app: AppEntry, bounds: Rect?) {
         // Kids and Elders mode shows only its own tiles, and none while locked; this is the last word.
@@ -1296,6 +1316,12 @@ class MainActivity : ComponentActivity() {
         // The TV's settings app behind the parental PIN as well, not only Control Center's button.
         if (AerialSettings.locked && SystemProbe.isSettingsApp(this, app.packageName)) {
             vm.whenUnlocked { launch(app, bounds) }
+            return
+        }
+        // 野草助手 before it is installed: fetch this TV's build from yecao.me and install it.
+        if (app.installable) {
+            openedAppSinceHome = true
+            installYecao()
             return
         }
         openedAppSinceHome = true
