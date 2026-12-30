@@ -62,6 +62,8 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -301,6 +303,8 @@ fun HomeScreen(
     val requesters = remember { HashMap<String, FocusRequester>() }
     fun requester(key: String) = requesters.getOrPut(key) { FocusRequester() }
     val pillRequester = remember { FocusRequester() }
+    // Where the cast chip sits on Home: the moving chip (MovingCastChip) starts from here.
+    var homeChipRect by remember { mutableStateOf<Rect?>(null) }
     val appContext = LocalContext.current
     val firmwareInputPanel = remember {
         SystemProbe.tclInputPanel(appContext) != null || SystemProbe.coocaaInputPanel(appContext) ||
@@ -361,12 +365,19 @@ fun HomeScreen(
     )
     // A photo screensaver over a picture wallpaper carries the picture on the same way: its shading
     // lifts and it slowly draws in from just as Home shows it (HomeBackground), and the photos move
-    // on from it.
-    val stillSaver = remember(vm.screensaverVisible) {
-        if (vm.screensaverVisible && focusedRow == 0 && overlay == Overlay.None && moving == null && Wallpapers.backdrop != null) {
+    // on from it. Also while Home plays its exit before the system dream starts (saverPending):
+    // the dock slides down off the screen, the clock goes to its corner and the caption fades in,
+    // then the dream opens on the same frame (SaverHandoff).
+    val saverComing = vm.screensaverVisible || vm.saverPending
+    val stillSaver = remember(saverComing) {
+        if (saverComing && focusedRow == 0 && overlay == Overlay.None && moving == null && Wallpapers.backdrop != null) {
             Wallpapers.screensaverPicture()
         } else null
     }
+    var heldStill by remember { mutableStateOf<cn.bentv.launcher.wallpaper.Wallpaper?>(null) }
+    LaunchedEffect(stillSaver) { if (stillSaver != null) heldStill = stillSaver }
+    // The wallpaper that was carried, through the way back (the dock slides up again).
+    val stillShown = stillSaver ?: heldStill
     val stillCarry = remember(stillSaver) { stillSaver?.let { SaverCarry.Still(it) } }
     var saverImage by remember { mutableStateOf<ImageBitmap?>(null) }
     val saverReveal = remember { Animatable(0f) }
@@ -377,9 +388,17 @@ fun HomeScreen(
             saverImage = withContext(Dispatchers.Default) {
                 Wallpapers.picture(stillSaver, Wallpapers.screenW, Wallpapers.screenH)?.frozenDisplay()?.asImageBitmap()
             } ?: return@LaunchedEffect
+            // The system dream starts on this same picture: hand it over.
+            if (vm.saverPending) SaverHandoff.image = saverImage
             coroutineScope {
-                val pushing = if (reduced || AerialSettings.lite) null else launch { drawIn(saverPush) }
-                launch { saverReveal.animateTo(1f, tween(1800, easing = Motion.EaseInOut)) }
+                // Before the dream the picture stays at its rest framing: the dream begins there.
+                val pushing = if (reduced || AerialSettings.lite || vm.saverPending) null else launch { drawIn(saverPush) }
+                launch {
+                    saverReveal.animateTo(
+                        1f,
+                        tween(if (vm.saverPending) SAVER_OUT_MS else 1800, easing = Motion.EaseInOut),
+                    )
+                }
                 // Covered by the next photo: nothing of it shows, so it stops drawing and drops the bitmap.
                 snapshotFlow { stillCarry?.covered == true }.first { it }
                 pushing?.cancel()
@@ -397,6 +416,7 @@ fun HomeScreen(
         }
     }
     val carrying = filmSaver || stillSaver != null
+    val stillActive = stillSaver != null
     // When a full-screen opaque screensaver covers Home (after its fade-in, or once PhotoSaver's
     // second slide covers Home's carried photo), Home skips drawing completely to prevent 100%
     // occluded overdraw on every screensaver frame.
@@ -413,10 +433,13 @@ fun HomeScreen(
         }
     }
     val toSaver = remember { Animatable(0f) }
-    LaunchedEffect(carrying) {
+    LaunchedEffect(carrying, stillActive) {
         when {
             reduced -> toSaver.snapTo(if (carrying) 1f else 0f)
-            carrying -> toSaver.animateTo(1f, tween(2000, easing = Motion.EaseInOut))
+            carrying -> toSaver.animateTo(
+                1f,
+                tween(if (stillActive) SAVER_OUT_MS else 2000, easing = Motion.EaseInOut),
+            )
             // A key woke it: Home comes back at once and settles in, the way it went. At 380 ms the
             // apps' part of it (60% of the way) was over in a blink and read as a cut (issue #357).
             else -> toSaver.animateTo(0f, tween(650, easing = Motion.EaseOut))
@@ -426,11 +449,22 @@ fun HomeScreen(
     // it was most of the way back in two or three frames (Xiaomi MiTV-MFTR0: 45-57 ms a frame as it
     // wakes) and leapt; out of the corner and back are one motion run both ways.
     val clockToSaver = remember { Animatable(0f) }
-    LaunchedEffect(carrying) {
+    LaunchedEffect(carrying, stillActive) {
         when {
             reduced -> clockToSaver.snapTo(if (carrying) 1f else 0f)
-            carrying -> clockToSaver.animateTo(1f, tween(2000, easing = Motion.EaseInOut))
+            carrying -> clockToSaver.animateTo(
+                1f,
+                tween(if (stillActive) SAVER_OUT_MS else 2000, easing = Motion.EaseInOut),
+            )
             else -> clockToSaver.animateTo(0f, tween(CLOCK_BACK_MS, easing = Motion.EaseInOut))
+        }
+    }
+    // Once the way back is over, the carried wallpaper and its chip are done.
+    LaunchedEffect(heldStill, carrying) {
+        if (heldStill != null && !carrying) {
+            snapshotFlow { toSaver.value <= 0.001f }.first { it }
+            heldStill = null
+            if (!vm.saverPending) SaverHandoff.image = null
         }
     }
 
@@ -583,6 +617,9 @@ fun HomeScreen(
             GridMetrics(maxWidth, maxHeight, columns, oneRow, plateNames, peek, hasPlate, largeClock, clockRightNow)
         }
         val collapsePx = with(density) { metrics.collapse.toPx() }
+        // How far the dock (plate and apps) travels down to leave the screen for the screensaver.
+        val dockTravelPx = with(density) { maxHeight.toPx() }
+        fun saverFade(p: Float): Float = p.coerceIn(0f, 1f).let { it * it * (3f - 2f * it) }
 
         // Into the grid as from one row: the first row whole at the top. Two rows go in a row
         // further down, from the second shelf row to the third, so they scroll a row less; scrolled
@@ -756,6 +793,7 @@ fun HomeScreen(
                 shadeMoving = sourceInput != null,
                 filmStopped = { filmStopped },
                 toSaver = { toSaver.value },
+                dockSlide = { toSaver.value },
                 filmGlass = (Wallpapers.filmFrost ?: Wallpapers.frosted).takeIf { Wallpapers.moves() && Wallpapers.backdrop != null },
                 saverImage = saverImage,
                 saverReveal = { saverReveal.value },
@@ -765,6 +803,11 @@ fun HomeScreen(
                 glassAwaitsStop = Wallpapers.selectedId == Wallpapers.LIVE && clipGlass == null,
                 gridGlass = clipGlass,
             )
+
+            // Leaving for the dream: the shade and caption the dream shows fade in here first.
+            if (vm.saverPending && stillShown != null && (AerialSettings.screensaverClock || AerialSettings.screensaverCaption)) {
+                SaverLabelShade(alpha = { saverFade(toSaver.value) })
+            }
 
             // Before Android 7 there is no picture of Home under Control Center (issue #466), so the
             // GPU draws every tile again under the panel each frame. Lite there once let the clock and
@@ -793,7 +836,7 @@ fun HomeScreen(
                                 compositingStrategy = CompositingStrategy.ModulateAlpha
                             },
                         toSaver = { clockToSaver.value },
-                        saving = vm.screensaverVisible,
+                        saving = vm.screensaverVisible || vm.saverPending,
                         away = carrying,
                     )
                 } else if (!clockRight) {
@@ -807,7 +850,7 @@ fun HomeScreen(
                                 compositingStrategy = CompositingStrategy.ModulateAlpha
                             },
                         toSaver = { toSaver.value },
-                        saving = vm.screensaverVisible,
+                        saving = vm.screensaverVisible || vm.saverPending,
                     )
                 }
 
@@ -828,7 +871,6 @@ fun HomeScreen(
                             label = "slot",
                         )
                         val col = index % columns
-                        val saverFade = remember(col) { { ((toSaver.value - 0.05f * col) / 0.6f).coerceIn(0f, 1f) } }
                         AppTile(
                             app = app,
                             width = metrics.tileW,
@@ -836,7 +878,7 @@ fun HomeScreen(
                             focusRequester = requester(app.key),
                             enabled = gridEnabled,
                             moving = moving == app.key,
-                            opacity = { 1f - saverFade() },
+                            opacity = { 1f },
                             onFocused = {
                                 focusedKey = app.key
                                 lastFocusedIndex = index
@@ -875,10 +917,11 @@ fun HomeScreen(
                                 .diagLayer("tiles")
                                 // Lifted on the shelf with the plate; the clock above stays put.
                                 .offset { slot.value - IntOffset(0, lift.roundToInt()) }
-                                // Into the screensaver, the apps go left to right, sinking a little.
-                                // Opacity lives in the tile's own layers: another layer around it dropped
-                                // the focus zoom and rounded clip on Android 9 (issue #725).
-                                .offset { IntOffset(0, (saverFade() * 18.dp.toPx()).roundToInt()) }
+                                // Into the screensaver the whole dock (plate and apps) slides down
+                                // off the screen together. Opacity lives in the tile's own layers:
+                                // another layer around it dropped the focus zoom and rounded clip on
+                                // Android 9 (issue #725).
+                                .offset { IntOffset(0, (toSaver.value * dockTravelPx).roundToInt()) }
                                 .then(
                                     if (index >= hiddenFrom) Modifier.graphicsLayer {
                                         alpha = (scroll.value / collapsePx * 2.5f).coerceIn(0f, 1f)
@@ -893,6 +936,23 @@ fun HomeScreen(
                             nameOnPlate = plate != null && index < columns * metrics.shelfRows,
                         )
                     }
+                }
+            }
+            // The wallpaper's place name, where the screensaver puts it, fading in as Home leaves.
+            if (vm.saverPending && stillShown != null && AerialSettings.screensaverCaption) {
+                stillCaption(stillShown)?.let { caption ->
+                    val drift = saverDrift(now)
+                    SaverCaptionText(
+                        caption,
+                        Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(start = 56.dp, bottom = 44.dp)
+                            .graphicsLayer {
+                                alpha = saverFade(((toSaver.value - 0.12f) / 0.78f).coerceIn(0f, 1f))
+                                translationX = drift().x.toPx()
+                                translationY = -drift().y.toPx()
+                            },
+                    )
                 }
             }
         }
@@ -921,17 +981,20 @@ fun HomeScreen(
                             compositingStrategy = CompositingStrategy.ModulateAlpha
                         },
                     toSaver = { toSaver.value },
-                    saving = vm.screensaverVisible,
+                    saving = vm.screensaverVisible || vm.saverPending,
                 )
             }
-            // Over the screensaver it is drawn again (below), so here it leaves with Home.
-            if (!vm.screensaverVisible) CastChip(
+            // Over the screensaver or Home's exit for it, the chip is drawn again (below, moving
+            // from here to its corner); here it stays laid out for MovingCastChip to measure.
+            CastChip(
                 device = vm.castDevice,
                 modifier = Modifier
                     .diagLayer("pill")
+                    .onGloballyPositioned { homeChipRect = it.boundsInRoot() }
                     .padding(end = 10.dp)
                     .graphicsLayer {
-                        alpha = 1f - (toSaver.value * 2f).coerceIn(0f, 1f)
+                        alpha = if (vm.screensaverVisible || stillShown != null) 0f
+                        else 1f - (toSaver.value * 2f).coerceIn(0f, 1f)
                         compositingStrategy = CompositingStrategy.ModulateAlpha
                     },
             )
@@ -1191,6 +1254,18 @@ fun HomeScreen(
         // Over the screensaver too: Home (and the chip in its top row) is covered while it plays,
         // so the chip stands above it in the same corner, and a phone looking for where to cast
         // still reads the TV's name and address. The system dream draws its own (AerialDream).
-        if (vm.screensaverVisible) SaverCastChip(vm.castDevice, now)
+        // While a picture wallpaper carries Home into the screensaver (or out of it), the chip
+        // moves from beside the status pill to that corner, and back on waking.
+        if (stillShown != null) {
+            MovingCastChip(
+                device = vm.castDevice,
+                home = homeChipRect,
+                progress = { toSaver.value },
+                screenWidth = maxWidth,
+                now = now,
+            )
+        } else if (vm.screensaverVisible) {
+            SaverCastChip(vm.castDevice, now)
+        }
     }
 }

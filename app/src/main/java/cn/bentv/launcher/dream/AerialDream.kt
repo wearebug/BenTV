@@ -4,13 +4,17 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.SystemClock
 import android.service.dreams.DreamService
 import android.view.KeyEvent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
@@ -30,6 +34,7 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import cn.bentv.launcher.ui.home.LiveFilm
 import cn.bentv.launcher.ui.home.SaverCastChip
+import cn.bentv.launcher.ui.home.SaverHandoff
 import cn.bentv.launcher.ui.home.Screensaver
 import cn.bentv.launcher.ui.home.ScreensaverSkips
 import cn.bentv.launcher.ui.home.rememberCastDevice
@@ -56,12 +61,29 @@ class AerialDream : DreamService(), LifecycleOwner, SavedStateRegistryOwner {
 
     override fun onCreate() {
         super.onCreate()
+        SaverHandoff.dreamUp = true
+        // The TV brought its dream over Aerial's own screensaver in Home's window (TCL MT5879):
+        // from now on a picture screensaver is asked of the dream from the start (MainActivity).
+        if (MainActivity.homeSaverUp) {
+            DiagLog.i("the dream came over Aerial's own screensaver; the dream first from now on")
+            MainActivity.noteDreamPreempts(this)
+        }
         savedState.performRestore(null)
         registry.currentState = Lifecycle.State.CREATED
     }
 
+    override fun onDestroy() {
+        SaverHandoff.dreamUp = false
+        // The dream is gone: Home, which was holding its exit for it, settles back.
+        SaverHandoff.onDreamEnded?.invoke()
+        super.onDestroy()
+    }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
+        // Until the first frame is drawn, Home's last frame (its exit, the wallpaper and labels the
+        // dream opens on) shows through this window rather than a flash of black.
+        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         // Interactive so left / right can step through the films; every other key ends the dream
         // in dispatchKeyEvent, as a non-interactive dream would.
         isInteractive = true
@@ -77,11 +99,16 @@ class AerialDream : DreamService(), LifecycleOwner, SavedStateRegistryOwner {
                 setContent {
                     CompositionLocalProvider(LocalDensity provides Density(canvas, LocalDensity.current.fontScale)) {
                         val now by rememberNow()
+                        // When Home played its exit first (MainActivity.startScreensaver), open on
+                        // the wallpaper, labels and cast chip it left: no fade from black over them.
+                        val handoffImage = remember { SaverHandoff.image }
+                        val handoffCast = remember { SaverHandoff.cast }
+                        LaunchedEffect(Unit) { SaverHandoff.reset() }
                         Box(Modifier.fillMaxSize()) {
-                            Screensaver(visible = true, apps = emptyList(), now = now, skips = skips)
+                            Screensaver(visible = true, apps = emptyList(), now = now, skips = skips, instantPhoto = handoffImage)
                             // Over the dream's screensaver too, as on Home: Home is paused behind it,
-                            // so the advertisement is read here.
-                            SaverCastChip(rememberCastDevice(), now)
+                            // so the advertisement is read here (starting from the device Home had).
+                            SaverCastChip(rememberCastDevice(handoffCast), now)
                         }
                     }
                 }

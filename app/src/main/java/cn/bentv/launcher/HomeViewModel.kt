@@ -187,6 +187,13 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Aerial's screensaver is up (see MainActivity's idle timer). */
     var screensaverVisible by mutableStateOf(false)
+
+    /**
+     * Home is playing its exit to the system dream (AerialDream), which starts once the exit is
+     * done: the same carry transition as [screensaverVisible]'s still wallpaper, before the dream
+     * window takes over (MainActivity.startScreensaver).
+     */
+    var saverPending by mutableStateOf(false)
     val screensaverSkips = ScreensaverSkips()
 
     /** The phone page's arranging: the tile menu's steps, without the focus moves that go with them on the TV. */
@@ -797,6 +804,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun onHomePressed(resetFocus: Boolean = true) {
         screensaverVisible = false
+        saverPending = false
         AerialSettings.relock()
         overlay = Overlay.None
         movingKey = null

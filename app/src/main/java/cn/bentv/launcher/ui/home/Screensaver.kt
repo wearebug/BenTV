@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import cn.bentv.launcher.MainActivity
+import cn.bentv.launcher.cast.CastDevice
 import cn.bentv.launcher.system.SystemScreensaver
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -108,7 +109,15 @@ import kotlin.random.Random
  * from it. Home fades away around it (HomeScreen, whose clock becomes the screensaver's).
  */
 @Composable
-fun Screensaver(visible: Boolean, apps: List<AppEntry>, now: LocalDateTime, skips: ScreensaverSkips, carry: SaverCarry? = null) {
+fun Screensaver(
+    visible: Boolean,
+    apps: List<AppEntry>,
+    now: LocalDateTime,
+    skips: ScreensaverSkips,
+    carry: SaverCarry? = null,
+    /** The wallpaper Home was already showing, decoded there: the dream starts on it at once (SaverHandoff). */
+    instantPhoto: ImageBitmap? = null,
+) {
     AnimatedVisibility(
         visible = visible,
         enter = fadeIn(tween(1200, easing = Motion.EaseOut)),
@@ -141,7 +150,10 @@ fun Screensaver(visible: Boolean, apps: List<AppEntry>, now: LocalDateTime, skip
                         AerialStart.start(context)
                     },
                 )
-                ScreensaverMode.Photos -> PhotoSaver(now, skips.steps, remember { Wallpapers.screensaverPicture() })
+                ScreensaverMode.Photos -> PhotoSaver(
+                    now, skips.steps, remember { Wallpapers.screensaverPicture() },
+                    startImage = instantPhoto, instant = instantPhoto != null,
+                )
                 ScreensaverMode.Clock, ScreensaverMode.System, ScreensaverMode.Sleep -> ClockSaver(apps, now)
                 ScreensaverMode.Videos -> if (videosFailed) PhotoSaver(now, skips.steps) else VideoSaver(skips.steps, leaving = !visible, onUnavailable = { videosFailed = true })
             }
@@ -182,6 +194,39 @@ sealed interface SaverCarry {
     class Still(val wallpaper: cn.bentv.launcher.wallpaper.Wallpaper) : SaverCarry {
         /** The photos have moved on over it: Home's picture can stop. */
         var covered by mutableStateOf(false)
+    }
+}
+
+/**
+ * How long Home takes to leave for a screensaver carrying its still wallpaper; the system dream
+ * (AerialDream) is asked for once Home's exit has played, so both start on the same frame.
+ */
+const val SAVER_OUT_MS = 1200
+
+/**
+ * What Home's exit hands to the dream that follows it (AerialDream): the wallpaper Home was
+ * showing, already decoded, and the cast chip's device, so the new window opens on the same
+ * picture, labels and chip instead of starting over with a fade. The dream runs in this app's
+ * process; taken once when it builds its content. Main thread only, except the bitmap read in
+ * the dream's composition.
+ */
+object SaverHandoff {
+    @Volatile var image: ImageBitmap? = null
+    @Volatile var cast: CastDevice? = null
+
+    /**
+     * AerialDream is bound (set in its onCreate, cleared in onDestroy) in this process. Home is
+     * resumed for a moment while the system is still starting the dream (before the dream takes the
+     * screen), which is not the dream ending: MainActivity keeps Home's exit until this is false.
+     */
+    @Volatile var dreamUp = false
+
+    /** Called on the main thread when AerialDream is destroyed: the dream is gone, Home returns. */
+    @Volatile var onDreamEnded: (() -> Unit)? = null
+
+    fun reset() {
+        image = null
+        cast = null
     }
 }
 
@@ -322,6 +367,38 @@ private fun labelShade(): ImageBitmap {
     return out.asImageBitmap()
 }
 
+/** The shade under the screensaver's labels: dark gradients at the top and bottom, nothing between. */
+@Composable
+internal fun SaverLabelShade(modifier: Modifier = Modifier, alpha: () -> Float = { 1f }) {
+    Canvas(modifier.fillMaxSize().diagLayer("shade")) {
+        val a = alpha()
+        if (a <= 0.01f) return@Canvas
+        val shade = labelShadeImage
+        // Just enough shade under the text to read it over bright sky or snow. Only its two
+        // bands: the clear middle would cost the GPU as much to fill (Lite's SaverView.Shade).
+        val w = size.width.roundToInt()
+        val h = size.height.roundToInt()
+        val top = (h * SHADE_TOP).roundToInt()
+        val bottom = (h * SHADE_BOTTOM).roundToInt()
+        val sh = shade.height
+        drawImage(shade, srcSize = IntSize(shade.width, (sh * SHADE_TOP).roundToInt()), dstSize = IntSize(w, top), filterQuality = FilterQuality.Low, alpha = a)
+        drawImage(
+            shade, srcOffset = IntOffset(0, (sh * SHADE_BOTTOM).roundToInt()), srcSize = IntSize(shade.width, sh - (sh * SHADE_BOTTOM).roundToInt()),
+            dstOffset = IntOffset(0, bottom), dstSize = IntSize(w, h - bottom), filterQuality = FilterQuality.Low, alpha = a,
+        )
+    }
+}
+
+/** The screensaver's caption, bottom left: shared with Home while it leaves for the dream. */
+@Composable
+internal fun SaverCaptionText(text: String, modifier: Modifier = Modifier) {
+    BasicText(
+        text, maxLines = 2, overflow = TextOverflow.Ellipsis,
+        style = Type.Title.copy(color = Color.White.copy(alpha = 0.92f)),
+        modifier = modifier.widthIn(max = 620.dp),
+    )
+}
+
 /** Place name bottom-left, time top-right: how tvOS labels its screensaver. Each can be turned off in Personalize. */
 @Composable
 private fun Labels(
@@ -330,27 +407,18 @@ private fun Labels(
     showTime: Boolean = true,
     /** A shade under the labels: over photos. The aerial films are left as they are, as on Home. */
     shade: Boolean = true,
+    /** The dream opening on Home's last frame (SaverHandoff): its clock is already in place. */
+    instant: Boolean = false,
 ) {
     // Fades in where Home's own clock has moved to, as the photos cover it.
-    val timeState = animateFloatAsState(if (showTime) 1f else 0f, tween(2000), label = "time")
-    val showClock by remember { derivedStateOf { timeState.value > 0f } }
+    val timeState = animateFloatAsState(if (showTime && !instant) 1f else 0f, tween(2000), label = "time")
+    // Keyed: from Home's carried picture (no clock of its own yet) showTime turns true with the first
+    // photo, and the state must read the new one, not the false it was remembered with.
+    val showClock by remember(showTime, instant) { derivedStateOf { showTime && (instant || timeState.value > 0f) } }
+    val timeAlpha = if (instant) 1f else timeState.value
     Box(Modifier.fillMaxSize()) {
         // Both words turned off in Personalize: nothing to read, so no shade either.
-        if (shade && (AerialSettings.screensaverClock || AerialSettings.screensaverCaption)) Canvas(Modifier.fillMaxSize().diagLayer("shade")) {
-            val shade = labelShadeImage
-            // Just enough shade under the text to read it over bright sky or snow. Only its two
-            // bands: the clear middle would cost the GPU as much to fill (Lite's SaverView.Shade).
-            val w = size.width.roundToInt()
-            val h = size.height.roundToInt()
-            val top = (h * SHADE_TOP).roundToInt()
-            val bottom = (h * SHADE_BOTTOM).roundToInt()
-            val sh = shade.height
-            drawImage(shade, srcSize = IntSize(shade.width, (sh * SHADE_TOP).roundToInt()), dstSize = IntSize(w, top), filterQuality = FilterQuality.Low)
-            drawImage(
-                shade, srcOffset = IntOffset(0, (sh * SHADE_BOTTOM).roundToInt()), srcSize = IntSize(shade.width, sh - (sh * SHADE_BOTTOM).roundToInt()),
-                dstOffset = IntOffset(0, bottom), dstSize = IntSize(w, h - bottom), filterQuality = FilterQuality.Low,
-            )
-        }
+        if (shade && (AerialSettings.screensaverClock || AerialSettings.screensaverCaption)) SaverLabelShade()
         val drift = saverDrift(now)
         // Laid out at Home's size and scaled up, as Home's own clock is when it is carried here
         // (HomeChrome's toSaverClock): laid out at the large size, the digits' advances came out
@@ -373,7 +441,7 @@ private fun Labels(
                     transformOrigin = TransformOrigin(if (AerialSettings.clockRight) 1f else 0f, 0f)
                     scaleX = s
                     scaleY = s
-                    alpha = timeState.value
+                    alpha = timeAlpha
                     translationX = d.x.toPx()
                     translationY = d.y.toPx()
                 },
@@ -387,11 +455,7 @@ private fun Labels(
                 .graphicsLayer { val d = drift(); translationX = d.x.toPx(); translationY = -d.y.toPx() },
             label = "caption",
         ) { text ->
-            BasicText(
-                text, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                style = Type.Title.copy(color = Color.White.copy(alpha = 0.92f)),
-                modifier = Modifier.widthIn(max = 620.dp),
-            )
+            SaverCaptionText(text)
         }
     }
 }
@@ -685,6 +749,9 @@ private fun PhotoSaver(
     first: cn.bentv.launcher.wallpaper.Wallpaper? = null,
     /** Home already shows [first], drawing in: the photos take over from the second. */
     carried: SaverCarry.Still? = null,
+    /** The wallpaper Home was already showing, decoded there: the dream opens on it with no fade. */
+    startImage: ImageBitmap? = null,
+    instant: Boolean = false,
 ) {
     val reduced = LocalReducedMotion.current
     val pool = remember(Wallpapers.items) {
@@ -695,12 +762,12 @@ private fun PhotoSaver(
         if (first == null) rest else listOf(first) + rest.filter { it.id != first.id }
     }
     var slide by remember { mutableIntStateOf(0) }
-    var image by remember { mutableStateOf<Pair<Int, ImageBitmap>?>(null) }
+    var image by remember { mutableStateOf<Pair<Int, ImageBitmap>?>(startImage?.let { 0 to it }) }
 
     // Restarts on every slide, so a step from the remote also restarts the 18 s wait.
     LaunchedEffect(pool, slide) {
         if (pool.isEmpty()) return@LaunchedEffect
-        if (carried == null || slide != 0) {
+        if ((carried == null && !(slide == 0 && startImage != null)) || slide != 0) {
             val wp = pool[slide.mod(pool.size)]
             val bmp = withContext(Dispatchers.Default) {
                 Wallpapers.saverPicture(wp, Wallpapers.screenW, Wallpapers.screenH)?.frozenDisplay()?.asImageBitmap()
@@ -743,7 +810,7 @@ private fun PhotoSaver(
         }
     }
     val wp = pool.getOrNull((image?.first ?: 0).mod(pool.size.coerceAtLeast(1)))
-    Labels(wp?.let(::stillCaption), now, showTime = carried == null || image != null)
+    Labels(wp?.let(::stillCaption), now, showTime = instant || carried == null || image != null, instant = instant)
 }
 
 /** A large clock that moves once a minute over the wallpaper or the apps' light. */

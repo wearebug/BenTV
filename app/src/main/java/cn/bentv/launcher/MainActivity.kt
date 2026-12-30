@@ -69,6 +69,8 @@ import cn.bentv.launcher.ui.home.FilmAfterInput
 import cn.bentv.launcher.ui.home.HomeScreen
 import cn.bentv.launcher.ui.home.AerialStart
 import cn.bentv.launcher.ui.home.LiveFilm
+import cn.bentv.launcher.ui.home.SAVER_OUT_MS
+import cn.bentv.launcher.ui.home.SaverHandoff
 import cn.bentv.launcher.ui.home.saverCarriesWallpaper
 import cn.bentv.launcher.ui.home.asFocusedTile
 import cn.bentv.launcher.ui.theme.LocalReducedMotion
@@ -469,6 +471,7 @@ class MainActivity : ComponentActivity() {
             drawLogger = null
         }
         idleHandler.removeCallbacksAndMessages(null)
+        SaverHandoff.onDreamEnded = null
         super.onDestroy()
     }
 
@@ -759,6 +762,14 @@ class MainActivity : ComponentActivity() {
             DiagLog.i("a window came over the screensaver; ending it")
             hideScreensaver()
         }
+        // Up to Android 10 the dream is a window over Home, which stays resumed beneath it: when
+        // focus comes back and no dream is bound any more, the dream is gone and Home's exit ends.
+        // (While the system is still starting the dream it gives focus back to Home for a moment,
+        // sometimes before the dream's service is bound: the dream ending comes through
+        // SaverHandoff.onDreamEnded, and this is only a fallback well after the dream was asked.)
+        if (hasFocus && vm.saverPending && pendingDreamStarted && !dreamComing()) {
+            finishPendingSaver("dream gone; Home returns")
+        }
     }
 
     override fun dump(prefix: String, fd: java.io.FileDescriptor?, writer: java.io.PrintWriter, args: Array<out String>?) {
@@ -815,6 +826,7 @@ class MainActivity : ComponentActivity() {
      * starts nothing on the timer, and Back starts the firmware's.
      */
     private fun startScreensaver(asked: Boolean) {
+        if (saverStarting || vm.saverPending) return
         AerialSettings.relock()
         // A parent who left Kids mode has walked away.
         Restricted.rearm()
@@ -828,12 +840,44 @@ class MainActivity : ComponentActivity() {
             if (HomeGuardService.sleep("screensaver")) return
             DiagLog.i("standby chosen, but the guard cannot put the TV to sleep; the clock instead")
         }
+        // A picture wallpaper with its photo screensaver: Aerial's own screensaver carries the
+        // picture on in Home's window (HomeScreen's still carry): the dock slides off, the clock
+        // goes to its corner, the caption fades in, the cast chip moves right, and the picture
+        // never leaves the screen. The system's dream is a new window over Home, and through
+        // SystemUI's trampoline (Somnambulator, black on some TVs, XBX-X2) it even blinks black
+        // first. Where the TV's own timer brings the dream over Aerial's screensaver regardless
+        // (TCL MT5879; dreamPreempts), the dream is asked for instead, after Home's exit, which
+        // hands it the same frame (SaverHandoff).
+        if (Wallpapers.screensaver == ScreensaverMode.Photos && Wallpapers.screensaverPicture() != null &&
+            vm.resumed && vm.overlay == Overlay.None && !dreamPreempts(this)
+        ) {
+            DiagLog.i("screensaver: Home carries its picture into Aerial's own screensaver")
+            startHomeScreensaver()
+            return
+        }
         // Aerials over the aerial wallpaper, or the owner's videos over their video wallpaper: Home
         // carries the wallpaper's film on, the same player in the same format, so there is no black
         // between them; the dream would be a new player in a new window, and showed black even in
         // 4K (TCL MT5879). Not with Dolby Vision chosen by hand, which the wallpaper does not play.
         val carry = saverCarriesWallpaper(this)
         if (!carry && !dreamFails(this) && SystemScreensaver.isAerials(this)) {
+            // A picture wallpaper with its photo screensaver, on a TV whose timer brings the dream
+            // over Aerial's own screensaver anyway (dreamPreempts): Home plays its exit first (the
+            // dock slides off, the clock goes to its corner, the caption fades in, the cast chip
+            // moves right), then the dream opens on that same frame (SaverHandoff).
+            if (Wallpapers.screensaver == ScreensaverMode.Photos && Wallpapers.screensaverPicture() != null &&
+                vm.resumed && vm.overlay == Overlay.None
+            ) {
+                DiagLog.i("screensaver: Home leaves first, then the dream")
+                saverStarting = true
+                pendingDreamStarted = false
+                SaverHandoff.reset()
+                SaverHandoff.onDreamEnded = { finishPendingSaver("the dream ended; Home returns") }
+                vm.saverPending = true
+                pendingDreamDeadline = SystemClock.uptimeMillis() + SAVER_OUT_MS + 800L
+                idleHandler.postDelayed(startPendingDream, SAVER_OUT_MS.toLong())
+                return
+            }
             // The dream's film needs the decoder the wallpaper's holds: TCL MT5879 failed Dolby
             // Vision beside it and the dream fell back to 4K HEVC.
             LiveFilm.onHome?.letDecoderGo()
@@ -845,7 +889,13 @@ class MainActivity : ComponentActivity() {
             }
             LiveFilm.onHome?.goOn()
         }
+        startHomeScreensaver()
+    }
+
+    /** Aerial's own screensaver, in Home's window, rather than the system's dream. */
+    private fun startHomeScreensaver() {
         DiagLog.i("screensaver starts (${Wallpapers.screensaver})")
+        homeSaverUp = true
         vm.screensaverVisible = true
         SelfCompile.onScreensaver { vm.screensaverVisible }
         // Holding the screen on keeps the firmware's screensaver from starting over ours. After a
@@ -854,6 +904,64 @@ class MainActivity : ComponentActivity() {
         // screensaver, Xiaomi's a minute later, 4 h into Aerial's (MiTV-MFTR0, 2026-10-27 03:35).
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (!screenNeverOff()) idleHandler.postDelayed(releaseScreen, SCREENSAVER_HOLD_MS)
+    }
+
+    // Home's exit before the system dream starts (startScreensaver, the Photos carried path).
+    private var saverStarting = false
+    private var pendingDreamStarted = false
+    private var pendingDreamDeadline = 0L
+
+    private val startPendingDream = object : Runnable {
+        override fun run() {
+            if (!vm.saverPending) return
+            // Give the decoded picture a moment more to arrive, so the dream opens on it, not black.
+            if (SaverHandoff.image == null && SystemClock.uptimeMillis() < pendingDreamDeadline) {
+                idleHandler.postDelayed(this, 50)
+                return
+            }
+            SaverHandoff.cast = vm.castDevice
+            LiveFilm.onHome?.letDecoderGo()
+            if (SystemScreensaver.startDream(this@MainActivity)) {
+                DiagLog.i("screensaver starts as the system's dream after Home's exit")
+                dreamAskedAt = SystemClock.uptimeMillis()
+                pendingDreamStarted = true
+                SystemScreensaver.noteDreamAsked()
+            } else {
+                DiagLog.i("dream unavailable after Home's exit; Home's own screensaver instead")
+                pendingDreamStarted = false
+                SaverHandoff.reset()
+                vm.saverPending = false
+                saverStarting = false
+                startHomeScreensaver()
+            }
+        }
+    }
+
+    /**
+     * The dream asked for is still on its way in: its service is bound (SaverHandoff.dreamUp) or it
+     * was asked for only a moment ago (some TVs resume Home once before the dream service binds,
+     * and give it the screen a second or so later). Not a sign that the dream is gone.
+     */
+    private fun dreamComing(): Boolean =
+        pendingDreamStarted && (SaverHandoff.dreamUp || SystemClock.uptimeMillis() - dreamAskedAt < 4_000)
+
+    /** Ends the exit before the dream (cancelled, or back from it) and lets Home settle back. */
+    private fun finishPendingSaver(why: String) {
+        if (!vm.saverPending) return
+        DiagLog.i(why)
+        idleHandler.removeCallbacks(startPendingDream)
+        vm.saverPending = false
+        saverStarting = false
+        pendingDreamStarted = false
+        SaverHandoff.onDreamEnded = null
+        SaverHandoff.reset()
+    }
+
+    /** A press while Home is still sliding away, before the dream was asked for: stay on Home. */
+    private fun cancelPendingScreensaver(): Boolean {
+        if (!vm.saverPending || pendingDreamStarted) return false
+        finishPendingSaver("screensaver exit cancelled before the dream")
+        return true
     }
     private val releaseScreen = Runnable { window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
 
@@ -869,11 +977,12 @@ class MainActivity : ComponentActivity() {
         dreamChecking = false
         // Up to Android 10 the dream is a window over Home, which stays resumed: the focus says.
         // Shown: whether it came in time is for its first frame to say (dreamShowedAfter).
-        if (!vm.resumed || !hasWindowFocus()) return@Runnable
+        if (!vm.resumed || !hasWindowFocus() || SaverHandoff.dreamUp) return@Runnable
         SystemScreensaver.forgetDreamAsked()
         noteDreamFails(this)
         DiagLog.i("the system's dream did not show; Aerial's own screensaver instead")
         LiveFilm.onHome?.goOn()
+        finishPendingSaver("dream did not show; Home's own screensaver instead")
         startScreensaver(asked = false)
     }
     private var swallowKeyUp = -1
@@ -970,6 +1079,7 @@ class MainActivity : ComponentActivity() {
 
     private fun hideScreensaver() {
         if (vm.screensaverVisible) DiagLog.i("screensaver ends")
+        homeSaverUp = false
         vm.screensaverVisible = false
         idleHandler.removeCallbacks(releaseScreen)
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -1002,6 +1112,14 @@ class MainActivity : ComponentActivity() {
             HomeGuardService.keysComeLate(this)
         }
         restartIdleTimer()
+        // A press while Home is still sliding away cancels the exit and stays on Home.
+        if (cancelPendingScreensaver()) {
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                swallowKeyUp = event.keyCode
+                wakeQuietUntil = SystemClock.uptimeMillis() + WAKE_QUIET_MS
+            }
+            return true
+        }
         // A press after Back asked for the screensaver, before it came up, cancels it. Otherwise
         // Back pressed twice queued a second start, which brought the screensaver back 150 ms
         // after the next key had ended it: Back pressed to leave it toggled it on and off four
@@ -1047,8 +1165,10 @@ class MainActivity : ComponentActivity() {
         // As with keys: the touch that ends the screensaver only ends it, through to the lift.
         if (event.actionMasked == MotionEvent.ACTION_DOWN) {
             idleHandler.removeCallbacks(startAsked)
-            swallowTouch = vm.screensaverVisible
-            if (swallowTouch) hideScreensaver()
+            val ss = vm.screensaverVisible
+            val pending = cancelPendingScreensaver()
+            swallowTouch = ss || pending
+            if (ss) hideScreensaver()
         }
         if (swallowTouch) {
             if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) swallowTouch = false
@@ -1082,6 +1202,7 @@ class MainActivity : ComponentActivity() {
             }
             // Since 1.11 Home Guard answers Home from an app by bringing Aerial back with this same
             // intent, so the intent alone cannot tell Home-on-Home from coming back from an app.
+            homeSaverUp = false
             vm.onHomePressed(resetFocus = !openedAppSinceHome)
             openedAppSinceHome = false
         }
@@ -1186,6 +1307,11 @@ class MainActivity : ComponentActivity() {
     /** What onResume does once the user is unlocked; also run by a start that was locked before. */
     private fun resumeWork() {
         vm.resumed = true
+        // Back from the dream: Home's exit ends and it settles in. While the system is only
+        // starting the dream it resumes Home for a moment first (dreamComing): then the exit stays,
+        // and the dream opens on it, until the dream ends (SaverHandoff.onDreamEnded). A dream that
+        // never shows is dreamCheck's.
+        if (!dreamComing()) finishPendingSaver("back from the dream; Home returns")
         // Where a screen-on broadcast was missed: the screen's own state.
         vm.screenOff = getSystemService<PowerManager>()?.isInteractive == false
         CecSwitch.register(this)
@@ -1593,6 +1719,28 @@ class MainActivity : ComponentActivity() {
         private fun noteDreamShown(context: Context) {
             if (dreamFailCount(context) > 0) context.getSharedPreferences("system", MODE_PRIVATE).edit().remove(DREAM_FAILS).apply()
         }
+
+        /**
+         * The TV brought its own dream over Aerial's screensaver in Home's window (startHomeScreensaver):
+         * TCL MT5879 does, on its timer, however the screen is held on. A picture screensaver is then
+         * asked of the dream from the start (startScreensaver), after Home's exit has played and
+         * handed it the same frame, rather than Aerial playing it a second time over the dream.
+         * Kept per firmware build, like [dreamFails].
+         */
+        private const val DREAM_PREEMPTS_ON = "dream_preempts_on"
+
+        private fun dreamPreempts(context: Context): Boolean =
+            context.getSharedPreferences("system", MODE_PRIVATE).getString(DREAM_PREEMPTS_ON, null) == Build.FINGERPRINT
+
+        fun noteDreamPreempts(context: Context) {
+            context.getSharedPreferences("system", MODE_PRIVATE).edit()
+                .putString(DREAM_PREEMPTS_ON, Build.FINGERPRINT).apply()
+        }
+
+        /** Aerial's own screensaver is up in Home's window; see [startHomeScreensaver] and [hideScreensaver]. */
+        @Volatile
+        var homeSaverUp = false
+            private set
 
         /** An app opened this recently is still on its way to the front; see onResume. */
         private const val JUST_OPENED_MS = 1_000L
