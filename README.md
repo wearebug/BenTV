@@ -32,7 +32,7 @@
 - 增加野草图标，点击下载野草，通过野草助手实现三方软件安装。
 
 <p align="center">
-  <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">
+  <img src="site/img/app-grid.jpg" width="49%" alt="主屏幕应用列表">
   <img src="site/img/control-center.jpg" width="49%" alt="控制中心">
 </p>
 

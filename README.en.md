@@ -32,7 +32,7 @@ Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on bo
 - Yecao Helper (野草助手) icon added: a tap downloads it, and it installs third-party apps.
 
 <p align="center">
-  <img src="site/img/folder.jpg" width="49%" alt="An open folder">
+  <img src="site/img/app-grid.jpg" width="49%" alt="The app grid on the home screen">
   <img src="site/img/control-center.jpg" width="49%" alt="Control Center">
 </p>
 
