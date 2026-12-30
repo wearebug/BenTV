@@ -18,6 +18,7 @@ import cn.bentv.launcher.apps.LayoutOps
 import cn.bentv.launcher.apps.CustomIcons
 import cn.bentv.launcher.apps.IconLibrary
 import cn.bentv.launcher.apps.SourceLooks
+import cn.bentv.launcher.apps.isFixedTile
 import cn.bentv.launcher.apps.FOLDER_KEY_PREFIX
 import cn.bentv.launcher.apps.SOURCE_KEY_PREFIX
 import cn.bentv.launcher.apps.LayoutStore
@@ -44,6 +45,7 @@ import cn.bentv.launcher.ui.home.TileFaces
 import cn.bentv.launcher.ui.theme.Glyph
 import cn.bentv.launcher.ui.theme.canvasDensity
 import cn.bentv.launcher.wallpaper.Wallpapers
+import cn.bentv.launcher.cast.XiaoyouCast
 import cn.bentv.launcher.yecao.Yecao
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -207,6 +209,12 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         reload()
     }
 
+    /** The installer finished 小柚投屏 (cast/XiaoyouCast.kt): Home swaps its grey tile for the app's own. */
+    private val xiaoyouInstalled: () -> Unit = {
+        DiagLog.i("xiaoyou installed; reloading Home")
+        reload()
+    }
+
     /** The installer finished 野草助手 (yecao/Yecao.kt): Home swaps its grey tile for the app's own. */
     private val yecaoInstalled: () -> Unit = {
         DiagLog.i("yecao installed; reloading Home")
@@ -217,6 +225,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         AppCatalog.renameFolder = ::renameFolder
         AppCatalog.pinSource = ::pinSourceById
         AppCatalog.layout = layoutOps
+        XiaoyouCast.onInstalled = xiaoyouInstalled
         Yecao.onInstalled = yecaoInstalled
         reload()
         // The light engine is written off the main thread: a held key repeats every few tens of ms,
@@ -432,8 +441,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             Restricted.active -> Restricted.allowed.mapNotNull { key -> kidsCandidates.firstOrNull { it.key == key } }
             else -> {
                 val preview = AerialSettings.previewApps.takeIf { it > 0 }
-                // 野草助手 always comes last: the app's own tile once installed, else a grey tile that fetches it.
-                if (preview != null) arrangement.home.take(preview) else arrangement.home + Yecao.entry(context)
+                // 小柚投屏 and 野草助手 always come last, in that order: each the app's own tile once
+                // installed, else a grey tile that fetches it.
+                if (preview != null) arrangement.home.take(preview)
+                else arrangement.home + XiaoyouCast.entry(context) + Yecao.entry(context)
             }
         }
         AppCatalog.home = arrangement.home
@@ -769,8 +780,9 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         val list = if (folder != null) folderApps[folder].orEmpty() else apps
         val from = list.indexOfFirst { it.key == key }
         if (from < 0) return
-        // 野草助手's fixed last tile is not part of the saved order: nothing moves past it.
-        val last = (list.lastIndex - if (folder == null && list.lastOrNull()?.key == Yecao.KEY) 1 else 0).coerceAtLeast(0)
+        // The fixed tiles (小柚投屏, 野草助手) are not part of the saved order: nothing moves past them.
+        val fixed = if (folder == null) list.takeLastWhile { isFixedTile(it.key) }.size else 0
+        val last = (list.lastIndex - fixed).coerceAtLeast(0)
         val to = (from + delta).coerceIn(0, last)
         if (to == from) return
         if (folder != null) store.moveInFolder(key, list[to].key) else store.move(key, list[to].key)
@@ -797,6 +809,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         if (AppCatalog.renameFolder == ::renameFolder) AppCatalog.renameFolder = null
         if (AppCatalog.pinSource == ::pinSourceById) AppCatalog.pinSource = null
         if (AppCatalog.layout === layoutOps) AppCatalog.layout = null
+        if (XiaoyouCast.onInstalled === xiaoyouInstalled) XiaoyouCast.onInstalled = null
         if (Yecao.onInstalled === yecaoInstalled) Yecao.onInstalled = null
     }
 }

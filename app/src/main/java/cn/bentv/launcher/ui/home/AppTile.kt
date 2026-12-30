@@ -134,7 +134,7 @@ fun Rect.asFocusedTile(): Rect {
 private val SineEasing = Easing { t -> (1f - cos(PI * t).toFloat()) / 2f }
 private val Corner = 12.dp
 private const val RIM_AT_REST = 0.07f
-/** The semi-transparent grey over a tile that is not installed yet (野草助手): see AppEntry.installable. */
+/** The semi-transparent grey over a tile whose app is not installed yet (小柚投屏, 野草助手): see AppEntry.installable. */
 private val InstallVeil = Color(0x99808080)
 
 // High-contrast focus frame: a white ring this far outside the tile, as tvOS draws it.
@@ -477,8 +477,9 @@ fun AppTile(
                             )
                         }
                     }
-                    // 野草助手 before it is installed: a grey semi-transparent veil over its banner,
-                    // as the tile is only the way to fetch it (yecao/Yecao.kt).
+                    // A fixed tile before its app is installed (小柚投屏, 野草助手): a grey
+                    // semi-transparent veil over its banner, as the tile is only the way to fetch
+                    // it (cast/XiaoyouCast.kt, yecao/Yecao.kt).
                     if (app.installable) drawRect(InstallVeil, size = size)
                     if (lift > 0.01f && !lite) {
                         // Light from above: a soft sheen across the top, brighter where the tile leans toward it.

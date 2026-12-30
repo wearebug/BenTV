@@ -81,7 +81,7 @@ class AerialDream : DreamService(), LifecycleOwner, SavedStateRegistryOwner {
                             Screensaver(visible = true, apps = emptyList(), now = now, skips = skips)
                             // Over the dream's screensaver too, as on Home: Home is paused behind it,
                             // so the advertisement is read here.
-                            SaverCastChip(rememberCastDevice())
+                            SaverCastChip(rememberCastDevice(), now)
                         }
                     }
                 }

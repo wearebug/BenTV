@@ -769,7 +769,7 @@ private fun heldDrift(saving: Boolean, now: LocalDateTime): () -> DpOffset {
 }
 
 /** Inter's cap top below the top of a line of natural height, as a share of the font size. */
-private const val CAP_TOP = 0.242f
+internal const val CAP_TOP = 0.242f
 
 /** Inter's cap height (and its digits' height), as a share of the font size. */
 private const val CAP_HEIGHT = 0.727f

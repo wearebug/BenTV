@@ -11,6 +11,7 @@ import cn.bentv.launcher.R
 import cn.bentv.launcher.guard.HomeGuardService
 import cn.bentv.launcher.system.CoocaaHome
 import cn.bentv.launcher.system.TvSource
+import cn.bentv.launcher.cast.XiaoyouCast
 import cn.bentv.launcher.yecao.Yecao
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
@@ -34,6 +35,9 @@ interface LayoutOps {
     fun ungroup(id: String)
 }
 
+/** The fixed tiles at the end of Home (小柚投屏, 野草助手): no menu, never moved past, not in the saved order. */
+fun isFixedTile(key: String): Boolean = key == XiaoyouCast.KEY || key == Yecao.KEY
+
 data class AppEntry(
     val packageName: String,
     val label: String,
@@ -50,8 +54,9 @@ data class AppEntry(
     /** Set for a place inside a firmware app (AppCatalog.shortcuts); [packageName] is then its key. */
     val shortcut: Intent? = null,
     /**
-     * True for 野草助手's tile before the app is installed: Home veils it grey, and tapping it
-     * downloads the build for this TV and opens the installer (yecao/Yecao.kt).
+     * True for a fixed tile whose app is not installed yet (小柚投屏, 野草助手): Home veils it
+     * grey, and tapping it downloads the build for this TV and opens the installer
+     * (cast/XiaoyouCast.kt, yecao/Yecao.kt).
      */
     val installable: Boolean = false,
 ) {
@@ -327,7 +332,9 @@ object AppCatalog {
         // The firmware's own "Apps" drawer (AppDrawerATV): a bare grid icon that listed the apps
         // Home already holds, and read as a meaningless tile in the first slot of the shelf.
         found.remove(APP_DRAWER)
-        // 野草助手 has one fixed tile at the end of Home, installed or not (yecao/Yecao.kt).
+        // 小柚投屏 and 野草助手 each have one fixed tile at the end of Home, installed or not
+        // (cast/XiaoyouCast.kt, yecao/Yecao.kt).
+        found.remove(XiaoyouCast.PACKAGE)
         Yecao.PACKAGES.forEach { found.remove(it) }
 
         val byCategory = HashMap<String, SystemTile>()
@@ -364,8 +371,9 @@ object AppCatalog {
     }
 
     /**
-     * The tile an installed app has in Home's own list, for 野草助手's fixed last tile (Yecao.entry):
-     * its own banner or icon, name and launch entry. Null when [pkg] has no launcher entry.
+     * The tile an installed app has in Home's own list, for the fixed tiles of 小柚投屏 and
+     * 野草助手 (XiaoyouCast.entry, Yecao.entry): its own banner or icon, name and launch entry.
+     * Null when [pkg] has no launcher entry.
      */
     fun entryOf(context: Context, pkg: String): AppEntry? = runCatching {
         val pm = context.packageManager

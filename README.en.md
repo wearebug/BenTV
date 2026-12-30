@@ -378,7 +378,7 @@ Changes from upstream so far:
 
 - The app is renamed to BenTV / BenTV Lite and the package to `cn.bentv.launcher` / `cn.bentv.launcher.lite`, so it installs alongside the original Aerial.
 - UI text (all five languages, phone setup page) now says BenTV; the install scripts, in-app update check and issue links point at `wearebug/BenTV`.
-- On every Home start Xiaoyou Cast (`tv.huan.xiaoyoucast`) is started in the background for casting; if it is not installed, its TV build is downloaded from xytp.tv and the system install page is opened.
+- 小柚投屏 (Xiaoyou Cast, `tv.huan.xiaoyoucast`) and 野草助手 have fixed tiles at the end of Home: while not installed each tile carries a grey veil and a tap downloads the TV build from its official site and opens the system install page; once Xiaoyou Cast is installed, Home starts its background cast service at boot and whenever it comes to the front; right after the install the app's own UI opens once so the owner can accept its user agreement / privacy policy (until then the cast service is not visible on the LAN).
 - Docs, some script messages and log lines still say Aerial.
 
 ## License

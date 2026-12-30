@@ -376,7 +376,7 @@ BenTV 基于 [Aerial](https://github.com/wearebug/BenTV) 修改而来。原项�
 
 - 应用名改为 BenTV / BenTV Lite，包名改为 `cn.bentv.launcher` / `cn.bentv.launcher.lite`，可与原版 Aerial 同时安装。
 - 界面文案（五种语言、手机设置页）改为 BenTV；安装脚本、应用内更新检查与问题反馈链接指向本仓库 `wearebug/BenTV`。
-- 桌面每次回到前台时检查小柚投屏（`tv.huan.xiaoyoucast`）：已安装则拉起其后台投屏服务，未安装则从 xytp.tv 官网下载 TV 版 APK 并调起系统安装页。
+- 桌面末尾固定显示小柚投屏（`tv.huan.xiaoyoucast`）和野草助手的图标：未安装时图标盖着灰色半透明遮罩，点击后从官网下载 TV 版 APK 并调起系统安装页；小柚投屏已安装后，开机和桌面每次回到前台都会拉起其后台投屏服务；安装完成后会打开一次小柚界面，让用户同意其用户协议 / 隐私政策（同意前投屏不会在局域网被发现）。
 - 说明文档、部分脚本提示与日志仍沿用上游 Aerial 的内容。
 
 ## 许可

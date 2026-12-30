@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
 import cn.bentv.launcher.MainActivity
+import cn.bentv.launcher.cast.XiaoyouCast
 import cn.bentv.launcher.system.DiagLog
 import kotlin.concurrent.thread
 
@@ -40,6 +41,9 @@ class BootReceiver : BroadcastReceiver() {
         GuardSetup.ensureEnabled(context)
         if (action == Intent.ACTION_LOCKED_BOOT_COMPLETED) return
         GuardSetup.rescanIfMissing(context)
+        // 小柚投屏's cast service (cast/XiaoyouCast.kt) starts with the TV, also when Home has not
+        // come to the front yet.
+        XiaoyouCast.startAtBoot(context)
         // Also when Aerial is the default Home: some firmwares start their own launcher at boot
         // regardless (Skyworth/Coolita 8R145, issue #43).
         // A guard that is already running looks at what is in front before taking Home: by the time

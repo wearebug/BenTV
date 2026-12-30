@@ -81,6 +81,7 @@ import cn.bentv.launcher.settings.AerialSettings
 import cn.bentv.launcher.settings.Restricted
 import cn.bentv.launcher.guard.KidsWatch
 import cn.bentv.launcher.apps.AppEntry
+import cn.bentv.launcher.apps.isFixedTile
 import cn.bentv.launcher.ui.control.ControlCenter
 import cn.bentv.launcher.ui.wallpaper.SheetCovers
 import cn.bentv.launcher.ui.wallpaper.WallpaperSheet
@@ -91,7 +92,6 @@ import cn.bentv.launcher.ui.components.liquidGlass
 import cn.bentv.launcher.ui.theme.LocalReducedMotion
 import cn.bentv.launcher.ui.theme.Motion
 import cn.bentv.launcher.ui.theme.Type
-import cn.bentv.launcher.yecao.Yecao
 import cn.bentv.launcher.ui.components.diagLayer
 import androidx.compose.runtime.snapshotFlow
 import cn.bentv.launcher.system.DiagLog
@@ -864,8 +864,8 @@ fun HomeScreen(
                             },
                             onLongPress = { bounds ->
                                 // Nothing to rearrange in Kids and Elders mode (#1013), nor on a locked Home.
-                                // 野草助手's fixed last tile (yecao/Yecao.kt) has no menu: it cannot be moved or hidden.
-                                if (app.key != Yecao.KEY && moving == null && !Restricted.active && !vm.noteHomeLocked()) {
+                                // The fixed tiles (小柚投屏, 野草助手) have no menu: they cannot be moved or hidden.
+                                if (!isFixedTile(app.key) && moving == null && !Restricted.active && !vm.noteHomeLocked()) {
                                     focusAfterOverlay = app.key
                                     indexAfterOverlay = index
                                     vm.overlay = Overlay.AppMenu(app.key, bounds ?: Rect.Zero)
@@ -1191,6 +1191,6 @@ fun HomeScreen(
         // Over the screensaver too: Home (and the chip in its top row) is covered while it plays,
         // so the chip stands above it in the same corner, and a phone looking for where to cast
         // still reads the TV's name and address. The system dream draws its own (AerialDream).
-        if (vm.screensaverVisible) SaverCastChip(vm.castDevice)
+        if (vm.screensaverVisible) SaverCastChip(vm.castDevice, now)
     }
 }

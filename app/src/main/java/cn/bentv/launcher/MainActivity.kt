@@ -1118,7 +1118,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             PhoneServer.listen(appCtx)
             GuardSetup.ensureEnabled(appCtx)
-            // 小柚投屏 stays in the background for casting; installed on first Home start otherwise.
+            // 小柚投屏 starts its background cast service when installed; a missing app is fetched from its tile.
             XiaoyouCast.onHomeShown(appCtx)
         }
         idleHandler.postDelayed({ GuardSetup.rebindIfStalled(appCtx) }, 5_000)
@@ -1289,6 +1289,24 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
+     * 小柚投屏's tile before it is installed (cast/XiaoyouCast.kt): downloads the TV build from
+     * xytp.tv and hands it to the system installer. What it is doing shows in the notice at the
+     * top of Home.
+     */
+    private fun installXiaoyou() {
+        XiaoyouCast.requestInstall(this) { event ->
+            val text = when (event) {
+                XiaoyouCast.Event.Downloading -> R.string.xiaoyou_downloading
+                XiaoyouCast.Event.Installing -> R.string.xiaoyou_installing
+                XiaoyouCast.Event.Permission -> R.string.xiaoyou_permission
+                XiaoyouCast.Event.DownloadFailed -> R.string.xiaoyou_download_failed
+                XiaoyouCast.Event.InstallFailed -> R.string.xiaoyou_install_failed
+            }
+            vm.notify(getString(text), Glyph.Download)
+        }
+    }
+
+    /**
      * 野草助手's tile before it is installed (yecao/Yecao.kt): downloads the build for this TV from
      * yecao.me and hands it to the system installer. What it is doing shows in the notice at the
      * top of Home.
@@ -1318,10 +1336,10 @@ class MainActivity : ComponentActivity() {
             vm.whenUnlocked { launch(app, bounds) }
             return
         }
-        // 野草助手 before it is installed: fetch this TV's build from yecao.me and install it.
+        // 小柚投屏 and 野草助手 before they are installed: fetch this TV's build and install it.
         if (app.installable) {
             openedAppSinceHome = true
-            installYecao()
+            if (app.key == XiaoyouCast.KEY) installXiaoyou() else installYecao()
             return
         }
         openedAppSinceHome = true

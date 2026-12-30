@@ -337,6 +337,13 @@
     <string name="ss_sleep">Standby</string>
     <string name="ss_sleep_hint">No screensaver: when the time comes, the TV goes to standby, as with its power button. Many TVs then wake only with the power button.</string>
     <string name="cc_update_to">Update to %1$s</string>
+    <!-- 小柚投屏 (cast/XiaoyouCast.kt): a fixed tile of Home that fetches the app and starts its cast service. -->
+    <string name="tile_xiaoyou">小柚投屏</string>
+    <string name="xiaoyou_downloading">Downloading 小柚投屏…</string>
+    <string name="xiaoyou_installing">Opening the installer for 小柚投屏…</string>
+    <string name="xiaoyou_permission">Allow BenTV to install apps, then tap 小柚投屏 again</string>
+    <string name="xiaoyou_download_failed">Could not download 小柚投屏; check the network and try again</string>
+    <string name="xiaoyou_install_failed">Could not open the installer for 小柚投屏</string>
     <!-- 野草助手 (yecao/Yecao.kt): the fixed last tile of Home that fetches and installs the app. -->
     <string name="tile_yecao">野草助手</string>
     <string name="yecao_downloading">Downloading 野草助手…</string>
