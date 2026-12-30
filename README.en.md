@@ -7,7 +7,7 @@
 > **BenTV is a modified version of [Aerial](https://github.com/wearebug/BenTV) (aerial-tv).** The original project is by [pengchujin](https://github.com/pengchujin) and released under the MIT license.
 > This repository is an independent derivative, with its code based on Aerial 2.38 (`e771a192`). The documentation below still follows upstream Aerial.
 
-A home screen modeled on Apple TV: a build of Aerial with Xiaoyou Cast (小柚投屏) added.<br>
+A home screen modeled on Apple TV: a build of Aerial with Xiaoyou Cast (小柚投屏, xytp.tv) and Yecao Helper (野草助手, yecao.me) added.<br>
 Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on boxes and projectors too. It starts at boot and survives standby.
 
 [中文](README.md) · **English**
@@ -23,16 +23,13 @@ Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on bo
 
 ![Aerial's home screen](site/img/home.jpg)
 
-| The TV's stock home screen | With Aerial |
-|:---:|:---:|
-| <img src="site/img/stock-xiaomi.jpg" alt="The stock home screen, covered in show recommendations and membership badges"> | <img src="site/img/home.jpg" alt="Aerial's home screen"> |
-
 </div>
 
 ## What this fork changes
 
 - Package name changed to `cn.bentv.launcher`.
-- Screen casting added: AirPlay, DLNA, Huawei Cast+ and casting from TV mini-programs, via Xiaoyou Cast (小柚投屏).
+- Casting icon added: a tap downloads Xiaoyou Cast (小柚投屏), which brings AirPlay, DLNA, Huawei Cast+ and casting from TV mini-programs.
+- Yecao Helper (野草助手) icon added: a tap downloads it, and it installs third-party apps.
 
 <p align="center">
   <img src="site/img/folder.jpg" width="49%" alt="An open folder">

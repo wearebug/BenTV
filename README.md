@@ -1,47 +1,44 @@
 <div align="center">
 
-<img src="docs/brand/icon.png" width="96" alt="BenTV 图标">
+![BenTV 图标](docs/brand/icon.png)
 
 # BenTV
 
 > **BenTV 是基于 [Aerial](https://github.com/pengchujin/aerial-tv)（aerial-tv）修改的开源项目。** 原项目由 [pengchujin](https://github.com/pengchujin) 开发，采用 MIT 许可。  
 > 本仓库是独立的派生版本，代码主体来自 Aerial 2.38（`e771a192`）。下文的功能说明沿用上游 Aerial 的内容。
 
-参照 Apple TV 做的 Android TV 桌面：在 Aerial 的基础上增加了小柚投屏。  
+参照 Apple TV 做的 Android TV 桌面：在 Aerial 的基础上增加了小柚投屏（xytp.tv）和野草助手（yecao.me）。  
 适合小米、TCL、创维、索尼等国产电视，也能装在盒子和投影仪上。开机自动进入，待机也不会被清理。
 
 **中文** · [English](README.en.md)
 
-<a href="https://bentv.cn"><img alt="官网" src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-1f6feb?style=for-the-badge&logo=safari&logoColor=white"></a>
-<a href="https://github.com/wearebug/BenTV/releases/latest"><img alt="下载 APK" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-34a853?style=for-the-badge&logo=android&logoColor=white"></a>
-<a href="#安装"><img alt="安装" src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85-d97757?style=for-the-badge&logo=gnubash&logoColor=white"></a>
+[\<img alt="官网" src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-1f6feb?style=for-the-badge\&logo=safari\&logoColor=white">](https://bentv.cn)  
+[\<img alt="下载 APK" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-34a853?style=for-the-badge\&logo=android\&logoColor=white">](https://github.com/wearebug/BenTV/releases/latest)  
+[\<img alt="安装" src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85-d97757?style=for-the-badge\&logo=gnubash\&logoColor=white">](#安装)
 
-<a href="https://github.com/wearebug/BenTV/releases/latest"><img alt="版本" src="https://img.shields.io/github/v/release/wearebug/BenTV?style=flat-square&label=%E7%89%88%E6%9C%AC&color=2997ff"></a>
-<a href="LICENSE"><img alt="许可证 MIT" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-555555?style=flat-square"></a>
-<img alt="Android TV 5.0+" src="https://img.shields.io/badge/Android%20TV-5.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white">
-<a href="#lite"><img alt="Lite 4.0–4.4 测试版" src="https://img.shields.io/badge/Lite-4.0%E2%80%934.4%20%E6%B5%8B%E8%AF%95%E7%89%88-f5a623?style=flat-square&logo=android&logoColor=white"></a>
+[\<img alt="版本" src="https://img.shields.io/github/v/release/wearebug/BenTV?style=flat-square\&label=%E7%89%88%E6%9C%AC\&color=2997ff">](https://github.com/wearebug/BenTV/releases/latest)  
+[\<img alt="许可证 MIT" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-555555?style=flat-square">](LICENSE)  
+<img alt="Android TV 5.0+" src="https://img.shields.io/badge/Android%20TV-5.0%2B-3ddc84?style=flat-square\&logo=android\&logoColor=white">  
+[\<img alt="Lite 4.0–4.4 测试版" src="https://img.shields.io/badge/Lite-4.0%E2%80%934.4%20%E6%B5%8B%E8%AF%95%E7%89%88-f5a623?style=flat-square\&logo=android\&logoColor=white">](#lite)
 
 ![Aerial 首页](site/img/home.jpg)
-
-|                        电视自带的桌面                       |             换上 BenTV 之后            |
-| :--------------------------------------------------: | :-----------------------------: |
-| ![电视自带的桌面：满屏剧集推荐、会员和限免角标](site/img/stock-xiaomi.jpg) | ![Aerial 首页](site/img/home.jpg) |
 
 </div>
 
 ## 本分支做了什么
 
 - 包名变更为 `cn.bentv.launcher`；
-- 增加投屏功能，通过小柚投屏支持 AirPlay、DLNA、华为 Cast+ 和电视小程序投屏。
+- 增加投屏图标，点击下载小柚投屏，通过小柚投屏支持 AirPlay、DLNA、华为 Cast+ 和电视小程序投屏；
+- 增加野草图标，点击下载野草，通过野草助手实现三方软件安装。
 
-<p align="center">    
-  <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">    
-  <img src="site/img/control-center.jpg" width="49%" alt="控制中心">    
+<p align="center">      
+  <img src="site/img/folder.jpg" width="49%" alt="打开的文件夹">      
+  <img src="site/img/control-center.jpg" width="49%" alt="控制中心">      
 </p>
 
-<p align="center">    
-  <img src="site/img/screensaver-aerial.jpg" width="49%" alt="航拍屏保">    
-  <img src="site/img/columns.jpg" width="49%" alt="个性化：每排 App 选 4、5 或 6 个">    
+<p align="center">      
+  <img src="site/img/screensaver-aerial.jpg" width="49%" alt="航拍屏保">      
+  <img src="site/img/columns.jpg" width="49%" alt="个性化：每排 App 选 4、5 或 6 个">      
 </p>
 
 ## 安装
@@ -125,8 +122,8 @@ Windows 用 Agent 装，或照[安装说明](site/agent.md)里的 Windows 步骤
 
 **U 盘（不用电脑）**：下载 APK 拷进 U 盘，用电视的文件管理器打开安装。
 
-| 下载                                                                                                    | 用在                                         |
-| ----------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 下载                                                                                                  | 用在                                         |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | [bentv-standard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-standard.apk) | Android 5.0 及以上，先装这个                       |
 | [bentv-guard.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-guard.apk)       | standard 装不上、提示不允许安装桌面类 App 时              |
 | [bentv-lite.apk](https://github.com/wearebug/BenTV/releases/latest/download/bentv-lite.apk)         | Android 4.0–4.4（见下面的 [Aerial Lite](#lite)） |
@@ -134,7 +131,6 @@ Windows 用 Agent 装，或照[安装说明](site/agent.md)里的 Windows 步骤
 装好后按主页键：系统问「使用哪个应用」时选 Aerial、再选「始终」就设好了（原生 Android TV 一般是这样）。直接回到原桌面、不问（国产电视大多这样）时，从「我的应用」打开 Aerial，它会弹出「设为主屏幕」，按里面的入口去电视设置里打开桌面守护（无障碍）和通知使用权；电视设置里没有这些入口时，Aerial 只能当普通 App 用，要接管主页键还得用上面的命令或 Agent 设置一次（覆盖安装，不丢设置）。
 
 **升级**：1.32 起，有新版本时控制中心会出现「有新版本」，点进去选「下载并安装」，在电视自己的安装界面确认（小米、TCL 上验证过），装完回到 Aerial，设置都保留。电视不让 App 安装应用时，升级就是再运行一次安装命令：升级页上有二维码，手机扫码能直接复制这台电视的命令，或者交给 Agent。1.31 及以前没有这个按钮，这一次还是要再运行一次安装命令。
-
 
 ### <a id="lite"></a>Android 4.0–4.4 老电视：Aerial Lite（测试版）
 
@@ -165,6 +161,7 @@ adb shell am start -n cn.bentv.launcher.lite/.HomeActivity
 
 **还原**：电视上 设置 → 应用 → Aerial Lite → 清除默认设置，再按主页键选原来的桌面；或者直接卸载：`adb uninstall cn.bentv.launcher.lite`（一行命令的 `bash -s restore --uninstall` 也会卸载它）。
 
+
 ### 还原
 
 ```bash
@@ -194,6 +191,7 @@ curl -fsSL https://bentv.cn/install.sh | TV=192.168.1.20 bash -s restore
 ## 它怎么接管桌面
 
 国产电视大多只认自家桌面，待机时还会清理第三方 App。所以 Aerial 用一个无障碍服务，原桌面一出现就切回来（只看哪个窗口在前台，不读屏幕内容）；被清理后再靠通知监听让系统把它拉起来（不读通知）。老小米（Android 6）的桌面不报告窗口变化，守护改看系统的用量统计；有些酷开、创维固件不按标准方式启动桌面，守护也认得它们自己的桌面。原生 Android TV 上不需要这些，直接设成默认桌面就行。
+
 
 ## 支持的机型
 
@@ -355,6 +353,8 @@ curl -fsSL https://bentv.cn/install.sh | TV=192.168.1.20 bash -s restore
 
 **2. 用手机提交**：控制中心 → 个性化，扫二维码，手机页最下面「反馈问题 → 显示诊断信息 → 去 GitHub 反馈」。型号和版本会自动填进[机型适配模板](https://github.com/wearebug/BenTV/issues/new?template=device.yml)，诊断信息自动复制，粘贴进去就行。
 
+|  |  |  |
+| --- | --- | --- |
 电脑上也可以自己跑：`curl -fsSL https://bentv.cn/tools/report.sh | TV=<电视IP> bash`（只读）和 `curl -fsSL https://bentv.cn/tools/selftest.sh | TV=<电视IP> bash`（按主页键、打开设置，看 Aerial 能不能回来），把两份输出贴进模板。诊断信息不含账号、IP、Wi-Fi 名称和 App 列表。你的电视能正常用，也欢迎用[实测可用模板](https://github.com/wearebug/BenTV/issues/new?template=works.yml)告诉大家。
 
 ## 开发
