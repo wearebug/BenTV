@@ -5,7 +5,7 @@
 # BenTV Home
 
 A home screen modeled on Apple TV: a build of Aerial with Xiaoyou Cast (小柚投屏, xytp.tv) and Yecao Helper (野草助手, yecao.me) added.<br>
-Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on boxes and projectors too. It starts at boot and survives standby.
+Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on boxes and projectors too. It starts at boot and survives standby. Yecao passcode 0C4B.
 
 [中文](README.md) · **English**
 
