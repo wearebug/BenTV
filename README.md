@@ -4,9 +4,6 @@
 
 # BenTV电视桌面
 
-> **BenTV电视桌面是基于 [Aerial](https://github.com/pengchujin/aerial-tv)（aerial-tv）修改的开源项目。** 原项目由 [pengchujin](https://github.com/pengchujin) 开发，采用 MIT 许可。  
-> 本仓库是独立的派生版本，代码主体来自 Aerial 2.38（`e771a192`）。下文安装说明沿用上游 Aerial 的内容。
-
 参照 Apple TV 做的 Android TV 桌面：在 Aerial 的基础上增加了小柚投屏（xytp.tv）和野草助手（yecao.me）。  
 适合小米、TCL、创维、索尼等国产电视，也能装在盒子和投影仪上。开机自动进入，待机也不会被清理。
 

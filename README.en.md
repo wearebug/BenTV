@@ -4,9 +4,6 @@
 
 # BenTV Home
 
-> **BenTV Home is a modified version of [Aerial](https://github.com/pengchujin/aerial-tv) (aerial-tv).** The original project is by [pengchujin](https://github.com/pengchujin) and released under the MIT license.
-> This repository is an independent derivative, with its code based on Aerial 2.38 (`e771a192`). The install instructions below follow upstream Aerial.
-
 A home screen modeled on Apple TV: a build of Aerial with Xiaoyou Cast (小柚投屏, xytp.tv) and Yecao Helper (野草助手, yecao.me) added.<br>
 Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on boxes and projectors too. It starts at boot and survives standby.
 
