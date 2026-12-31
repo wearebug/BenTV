@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BenTV</string>
+    <string name="app_name">BenTV Home</string>
     <string name="guard_name">BenTV Home Guard</string>
     <string name="guard_description">Keeps BenTV as your home screen on TVs that do not let you change it. Reads no screen content.</string>
 
