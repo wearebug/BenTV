@@ -2,422 +2,1000 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-  // Open the page in the browser's language, unless the visitor picked one with the switcher.
-  (function () {
-    if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
-    var saved; try { saved = localStorage.getItem('aerial-lang'); } catch (e) {}
-    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-    if (saved ? saved === 'zh' : /^zh/i.test(lang)) location.replace('../' + location.hash);
-  })();
-</script>
-<title>Aerial · A calm home screen for Android TV</title>
-<meta name="description" content="An open-source, tvOS-style home screen for Android TV. No ads, no recommendation feeds. Just your apps, your wallpaper and Apple TV's aerial screensavers. Built for Xiaomi, TCL, Skyworth, Sony and other TVs and boxes sold in China.">
-<meta property="og:title" content="Aerial · A calm home screen for Android TV">
-<meta property="og:description" content="An open-source, tvOS-style home screen for Android TV. No ads, and it stays your home screen.">
-<meta property="og:image" content="../img/home.jpg?v=184">
-<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BenTV Home</title>
+<meta name="description" content="BenTV Home is an open-source Android TV home screen based on Aerial, with Xiaoyou Cast and Yecao Assistant.">
+<meta property="og:title" content="BenTV Home">
+<meta property="og:description" content="BenTV Home is an open-source Android TV home screen based on Aerial, with Xiaoyou Cast and Yecao Assistant.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bentv.cn/en/">
+<meta property="og:image" content="https://bentv.cn/img/home.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://bentv.cn/en/">
 <link rel="alternate" hreflang="zh" href="https://bentv.cn/">
 <link rel="alternate" hreflang="en" href="https://bentv.cn/en/">
 <link rel="alternate" hreflang="x-default" href="https://bentv.cn/en/">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/readme.css?v=1">
 </head>
 <body>
+<main class="markdown-body">
+<div align="center">
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Aerial"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fd0a5"/><stop offset="1" stop-color="#5b5bf0"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M7 21c3-6 6-9 9-9s6 3 9 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg> Aerial</a>
-    <div class="links">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#install">Install</a>
-      <a href="#adapt">Adapting</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://github.com/wearebug/BenTV">GitHub<span class="stars" hidden></span></a>
-    </div>
-    <a class="gh" href="https://github.com/wearebug/BenTV" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="stars" hidden></span></a>
-    <a class="lang" href="../" data-lang="zh" hreflang="zh" lang="zh-CN">中文</a>
-    <a class="cta" href="#install">Install</a>
-  </div>
-</nav>
+<img src="/brand/icon.png" width="96" alt="BenTV Home icon">
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Open source · Free · No ads</p>
-    <h1>Aerial</h1>
-    <p class="lede">A calm home screen for Android TV. <strong>No ads, no recommendation feeds.</strong> Just your apps, your wallpaper and Apple TV's aerial screensavers.</p>
-    <div class="actions">
-      <a class="btn primary" href="#install">Get started</a>
-      <a class="btn ghost" href="https://github.com/wearebug/BenTV">View on GitHub ›</a>
-    </div>
-    <div class="tv reveal">
-      <div class="glow"></div>
-      <div class="screen compare" id="compare" role="slider" tabindex="0" aria-label="The TV's stock home screen compared with Aerial. Move left or right to compare." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <img class="before" src="../img/stock-xiaomi.jpg?v=3" alt="The TV's stock home screen, covered in show recommendations and membership badges" width="1600" height="900">
-        <div class="after"><img src="../img/home.jpg?v=184" alt="BenTV's home screen: a snow-peak wallpaper, clock and weather at the top left, the cast name at the top right, and a row of apps on a glass shelf" width="1600" height="900"></div>
-        <div class="divider" aria-hidden="true"><span class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-      </div>
-      <div class="stand"></div>
-      <div class="compare-legend">
-        <button type="button" class="replay"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg>Replay</button>
-        <span class="compare-hint">Move your mouse across the screen to compare</span>
-      </div>
-    </div>
-  </div>
-</header>
+<h1 id="bentv-home">BenTV Home</h1>
+<blockquote>
+<p><strong>BenTV Home is a modified version of <a href="https://github.com/pengchujin/aerial-tv">Aerial</a> (aerial-tv).</strong> The original project is by <a href="https://github.com/pengchujin">pengchujin</a> and released under the MIT license. This repository is an independent derivative, with its code based on Aerial 2.38 (<code>e771a192</code>). The documentation below still follows upstream Aerial.</p>
+</blockquote>
+<p>A home screen modeled on Apple TV: a build of Aerial with Xiaoyou Cast (小柚投屏, xytp.tv) and Yecao Helper (野草助手, yecao.me) added.<br> Made for Xiaomi, TCL, Skyworth, Sony and other TVs sold in China, and runs on boxes and projectors too. It starts at boot and survives standby.</p>
+<p><a href="/">中文</a> · <strong>English</strong></p>
+<p><a href="https://bentv.cn/en/"><img alt="Website" src="https://img.shields.io/badge/Website-1f6feb?style=for-the-badge&logo=safari&logoColor=white"></a> <a href="https://github.com/wearebug/BenTV/releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download%20APK-34a853?style=for-the-badge&logo=android&logoColor=white"></a> <a href="#install"><img alt="Install" src="https://img.shields.io/badge/Install-d97757?style=for-the-badge&logo=gnubash&logoColor=white"></a></p>
+<p><a href="https://github.com/wearebug/BenTV/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/wearebug/BenTV?style=flat-square&label=version&color=2997ff"></a> <a href="https://github.com/wearebug/BenTV/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-555555?style=flat-square"></a> <img alt="Android TV 5.0+" src="https://img.shields.io/badge/Android%20TV-5.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white"> <a href="#lite"><img alt="Lite 4.0–4.4 beta" src="https://img.shields.io/badge/Lite-4.0%E2%80%934.4%20beta-f5a623?style=flat-square&logo=android&logoColor=white"></a></p>
+<p><img src="/img/home.jpg" alt="BenTV Home home screen" /></p>
+</div>
 
-<section id="features">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2>Quiet is<br>the best interface.</h2>
-      <p>Turn on the TV and you see your wallpaper and the apps you use.</p>
-    </div>
+<h2 id="what-this-fork-changes">What this fork changes</h2>
+<ul>
+<li>Package name changed to <code>cn.bentv.launcher</code>.</li>
+<li>Casting icon added: a tap downloads Xiaoyou Cast (小柚投屏), which brings AirPlay, DLNA, Huawei Cast+ and casting from TV mini-programs.</li>
+<li>Yecao Helper (野草助手) icon added: a tap downloads it, and it installs third-party apps.</li>
+</ul>
+<p align="center">
+  <img src="/img/app-grid.jpg" width="49%" alt="The app grid on the home screen">
+  <img src="/img/control-center.jpg" width="49%" alt="Control Center">
+</p>
 
-    <div class="feature reveal">
-      <div class="shot"><img src="../img/focus.jpg?v=183" alt="Netflix in focus on the top row, over an aerial wallpaper of clouds above the Island of Hawaii" loading="lazy" width="1600" height="900"></div>
-      <div>
-        <p class="kicker">Home</p>
-        <h3>As easy as<br>Apple TV.</h3>
-        <p>Your favorite apps sit in one row on a glass shelf. The focused one lifts gently and casts a soft shadow.</p>
-        <p>A white ring marks focus, easy to spot from the couch. Hidden system apps like Xiaomi's App Store and Mi Home show up too.</p>
-      </div>
-    </div>
+<p align="center">
+  <img src="/img/screensaver-aerial.jpg" width="49%" alt="BenTV Home screensaver">
+  <img src="/img/columns.jpg" width="49%" alt="Personalize, with four, five or six apps per row">
+</p>
 
-    <div class="feature flip reveal">
-      <div class="shot"><img src="../img/menu.jpg?v=183" alt="The long-press menu: Move, Move to Folder, Hide from Home, App Info, Open When TV Turns On, Uninstall" loading="lazy" width="1600" height="900"></div>
-      <div>
-        <p class="kicker">Organize</p>
-        <h3>Hold OK<br>to make it yours.</h3>
-        <p><strong>Move</strong>, put in a <strong>folder</strong>, <strong>hide</strong>, inspect or uninstall any app. Hidden apps wait in Personalize.</p>
-        <p>Choose <strong>Open When TV Turns On</strong> and the TV goes straight to that app or input when it turns on or wakes, and leaves you alone while it stays on.</p>
-      </div>
-    </div>
+<h2 id="install">Install</h2>
+<p>No root, no system apps touched, and you can undo it. Your computer and TV need to be on the same network.</p>
+<h3 id="1-turn-on-adb-debugging">1. Turn on ADB debugging</h3>
+<p>The menus on Chinese firmware are in Chinese; their names are in brackets.</p>
+<table>
+<thead>
+<tr>
+<th>TV</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Xiaomi / Redmi</strong></td>
+<td>Settings (设置) → About (关于) → press Model (产品型号) until developer mode is on, then Settings → Account &amp; Security (账号与安全): turn on ADB debugging (ADB 调试) and Install unknown apps (安装未知来源的应用)</td>
+</tr>
+<tr>
+<td><strong>TCL / FFALCON</strong></td>
+<td>Settings (设置) → About (关于) → Device info (本机信息), quickly press Up Down Left Right, then turn on ADB under More (更多)</td>
+</tr>
+<tr>
+<td><strong>Haier / MOOKA</strong></td>
+<td>Press Source on the TV itself, then Left Left Up Right on the remote; in the factory menu turn on ADB 调试开关 and change nothing else</td>
+</tr>
+<tr>
+<td><strong>Hisense / Vidda</strong></td>
+<td>Settings (设置) → Sound (声音): turn off Dolby Atmos (杜比全景声). In Pro audio settings (专业音响设置) → Balance (声音平衡), quickly alternate OK and Menu until an M shows at the top left, then press Menu for the factory menu. Under Options (选项) change To Fac from U to M, change nothing else, and restart. Then Settings → All settings (全部设置): press Menu repeatedly for the stock Android settings, press Build 7 times, and turn on USB debugging and Wireless debugging in Developer options. The factory menu is risky if pressed wrong, and changing To Fac repeatedly can stop USB working until the TV is reset: change it once (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/adb-by-brand.md">details</a>)</td>
+</tr>
+<tr>
+<td><strong>OPPO (S1 included)</strong></td>
+<td>Settings (设置) → System (系统) → About (关于本机) → Model (设备型号), press Up Up Right Right, then OK. Then Settings → System → Developer options (开发者选项): turn on USB debugging (USB 调试). The IP address is at the bottom of Settings → Network → the connected network</td>
+</tr>
+<tr>
+<td><strong>Other Android TVs</strong></td>
+<td>Settings → Device Preferences → About → press Build 7 times, then turn on USB debugging in Developer options</td>
+</tr>
+</tbody>
+</table>
+<p>The TV's IP address is under Settings → Network → the connected network. The first time you connect, a TV with a USB debugging switch asks whether to allow debugging: choose Always allow. TVs that only offer Wireless debugging show no such prompt; see the next paragraph.</p>
+<p><strong>TVs that only offer Wireless debugging (no USB/network debugging toggle) on Android 11 and later pair before connecting</strong> (such as Sony BRAVIA on Android 14; #747): these TVs have no plain port, so <code>adb connect &lt;IP&gt;:5555</code> alone does not work. On the TV open Settings → System → Developer options → <strong>Wireless debugging</strong> → <strong>Pair device with pairing code</strong>, then enter the IP:port from the pairing screen and the 6-digit code on the computer:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> pair 192.168.1.20:37115   <span class="co"># the port on the TV&#39;s pairing screen (example; use the TV&#39;s)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># when it asks for the pairing code, type the 6 digits shown on the TV</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> connect 192.168.1.20:39201   <span class="co"># the other IP:port, on the main Wireless debugging screen (example)</span></span></code></pre></div>
+<p>Then install as usual. To use plain <code>&lt;TV-IP&gt;:5555</code> from now on, run <code>adb tcpip 5555</code> once connected; a computer that has paired does not pair again. <code>install.sh</code> and the agent in the <a href="/en/agent.md">install guide</a> walk through this step. Some TCL firmwares (Q10M, Q10L, Crane 6 Ultra and similar) have no pairing-code entry at all; there, authorize once over a USB cable as in the by-brand guide below.</p>
+<p>A more detailed guide by brand, including TVs that cannot open ADB, is in <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/adb-by-brand.md">docs/devices/adb-by-brand.md</a> (Chinese).</p>
+<h3 id="2-install">2. Install</h3>
+<p><strong>With an agent (recommended)</strong>: paste this into an agent that can run commands on your computer (Claude Code, Codex, WorkBuddy, Trae, Cursor, Doubao for desktop…):</p>
+<pre class="text"><code>Please install BenTV Home, an open-source home screen for Android TV, on my TV, and make it the home screen the TV starts into.
+TV IP address: &lt;TV-IP&gt;
+Keep ADB debugging on: yes
 
-    <div class="feature reveal">
-      <div class="shot"><img src="../img/folder.jpg?v=183" alt="An open folder of system apps" loading="lazy" width="1600" height="900"></div>
-      <div>
-        <p class="kicker">Folders</p>
-        <h3>Tuck the TV's own apps<br>into a folder.</h3>
-        <p>Folders sit on Home like any app, as on Apple TV. Press OK to open one.</p>
-      </div>
-    </div>
+The install guide is here: https://bentv.cn/en/agent.md
+(If you can&#39;t open it, use https://raw.githubusercontent.com/wearebug/BenTV/main/site/en/agent.md)
 
-    <div class="feature flip reveal">
-      <div class="shot"><img src="../img/control-center.jpg?v=183" alt="Control Center: inputs, network, settings, volume and brightness" loading="lazy" width="1600" height="900"></div>
-      <div>
-        <p class="kicker">Control Center</p>
-        <h3>Everyday controls,<br>one button away.</h3>
-        <p>Inputs, network, settings, volume and brightness, all in one place. Pin an HDMI input to Home to switch in one press.</p>
-      </div>
-    </div>
-
-    <div class="feature reveal">
-      <div class="shot"><img src="../img/columns.jpg?v=183" alt="Home settings in Personalize, with four, five or six apps per row" loading="lazy" width="1600" height="900"></div>
-      <div>
-        <p class="kicker">Layout</p>
-        <h3>As many per row<br>as you like.</h3>
-        <p>Four, five or six apps a row, one row or two, and your pick of clock size, app names and the glass shelf. Folders and the phone page follow along.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2>When you're not watching,<br>enjoy the view.</h2>
-      <p>114 aerial films from Apple TV, from orbit to the ocean floor, with place names.</p>
-    </div>
-    <div class="gallery reveal">
-      <figure>
-        <div class="shot"><img src="../img/screensaver-aerial.jpg?v=183" alt="Aerial screensaver over the Longji rice terraces in Guangxi, China" loading="lazy" width="1600" height="900"></div>
-        <figcaption>Longji rice terraces, Guangxi</figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><img src="../img/screensaver-aerial-2.jpg?v=183" alt="Aerial screensaver over Santa Monica Beach near Los Angeles" loading="lazy" width="1600" height="900"></div>
-        <figcaption>Santa Monica Beach, Los Angeles</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="feature reveal">
-      <div class="shot"><img src="../img/wallpaper.jpg?v=183" alt="The Personalize panel, with the aerial wallpaper chosen, over the Golden Gate Bridge" loading="lazy" width="1600" height="900"></div>
-      <div>
-        <p class="kicker">Wallpaper</p>
-        <h3>A view that moves,<br>or your own photos.</h3>
-        <p>The aerial wallpaper plays slowly behind your apps while you rest on Home, and stops on the frame at any key. Or pick Bing's photo of the day, fourteen Mac-style built-ins, or photos and videos from your phone.</p>
-      </div>
-    </div>
-    <div class="phone-row reveal" style="margin-top:110px">
-      <div>
-        <p class="kicker">Set up from your phone</p>
-        <h3 class="sub">Scan.<br>Don't type.</h3>
-        <p class="muted">Scan the code on the TV to arrange Home on your phone (drag to reorder, rename, change icons, folders, hide, add HDMI), upload photos and videos, pick a wallpaper or change the screensaver.</p>
-      </div>
-      <div class="phone"><img src="../img/phone.jpg?v=147" alt="The Home Screen tab of the phone page: the TV's tiles in a grid" loading="lazy" width="780" height="1384"></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="how">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2>Home at boot.<br>Still home after standby.</h2>
-      <p>Most TVs sold in China lock you into the maker's launcher and kill other apps in standby. Aerial works around both, with no root and no system apps disabled.</p>
-    </div>
-    <div class="grid3 reveal">
-      <div class="tile">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div>
-        <h4>Owns the Home button</h4>
-        <p>Aerial becomes the default home screen where it can; elsewhere, Home Guard brings it back. The stock launcher is still there.</p>
-      </div>
-      <div class="tile">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M3 12h4M17 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
-        <h4>Back in half a second</h4>
-        <p>Xiaomi TVs force-stop other apps in standby. Android brings Aerial right back.</p>
-      </div>
-      <div class="tile">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></div>
-        <h4>Survives a power cut</h4>
-        <p>Aerial takes over at boot. The installer gets it past TCL's startup block.</p>
-      </div>
-    </div>
-    <div class="devices reveal">
-      <span class="chip"><b>Xiaomi / Redmi</b> · Android 6–14</span>
-      <span class="chip"><b>TCL</b> · Android 8–11</span>
-      <span class="chip"><b>Skyworth / Coocaa</b> · Android 11</span>
-      <span class="chip"><b>Sony BRAVIA</b> · Android 10–14</span>
-      <span class="chip"><b>Konka</b> · Android 9</span>
-      <span class="chip"><b>Boxes and projectors</b> · XGIMI, OBE, Aurora</span>
-      <span class="chip"><b>Older TVs</b> · Android 4.0–4.4 with Aerial Lite</span>
-      <a class="chip chip-link" href="https://github.com/wearebug/BenTV/blob/main/README.en.md#supported-tvs">Full <b>list</b> ›</a>
-    </div>
-    <p class="note devices-note reveal">Hisense / Vidda and some Coocaa sets boot into their own home first; FFALCON MT9655 models can't be taken over yet.</p>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2>Up and running<br>in three minutes.</h2>
-      <p>No root, and you can undo it any time.</p>
-    </div>
-
-    <div class="install reveal">
-      <h3 class="step"><span>1</span>Turn on ADB debugging on the TV</h3>
-      <div class="tabs" role="tablist" data-tabs="brand">
-        <button role="tab" aria-selected="true" data-tab="xiaomi"><i class="logo xiaomi" aria-hidden="true"></i>Xiaomi</button>
-        <button role="tab" aria-selected="false" data-tab="tcl" aria-label="TCL"><i class="logo tcl" aria-hidden="true"></i></button>
-        <button role="tab" aria-selected="false" data-tab="haier" aria-label="Haier"><i class="logo haier" aria-hidden="true"></i></button>
-        <button role="tab" aria-selected="false" data-tab="oppo" aria-label="OPPO"><i class="logo oppo" aria-hidden="true"></i></button>
-        <button role="tab" aria-selected="false" data-tab="other"><i class="logo android" aria-hidden="true"></i>Others</button>
-      </div>
-      <div class="panel on" data-panel="xiaomi"><p>Settings (设置) → About (关于) → press OK on <b>Model</b> (产品型号) until developer mode is on. Then Settings → Account &amp; Security (账号与安全): turn on <b>ADB debugging</b> (ADB 调试) and <b>Install unknown apps</b> (安装未知来源的应用).<br>The IP address is under Settings → Network → the connected network.</p></div>
-      <div class="panel" data-panel="tcl"><p>Settings (设置) → About (关于) → <b>Device info</b> (本机信息), then quickly press <b>Up, Down, Left, Right</b>. Turn on <b>ADB</b> in the <b>More</b> (更多) group that appears.<br>The IP address is under Settings → Network → the connected network.</p></div>
-      <div class="panel" data-panel="haier"><p>Press the Source button <b>on the TV itself</b>. While the source menu is open, press <b>Left, Left, Up, Right</b> on the remote to open the factory menu (海尔工厂菜单), then set <b>ADB 调试开关</b> (ADB debugging) to on. Change nothing else.<br>The IP address is under Settings → Network → the connected network.</p></div>
-      <div class="panel" data-panel="oppo"><p>Settings (设置) → System (系统) → About (关于本机) → <b>Model</b> (设备型号), press <b>Up, Up, Right, Right</b>, then OK. Then Settings → System → <b>Developer options</b> (开发者选项) and turn on <b>USB debugging</b> (USB 调试, sometimes called ADB debugging).<br>The IP address is at the <b>bottom</b> of Settings → Network → the connected network.</p></div>
-      <div class="panel" data-panel="other"><p>Settings → Device Preferences → About → press <b>Build</b> (not Android version) 7 times, then turn on <b>USB debugging</b> in Developer options.<br>The IP address is under Settings → Network → the connected network.</p></div>
-      <p class="note">Some TVs cannot open ADB at all: old LeTV sets, Honor Vision and old Konka models (no version number to tap). XGIMI H3 needs a third-party tool to open ADB first.</p>
-      <p class="note"><b>TVs that only offer Wireless debugging (no USB/network debugging toggle) on Android 11 and later</b>, such as Sony BRAVIA on Android 14: wireless debugging pairs first; <code>adb connect &lt;TV-IP&gt;:5555</code> alone does not work. Open Wireless debugging → <b>Pair device with pairing code</b>, run <code>adb pair &lt;TV-IP&gt;:&lt;pairing-screen port&gt;</code> and type the 6-digit code, then <code>adb connect &lt;TV-IP&gt;:&lt;main-screen port&gt;</code> (the two ports differ), and install as usual. More in the <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/adb-by-brand.md">by-brand guide</a> (Chinese); to use plain <code>&lt;TV-IP&gt;:5555</code> afterwards, run <code>adb tcpip 5555</code> once connected. Some TCL firmwares (Q10M, Q10L, Crane 6 Ultra and similar) have no pairing-code entry at all; there, authorize once over a USB cable instead, as the same guide explains.</p>
-
-      <h3 class="step"><span>2</span>Enter the TV's IP address</h3>
-      <p class="hint">It's under Settings → Network → the connected network (at the bottom on OPPO S1). Your computer must be on the same network.</p>
-      <div class="field">
-        <label for="ip">TV IP address</label>
-        <input id="ip" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 192.168.1.20">
-        <label class="opt"><input type="checkbox" id="keep" checked> Keep ADB on</label>
-      </div>
-
-      <h3 class="step"><span>3</span>Pick a way to install</h3>
-      <div class="tabs" role="tablist" data-tabs="method">
-        <button role="tab" aria-selected="true" data-tab="agent">Agent</button>
-        <button role="tab" aria-selected="false" data-tab="cli">One command</button>
-        <button role="tab" aria-selected="false" data-tab="manual">Manual</button>
-        <button role="tab" aria-selected="false" data-tab="phone">Phone only</button>
-        <button role="tab" aria-selected="false" data-tab="usb">USB drive</button>
-      </div>
-
-      <div class="panel on" data-panel="agent">
-        <p>Paste this into an agent that can run commands on your computer, such as:</p>
-        <ul class="agents">
-          <li><img src="../img/agents/claude-code.svg" alt="" width="20" height="20">Claude Code</li>
-          <li><img src="../img/agents/codex.svg" alt="" width="20" height="20">Codex</li>
-          <li><img src="../img/agents/cursor.svg" alt="" width="20" height="20">Cursor</li>
-          <li><img src="../img/agents/workbuddy.svg" alt="" width="20" height="20">WorkBuddy</li>
-          <li><img src="../img/agents/trae.svg" alt="" width="20" height="20">Trae</li>
-        </ul>
-        <div class="code"><button class="copy" data-copy="prompt">Copy</button><pre id="prompt"></pre></div>
-        <p class="note">Phone apps and web chats (including Doubao on a phone) only tell you the steps; they can't run anything. Use a desktop build that can run commands, such as Doubao for desktop or Doubao Work, WorkBuddy, Qwen for desktop, Trae, Claude Code or Codex.</p>
-      </div>
-
-      <div class="panel" data-panel="cli">
-        <p>Run it in a macOS or Linux terminal; it downloads adb if you don't have it. On Windows, use an agent.</p>
-        <div class="code"><button class="copy" data-copy="cmd">Copy</button><pre id="cmd"></pre></div>
-        <p class="note">TVs that only offer Wireless debugging pair first: with a pairing-code entry, set the <code>ADB_PAIR</code>, <code>ADB_CODE</code> and <code>ADB_CONNECT</code> variables before running (the README shows how) and the script pairs and switches back to 5555 for you; without a pairing-code entry (TCL Q10M, Q10L, Crane 6 Ultra and similar), connect the TV once with a USB cable as in the <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/adb-by-brand.md">by-brand guide</a> (Chinese) and run <code>adb tcpip 5555</code>.</p>
-      </div>
-
-      <div class="panel" data-panel="manual">
-        <p>Download <a href="../download/bentv-standard.apk"><b>bentv-standard.apk</b></a>, then run:</p>
-        <div class="code"><button class="copy" data-copy="manualcmd">Copy</button><pre id="manualcmd"></pre></div>
-        <p class="note">TVs that only offer Wireless debugging (step 1) come in two kinds:<br><b>With a pairing-code entry</b> (Sony BRAVIA on Android 14 and similar): pair first as in step 1, then run <code>adb tcpip 5555</code> once connected, so the first line of the commands is 5555; without that, use the IP:port from the main Wireless debugging screen on the first line.<br><b>Without a pairing-code entry</b> (TCL Q10M, Q10L, Crane 6 Ultra and similar): follow the <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/adb-by-brand.md">by-brand guide</a> (Chinese) and connect the TV to a computer with a USB cable, then run <code>adb tcpip 5555</code> once authorized; until you do, the first line's <code>:5555</code> will not connect.</p>
-      </div>
-
-      <div class="panel" data-panel="phone">
-        <p>Without a computer, use an ADB app on a phone: <b>甲壳虫 ADB 助手</b> (Beetle ADB), <b>超级小爱</b> (Super Xiaoai), or similar tools from the app store.</p>
-        <ol>
-          <li>Phone and TV on the same Wi-Fi.</li>
-          <li>Turn on ADB on the TV as in step 1 above; the IP address is in the same place.</li>
-          <li>Connect the phone to <code>&lt;TV-IP&gt;:5555</code>; choose Always allow on the TV.</li>
-          <li>Install Aerial from the app (standard build; try the guard build if that is refused), then grant permissions one by one as in Windows item 3 of the <a href="agent.md">install guide</a> and start the app as in item 6.</li>
-        </ol>
-        <p class="note">Users have installed Aerial this way; we have not tested each tool. Phone tools usually can't finish every setting, so once it's installed, run the check with a computer or an agent if you can.</p>
-      </div>
-
-      <div class="panel" data-panel="usb">
-        <p>No computer, and no need for steps 1 and 2 above: copy the APK to a USB drive, plug it into the TV, and open it with the TV's file manager to install.</p>
-        <ul>
-          <li><a href="../download/bentv-standard.apk"><b>bentv-standard.apk</b></a>: try this first on Android 5.0 and later.</li>
-          <li><a href="../download/bentv-guard.apk"><b>bentv-guard.apk</b></a>: use this if the first is refused because the TV won't install home-screen apps.</li>
-          <li><a href="../download/bentv-lite.apk"><b>bentv-lite.apk</b></a>: Aerial Lite (a beta) for old TVs and boxes on Android 4.0-4.4. The Agent and One command tabs pick Lite on their own, never the wrong one.</li>
-        </ul>
-        <p>Once it's installed, <b>press Home on the remote</b>. If Android asks which app to use, choose <b>Aerial</b>, then <b>Always</b>, and you're done; stock Android TV usually works this way.</p>
-        <p>If Home goes straight back to the old home screen without asking (most Chinese-brand TVs): open Aerial from the app list. It shows "Make Aerial Your Home Screen", whose entries open the TV's settings for the home guard (Accessibility) and notification access. If the TV's settings don't have them, Aerial works only as an ordinary app opened from the app list; to take over Home, set it up once with a computer or an agent (it installs over, settings stay).</p>
-        <p class="note">Whether Home, power-on and wake come back to Aerial after a USB-only install depends on those entries being in the TV's settings; a computer install is the most reliable. Later updates: choose "New version" in Control Center, or install from the USB drive again.</p>
-        <p class="note">Aerial Lite looks the same as the full app but has no Home Guard: once it's installed, press Home and choose <b>Aerial Lite</b>, then Always; where the firmware keeps Home for its own launcher, open Lite from the app list. No aerial wallpaper, input tiles or in-app updates either (updating is installing again). To undo: Settings → Apps → Aerial Lite → Clear defaults, or uninstall it. Report problems with the <a href="https://github.com/wearebug/BenTV/issues/new?template=device.yml">device support form</a>, with Lite in the title.</p>
-      </div>
-
-
-      <p class="note">When the TV asks to allow debugging, choose Always allow. On TCL, accept the 多屏互动 (screen sharing) prompt with 同意 (Agree).</p>
-    </div>
-  </div>
-</section>
-
-<section id="adapt">
-  <div class="wrap" style="max-width:860px">
-    <div class="head reveal">
-      <h2>Installed, but something is off?</h2>
-      <p>Home goes back to the old launcher, standby or a restart ends there, an input opens the wrong port, the brightness slider does nothing: adapt Aerial to your TV one of these ways and send it in, so the next owner of the same model does not have to.</p>
-    </div>
-    <div class="install reveal">
-      <h3 class="step"><span>1</span>Hand it to an agent (easiest)</h3>
-      <p>Paste this into an agent that can run commands on your computer. It tests the TV, fixes on the spot what it can, and writes a report for you to read before it is posted. The TV address is the one from step 2 above.</p>
-      <div class="code"><button class="copy" data-copy="adaptprompt">Copy</button><pre id="adaptprompt"></pre></div>
-
-      <h3 class="step"><span>2</span>Send it in from your phone</h3>
-      <p>Control Center → Personalize, scan the QR code, and at the bottom of the phone page choose <b>Report a Problem → Show Diagnostics → Report on GitHub</b>: the model and the version fill the form, and the diagnostics are copied for you to paste.</p>
-      <p class="note">On a computer: <code>curl -fsSL https://bentv.cn/tools/report.sh | TV=&lt;tv-ip&gt; bash</code> (reads only) and <code>curl -fsSL https://bentv.cn/tools/selftest.sh | TV=&lt;tv-ip&gt; bash</code> (presses Home and checks Aerial comes back), then paste both into the <a href="https://github.com/wearebug/BenTV/issues/new?template=device.yml">device support form</a>. The diagnostics hold no accounts, addresses, Wi-Fi names or app lists.</p>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="faq">
-  <div class="wrap" style="max-width:860px">
-    <div class="head reveal" style="margin-bottom:24px"><h2>FAQ</h2></div>
-    <div class="reveal">
-      <details>
-        <summary>Can I install it straight from a web page?</summary>
-        <p>No. Browsers can't reach the TV's ADB. The agent prompt or the one-line command is the easiest way.</p>
-      </details>
-      <details>
-        <summary>Can it break my TV? How do I undo it?</summary>
-        <p>No. Aerial doesn't touch system apps; it grants itself a few permissions and changes the home screen and screensaver settings, and all of that can be undone. The easiest way is to paste the text below into an AI that can run commands on a computer (the same kind you installed with): it follows the Undo section of the <a href="agent.md">install guide</a>, undoes every change and leaves the TV on its original home screen. Add "and uninstall Aerial as well" to also remove it.</p>
-        <div class="code"><button class="copy" data-copy="restoreprompt">Copy</button><pre id="restoreprompt"></pre></div>
-        <p>By hand: replace the final <code>bash</code> in the one-line command with <code>bash -s restore</code>, that is <code>curl -fsSL https://bentv.cn/install.sh | TV=&lt;TV-IP&gt; bash -s restore</code>; add <code>--uninstall</code> to remove Aerial too. On Windows without bash, the commands one by one are in the <a href="agent.md">install guide</a>.</p>
-      </details>
-      <details>
-        <summary>My firmware won't install home-screen apps?</summary>
-        <p>Install the build that doesn't declare itself a home screen: add <code>-s guard</code> to the end of the one-line command, or download <a href="../download/bentv-guard.apk">bentv-guard.apk</a> for a manual install.</p>
-      </details>
-      <details>
-        <summary>Do my subscriptions, Xiaoai, Xiaomi account or cable TV change?</summary>
-        <p>No. Aerial only replaces the home screen: Xiaomi / TCL subscriptions, Xiaoai, your Xiaomi account and cable TV all work as before, and the old home screen still opens from the app list.</p>
-      </details>
-      <details>
-        <summary>Where did Xiaomi Video and PatchWall content go?</summary>
-        <p>The 桌面 (Home) tile opens PatchWall as before, with its recommendations and subscription content. The boot ad comes from the firmware; Aerial can't remove it.</p>
-      </details>
-      <details>
-        <summary>The agent says it's installed, but nothing changed on the TV?</summary>
-        <p>Some agents report success without running anything. Ask it to paste the raw output from "Check" in the <a href="agent.md">install guide</a>: which home screen <code>resolve-activity</code> finds, whether <code>enabled_accessibility_services</code> contains <code>cn.bentv.launcher</code>, and the <code>mCurrentFocus</code> after pressing Home. The install only worked if the last one includes <code>cn.bentv.launcher</code>.</p>
-      </details>
-      <details>
-        <summary>Can I install it with only a phone?</summary>
-        <p>You can try. Users have installed Aerial with Beetle ADB (甲壳虫 ADB 助手) and Super Xiaoai (超级小爱) on a phone; we haven't tested each one. See "Phone only" under Install.</p>
-      </details>
-      <details>
-        <summary>How do I update?</summary>
-        <p>From 1.32, the TV's Control Center shows New Version when there is one: choose Download and Install, then confirm in the TV's own installer. On TVs that do not let apps install apps, updating means running the install command again (or asking the agent again); the update page has a QR code that opens this TV's command on a phone. Settings, layout and wallpaper are kept.</p>
-      </details>
-      <details>
-        <summary>What permissions does it use?</summary>
-        <p><code>WRITE_SECURE_SETTINGS</code> turns Home Guard back on if it's switched off. The notification listener lets Android restart Aerial; it reads no notifications. Accessibility only sees which window is in front, not what's on screen. Location only shows your Wi-Fi name.</p>
-      </details>
-      <details>
-        <summary>Where do the aerial films come from? How much data do they use?</summary>
-        <p>They stream straight from Apple's servers in 1080p, at about 15–20 Mbps. If they can't load, Aerial switches to the photo screensaver.</p>
-      </details>
-      <details>
-        <summary>Will it work on my TV?</summary>
-        <p>Check the <a href="https://github.com/wearebug/BenTV/blob/main/README.en.md#supported-tvs">list</a>. If yours isn't there, probably. Stock Android TV and Google TV are the easiest. LG webOS, Samsung Tizen and Huawei Vision (HarmonyOS) run different systems and can't take Aerial; Android 4.0-4.4 TVs get Aerial Lite (a beta, see USB drive under Install; the agent and the one-line command install it on their own); older ones are not supported. Some TVs can't open ADB at all, such as old LeTV sets, Honor Vision and old Konka models (no version number to tap). Slow or low-memory TVs pick Lite effects on their own; you can also choose it in Personalize → Effects. If something goes wrong, see <a href="#adapt">Installed, but something is off?</a> above.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div>
-      Aerial is an independent open-source project (MIT), not affiliated with Apple, Xiaomi, TCL, Haier, OPPO or Sony; brand logos belong to their owners.<br>
-      Aerial films © Apple. Daily photos from Bing, © their respective owners.
-    </div>
-    <div><a href="https://github.com/wearebug/BenTV">GitHub</a> · <a href="../download/bentv-standard.apk">Download</a> · <a href="https://github.com/wearebug/BenTV/issues">Feedback</a> · <a href="../" data-lang="zh" lang="zh-CN">中文</a></div>
-  </div>
-</footer>
-
-<script>
-  window.T = {
-    ip: '<TV-IP>',
-    copy: 'Copy',
-    stars: n => `${n} stars on GitHub`,
-    copied: 'Copied',
-    tclOnly: 'TCL only: allow starting at boot',
-    guide: '/en/agent.md',
-    adaptGuide: '/en/adapt.md',
-    prompt: (ip, keep, guide) =>
-`Please install Aerial, an open-source home screen for Android TV, on my TV, and make it the home screen the TV starts into.
-TV IP address: ${ip}
-Keep ADB debugging on: ${keep ? 'yes' : 'no'}
-
-The install guide is here: ${guide}
-(If you can't open it, use https://raw.githubusercontent.com/wearebug/BenTV/main/site/en/agent.md)
-
-Read the whole guide before you start. Then run the commands yourself on my computer; don't just tell me the steps. Tell me when I need to do something on the TV.
-At the end, paste the raw output of these commands from the "Check" section, not just "it worked":
-- adb shell "cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME" (which home screen it finds)
-- adb shell settings get secure enabled_accessibility_services (does it contain cn.bentv.launcher/cn.bentv.launcher.guard.HomeGuardService?)
-- adb shell "dumpsys window | grep mCurrentFocus" after pressing Home
-If it did not work, tell me exactly which step failed.`,
-    adapt: (ip, guide) =>
-`Please adapt Aerial to my TV, following ${guide}
-TV IP: ${ip}
-What is wrong: <e.g. Home goes back to the old launcher / HDMI 2 opens HDMI 1 / ends on the old launcher after standby>
+Read the whole guide before you start. Then run the commands yourself on my computer; don&#39;t just tell me the steps. Tell me when I need to do something on the TV.
+At the end, paste the raw output of these commands from the &quot;Check&quot; section, not just &quot;it worked&quot;:
+- adb shell &quot;cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME&quot;
+- adb shell settings get secure enabled_accessibility_services
+- adb shell &quot;dumpsys window | grep mCurrentFocus&quot; after pressing Home</code></pre>
+<p>Phone apps and web chats, including Doubao on a phone, only tell you the steps; they can't run anything. Use a desktop build that can (Doubao for desktop or Doubao Work, WorkBuddy, Qwen for desktop, Trae, Claude Code, Codex…). When the agent says it's done, check that the <code>mCurrentFocus</code> output it pastes includes <code>cn.bentv.launcher</code>.</p>
+<p><strong>USB drive (no computer)</strong>: copy an APK to a USB drive and open it with the TV's file manager.</p>
+<table>
+<thead>
+<tr>
+<th>Download</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/wearebug/BenTV/releases/latest/download/bentv-standard.apk">bentv-standard.apk</a></td>
+<td>Android 5.0 and later; try this first</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wearebug/BenTV/releases/latest/download/bentv-guard.apk">bentv-guard.apk</a></td>
+<td>when standard is refused because the TV won't install home-screen apps</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wearebug/BenTV/releases/latest/download/bentv-lite.apk">bentv-lite.apk</a></td>
+<td>Android 4.0-4.4 (see <a href="#lite">BenTV Lite</a> below)</td>
+</tr>
+</tbody>
+</table>
+<p>Then press Home: if Android asks which app to use, choose BenTV Home, then Always, and you're done (stock Android TV usually works this way). If Home goes straight back to the old launcher without asking (most Chinese-brand TVs), open BenTV Home from the app list; it shows "Make BenTV Home Your Home Screen", whose entries open the TV's settings for the home guard (Accessibility) and notification access. If the TV's settings don't have them, BenTV Home works only as an ordinary app; to take over Home, run the command below or hand it to an agent once (it installs over, settings stay).</p>
+<p><strong>Without a computer</strong>: users have installed BenTV Home with the phone apps Beetle ADB (甲壳虫 ADB 助手) and Super Xiaoai (超级小爱); we haven't tested each one. The steps are the same as the Windows ones above; once it's installed, run the check from a computer if you can (see <a href="/en/agent.md#check-required">Check</a>).</p>
+<p><strong>One command (macOS / Linux)</strong>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://bentv.cn/install.sh <span class="kw">|</span> <span class="va">KEEP_ADB</span><span class="op">=</span>1 <span class="va">TV</span><span class="op">=</span>192.168.1.20 <span class="fu">bash</span></span></code></pre></div>
+<p>On a TV that only offers Wireless debugging (step 1), <code>export ADB_PAIR=&lt;pairing-screen IP:port&gt; ADB_CODE=&lt;6-digit code&gt; ADB_CONNECT=&lt;main-screen IP:port&gt;</code> before running that command; one with no pairing-code entry (TCL Q10M, Q10L, Crane 6 Ultra and similar) first follows the <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/adb-by-brand.md">by-brand guide</a>, authorizing once over a USB cable and running <code>adb tcpip 5555</code>, then runs the command as usual.</p>
+<p><strong>By hand</strong>: download <a href="https://github.com/wearebug/BenTV/releases/latest/download/bentv-standard.apk">bentv-standard.apk</a>. On a TV that only offers Wireless debugging (step 1), do one of these first, then run the commands:</p>
+<ul>
+<li><strong>With a pairing-code entry</strong> (Sony BRAVIA on Android 14 and similar): pair as in step 1 and run <code>adb tcpip 5555</code> once connected, so the first line of the commands is 5555; without that, use the IP:port from the main Wireless debugging screen on the first line; the rest is the same.</li>
+<li><strong>Without a pairing-code entry</strong> (TCL Q10M, Q10L, Crane 6 Ultra and similar): follow the <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/adb-by-brand.md">by-brand guide</a> to connect the TV to a computer with a USB cable, then run <code>adb tcpip 5555</code> once authorized; until then, the first line's <code>adb connect &lt;TV-IP&gt;:5555</code> does not work.</li>
+</ul>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> connect 192.168.1.20:5555</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> install <span class="at">-r</span> bentv-standard.apk</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> shell pm grant cn.bentv.launcher android.permission.WRITE_SECURE_SETTINGS</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> shell cmd notification allow_listener cn.bentv.launcher/cn.bentv.launcher.guard.RevivalListener</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> shell appops set cn.bentv.launcher SYSTEM_ALERT_WINDOW allow</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> shell am start <span class="at">-n</span> cn.bentv.launcher/.MainActivity</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> shell cmd package compile <span class="at">-m</span> speed <span class="at">-f</span> cn.bentv.launcher</span></code></pre></div>
+<p>The last line makes BenTV Home smoother on the TV: run it about 5 seconds after BenTV Home shows, and it takes some tens of seconds. Without it, BenTV Home is only compiled at its next update from Control Center.</p>
+<p>On Windows, use an agent, or follow the Windows steps in the <a href="/en/agent.md">install guide</a>.</p>
+<p><strong>Updating</strong>: from 1.32, Control Center shows New Version when there is one; choose Download and Install there and confirm in the TV's own installer (checked on Xiaomi and TCL). BenTV Home comes back afterwards with every setting kept. On TVs that do not let apps install apps, updating means running the install command again: the update page has a QR code that opens this TV's command on a phone, ready to copy or to hand to an agent. 1.31 and earlier have no such button, so this once, run the install command again.</p>
+<p><a id="lite"></a></p>
+<h3 id="android-4044-bentv-lite-beta">Android 4.0–4.4: BenTV Lite (beta)</h3>
+<p>TVs and boxes on Android 4.0–4.4 cannot run the full app (its UI framework needs Android 5.0), so there is a separate <strong>BenTV Lite</strong>: package <code>cn.bentv.launcher.lite</code>, looking the same as the full app.</p>
+<blockquote>
+<p><strong>Lite is at its first release (1.0), a beta.</strong> It was tested on Android 4.0.4 / 4.4.4 emulators and on newer Xiaomi and TCL TVs, not yet on a real 4.x TV, and may still have many small problems. <strong>It is for Android 4.0–4.4 only</strong>; on Android 5.0 and later use the full app above. Report problems with the <a href="https://github.com/wearebug/BenTV/issues/new?template=device.yml">device support form</a>, with Lite in the title.</p>
+</blockquote>
+<p><strong>One command (macOS / Linux)</strong>: the same command as the full app; the script installs Lite by itself on an Android 4.x TV. To ask for it:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://bentv.cn/install.sh <span class="kw">|</span> <span class="va">TV</span><span class="op">=</span>192.168.1.20 <span class="fu">bash</span> <span class="at">-s</span> lite</span></code></pre></div>
+<p><strong>By hand</strong>: download <a href="https://github.com/wearebug/BenTV/releases/latest/download/bentv-lite.apk">bentv-lite.apk</a>, then:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> connect 192.168.1.20:5555</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> install <span class="at">-r</span> bentv-lite.apk</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> shell pm grant cn.bentv.launcher.lite android.permission.WRITE_SECURE_SETTINGS   <span class="co"># for brightness; Android 4.0 refuses it, which is fine</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> shell am start <span class="at">-n</span> cn.bentv.launcher.lite/.HomeActivity</span></code></pre></div>
+<p><strong>USB drive</strong>: copy <code>bentv-lite.apk</code> to a drive and open it with the TV's file manager.</p>
+<p><strong>Afterwards</strong>: press <strong>Home</strong> on the remote; when Android asks which app to use, choose <strong>BenTV Lite</strong>, then <strong>Always</strong>. If no question comes and the old launcher opens, the firmware keeps Home for its own launcher: open Lite from the app list.</p>
+<p><strong>Differences from the full app</strong>: no Home Guard (accessibility takeover), so Home and boot depend on Android's default home; no aerial wallpaper, My Videos wallpaper, input tiles (4.x has no TV input framework; the Inputs button opens the TV's own input panel) or in-app updates (update by installing again; settings are kept). The aerial screensaver, photos and the daily picture, clocks, folders, the press-and-hold menu, Control Center, Personalize and the phone page are all there. More in <a href="https://github.com/wearebug/BenTV/blob/main/docs/LITE.md">docs/LITE.md</a> (Chinese).</p>
+<p><strong>Undo</strong>: on the TV, Settings → Apps → BenTV Lite → Clear defaults, then press Home and pick the old launcher; or uninstall it: <code>adb uninstall cn.bentv.launcher.lite</code> (the one command's <code>bash -s restore --uninstall</code> removes it too).</p>
+<h3 id="undo">Undo</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://bentv.cn/install.sh <span class="kw">|</span> <span class="va">TV</span><span class="op">=</span>192.168.1.20 <span class="fu">bash</span> <span class="at">-s</span> restore</span></code></pre></div>
+<p>Add <code>--uninstall</code> (<code>bash -s restore --uninstall</code>) to remove BenTV Home as well. Without bash (Windows), the adb commands one by one are under <a href="/en/agent.md#undo">Undo in the install guide</a>.</p>
+<p>To have an AI do it (it needs to run commands on a computer), paste this:</p>
+<pre class="text"><code>Please follow the &quot;Undo&quot; section of https://bentv.cn/en/agent.md to give my TV (IP address: &lt;TV-IP&gt;) its original home screen back, without uninstalling BenTV Home.
+Run the commands yourself on my computer, and at the end paste the raw output of settings get secure enabled_accessibility_services and of dumpsys window | grep mCurrentFocus after pressing Home.</code></pre>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<ul>
+<li><p><strong>Will it work on my TV?</strong> See <a href="#supported-tvs">Supported TVs</a> below.</p></li>
+<li><p><strong>Installed only the APK from a USB stick</strong>: from 1.32 BenTV Home has an icon in the TV's app list and, when opened, shows how to make it the Home screen. With the APK alone, Home, power-on and wake still go to the old launcher; run the command above or hand it to an agent once more (it installs over, settings stay).</p></li>
+<li><p><strong>TCL shows a 多屏互动 prompt</strong>: press Right, then OK, to choose 同意 (Agree).</p></li>
+<li><p><strong>Skyworth: <code>adb install</code> fails with <code>INSTALL_FAILED_USER_RESTRICTED</code></strong>: run <code>adb shell settings put global verifier_verify_adb_installs 0</code>, then install again (from a user's report; see the <a href="/en/agent.md#common-cases">agent guide</a>).</p></li>
+<li><p><strong>The firmware won't install home-screen apps</strong>: add <code>-s guard</code> to the end of the command, or use <a href="https://github.com/wearebug/BenTV/releases/latest/download/bentv-guard.apk">bentv-guard.apk</a>.</p></li>
+<li><p><strong>What <code>KEEP_ADB=1</code> does</strong>: Xiaomi turns ADB off after standby; with it, BenTV Home turns it back on so you can update later.</p></li>
+<li><p><strong>ADB is on but the computer cannot connect</strong>: a proxy or VPN on the computer in TUN mode can take over local connections; turn TUN off and connect again (<a href="https://github.com/pengchujin/aerial-tv/issues/1923">#1923</a>).</p></li>
+<li><p><strong>Do my apps, subscriptions, Xiaoai, account and cable TV stay?</strong> Yes. BenTV Home only replaces the home screen. The old home screen is in the app list (Xiaomi Video and PatchWall open from the 桌面 tile), and Xiaoai, the Xiaomi account and cable TV work as before. A boot ad comes from the firmware and stays.</p></li>
+</ul>
+<h2 id="how-it-stays-your-home-screen">How it stays your home screen</h2>
+<p>Most TVs sold in China only accept their own home screen and clear third-party apps in standby. So BenTV Home uses an accessibility service to switch back whenever the stock home screen appears (it only looks at which window is in front, never at what's on screen), and a notification listener to get the system to restart it after a kill (it reads no notifications). Old Xiaomi sets on Android 6 report no window changes from their home screen, so there the guard reads the system's usage stats; it also knows the home screens some Coocaa and Skyworth firmware start in their own way. Stock Android TV needs none of this: BenTV Home is simply the default home screen.</p>
+<h2 id="supported-tvs">Supported TVs</h2>
+<p>✅ works　⚠️ works with limits　❌ can't take over yet. Mostly from user reports; the linked notes (Chinese) have details.</p>
+<table>
+<thead>
+<tr>
+<th>Brand</th>
+<th>Models</th>
+<th>System</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xiaomi / Redmi</td>
+<td>MiTV-MFTR0 (Redmi X65 2026), MFFU0, MTSU0 (S65 Mini LED 2026)</td>
+<td>Android 14</td>
+<td>✅ In daily use (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xiaomi-mitv-mftr0.md">MFTR0</a>, <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xiaomi-mitv-mffu0.md">MFFU0</a>, <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xiaomi-mitv-mtsu0.md">MTSU0</a>)</td>
+</tr>
+<tr>
+<td>Xiaomi / Redmi</td>
+<td>MiTV-ASTR0 (Redmi A Pro 75, HyperOS 2)</td>
+<td>Android 11</td>
+<td>✅ Home, reboot, standby wake, volume and brightness work (<a href="https://github.com/pengchujin/aerial-tv/issues/1042">#1042</a>); two HDMI ports on the set but four registered by the firmware, the next version lists two; the real remote's Home shows Xiaomi's launcher for a moment first (<a href="https://github.com/pengchujin/aerial-tv/issues/1517">#1517</a>)</td>
+</tr>
+<tr>
+<td>Xiaomi / Redmi</td>
+<td>MiTV-ASTR0 (HyperOS, Android 14 firmware)</td>
+<td>Android 14</td>
+<td>✅ Home, power cycle, standby wake, inputs, volume and brightness, aerial screensaver and the phone page all work; at boot Xiaomi's home shows for a few seconds before BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1942">#1942</a>)</td>
+</tr>
+<tr>
+<td>Xiaomi</td>
+<td>MiTV-ASTP0, ASTP1, NSOP0, MFTP0</td>
+<td>Android 9</td>
+<td>✅ MFTP0 takes 30–60 s to come back after the system clears it (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xiaomi-mitv-mftp0.md">notes</a>)</td>
+</tr>
+<tr>
+<td>Xiaomi</td>
+<td>Mi TV 4 / 4A / 4X / 3S, Mi Box 4</td>
+<td>Android 6</td>
+<td>✅ From 1.43; Home takes a few seconds to return to BenTV Home (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xiaomi-android6.md">notes</a>); the 4X55 needed nothing more on 2.35 (<a href="https://github.com/pengchujin/aerial-tv/issues/2112">#2112</a>)</td>
+</tr>
+<tr>
+<td>Xiaomi</td>
+<td>Mi TV 2S (MIUITV 1.3.33)</td>
+<td>Android 5.1</td>
+<td>✅ Full app installed from USB; with Home Guard turned on from Control Center, Home, power cycle and standby wake return to BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1237">#1237</a>)</td>
+</tr>
+<tr>
+<td>Xiaomi</td>
+<td>Mi TV 2 (MiTV2-49)</td>
+<td>Android 4.3</td>
+<td>❌ BenTV Lite installs and runs, but the system opens Xiaomi's launcher by component on Home, so it cannot be the home screen (<a href="https://github.com/pengchujin/aerial-tv/issues/770">#770</a>)</td>
+</tr>
+<tr>
+<td>Huawei</td>
+<td>M330 box</td>
+<td>Android 4.4</td>
+<td>❌ BenTV Lite installs, but the firmware sets its own launcher back as the default at every boot (<a href="https://github.com/pengchujin/aerial-tv/issues/850">#850</a>)</td>
+</tr>
+<tr>
+<td>Huawei</td>
+<td>Vision 86 (KEPL-280D, HarmonyOS 4.3)</td>
+<td>Android 10</td>
+<td>⚠️ Default Home, Home Guard, screensaver, boot and Home work; Control Center's Settings, Network and Sound don't open (Huawei signature permissions), the brightness slider doesn't move the backlight, no inputs list (<a href="https://github.com/pengchujin/aerial-tv/issues/1830">#1830</a>)</td>
+</tr>
+<tr>
+<td>Xiaomi (Fengmi)</td>
+<td>Ultraman series projector</td>
+<td>Android 9</td>
+<td>✅ (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xiaomi-ultraman-projector.md">notes</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>MT5879 (China), 98T8H</td>
+<td>Android 11</td>
+<td>✅ In daily use (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/tcl-mt5879-cn.md">notes</a>; 98T8H: <a href="https://github.com/pengchujin/aerial-tv/issues/803">#803</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>Q9L Pro</td>
+<td>Android 14</td>
+<td>⚠️ ADB over a USB cable only; allow BenTV Home to auto-start in the TV manager; inputs switch from 1.77 on (<a href="https://github.com/pengchujin/aerial-tv/issues/792">#792</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>85T7L Pro (MT9655_4K_CN)</td>
+<td>Android 14</td>
+<td>⚠️ adb over a USB cable only (network adb listens on IPv6 alone and can't be reached); standard won't install, guard with <code>boot_app_componentname</code> set to BenTV Home boots into BenTV Home and the guard stays (<a href="https://github.com/pengchujin/aerial-tv/issues/1398">#1398</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>85Q9L Pro (MT9655_4K_CN)</td>
+<td>Android 14</td>
+<td>✅ Standard build takes over fully (guard installed through 多屏互动 first, then updated in the app to standard); network adb is TLS only and would not pair, so adb was authorized over a USB A-to-A cable; power cut and long standby not tried yet (<a href="https://github.com/pengchujin/aerial-tv/issues/1726">#1726</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>65T7L (MT9655_4K_CN)</td>
+<td>Android 14</td>
+<td>✅ Guard build; after authorizing over a USB A-to-A cable <code>adb install</code> was refused, so it went through 多屏互动 (screen sharing); Home and wake work, a restart not yet tried (<a href="https://github.com/pengchujin/aerial-tv/issues/1547">#1547</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>65V8E (tc8000 ay30a2)</td>
+<td>Android 11</td>
+<td>✅ After a power cut the stock launcher shows for 6–8 s first (<a href="https://github.com/pengchujin/aerial-tv/issues/1137">#1137</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>65V8M Pro (T966D5, V066)</td>
+<td>Android 14</td>
+<td>⚠️ The TV booted into BenTV Home with the guard build. Pressing Home in TCL Settings returned to BenTV Home. Home Guard was briefly unbound after boot. <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/ffalcon-t966d5.md#tcl-65v8m-pro">Device notes</a></td>
+</tr>
+<tr>
+<td>Thunderbird</td>
+<td>75S78A Plus (FFALCON T966D5)</td>
+<td>Android 14</td>
+<td>❌ The firmware clears accessibility about once a minute, so Home cannot be taken over; <code>boot_app_componentname</code> boots into BenTV Home (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/ffalcon-t966d5.md">notes</a>)</td>
+</tr>
+<tr>
+<td>Thunderbird</td>
+<td>He 6 2027, 55" (T966D5 / AU01)</td>
+<td>Android 14</td>
+<td>⚠️ guard flavor; with <code>boot_app_componentname</code> set to BenTV Home it booted into BenTV Home with the guard running; one reboot tried (<a href="https://github.com/pengchujin/aerial-tv/issues/1185">#1185</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>75V2 (m7221)</td>
+<td>Android 8</td>
+<td>✅ Starts straight into BenTV Home, no root (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/tcl-m7221-cn.md">notes</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>55Q9 (X5, m7221)</td>
+<td>Android 8</td>
+<td>✅ Guard build: Home, restart, standby, volume and brightness, screensaver and the phone page work; the ADB switch is hidden in Settings and has to be opened with the remote (<a href="https://github.com/pengchujin/aerial-tv/issues/1371">#1371</a>)</td>
+</tr>
+<tr>
+<td>TCL / FFALCON</td>
+<td>60A730U, 55V2 Pro (x32a0), 65Q10E and Crane 6 (m7642), 75S365C, 75Q10L</td>
+<td>Android 5.1–14</td>
+<td>✅ 60A730U only takes the guard build; 55V2 Pro needs <code>setprop persist.tcl.debug.installapk 1</code> before adb installs ([#620](<a href="https://github.com/pengchujin/aerial-tv/issues/620">https://github.com/pengchujin/aerial-tv/issues/620</a>; 55V2 Pro on firmware 20210121 refuses the standard build (a launcher not signed by TCL): install guard, Home comes back to BenTV Home in about 5 s (<a href="https://github.com/pengchujin/aerial-tv/issues/1827">#1827</a>)</td>
+</tr>
+<tr>
+<td>FFALCON</td>
+<td>FF55S515D-E674 (tcl_m7642)</td>
+<td>Android 9</td>
+<td>✅ guard installed through Multi-screen Interaction; Home works. After reboot and screen-on, stock Home appears before BenTV Home; wake sometimes briefly shows stock Home too (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/ffalcon-55s515d.md">observations and limits</a>)</td>
+</tr>
+<tr>
+<td>FFALCON</td>
+<td>Crane 7 Pro 65R675C (tcl_mt5879_cn)</td>
+<td>Android 11</td>
+<td>✅ standard refused (<code>INSTALL_FAILED_VERIFICATION_FAILURE</code>), guard through Multi-screen Interaction; with the boot component set to BenTV Home a reboot goes straight to BenTV Home, Home returns to BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1432">#1432</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>Smart TV Pro (BeyondTV4, R51MT02)</td>
+<td>Android 11</td>
+<td>✅ from 2.23 the input tiles switch to their ports (the firmware reads <code>targetSource</code>); Home returns to BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1878">#1878</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>Smart TV Pro (T966D5)</td>
+<td>Android 14</td>
+<td>✅ guard flavor (installed over 多屏互动): boots straight into BenTV Home, Home returns to BenTV Home, HDMI 1–4 tiles open the right ports, back in BenTV Home after standby (<a href="https://github.com/pengchujin/aerial-tv/issues/2050">#2050</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>65P8L (Google TV)</td>
+<td>Android 14</td>
+<td>✅ Standard build: boots into BenTV Home, Home, standby, inputs and screensaver work; the reporter disabled the stock launcher, which we do not recommend (<a href="https://github.com/pengchujin/aerial-tv/issues/2066">#2066</a>)</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>65V6EA (ak30a5, Amlogic T5)</td>
+<td>Android 9</td>
+<td>✅ Guard build; auto-start allowed in the TV manager was lost after a restart. After <code>appops set cn.bentv.launcher APP_AUTO_START allow</code>, <code>APP_ASSOC_START allow</code> and <code>cmd appops write-settings</code>, boot comes back to BenTV Home in 2–3 s (<a href="https://github.com/pengchujin/aerial-tv/issues/2070">#2070</a>)</td>
+</tr>
+<tr>
+<td>FFALCON</td>
+<td>55S595C Ultra, Crane 6 2025 Ultra</td>
+<td>Android 11+</td>
+<td>❌ Without a wireless debugging connection it installs but can't take over Home (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/tcl-mt9655-cn.md">notes</a>)</td>
+</tr>
+<tr>
+<td>FFALCON</td>
+<td>855S595C Ultra (MT9655, firmware V8-0015T11)</td>
+<td>Android 14</td>
+<td>✅ ADB authorized over a USB A-to-A cable (C-to-A did not work), guard build pushed with 多屏互动; Home and boot both reach BenTV Home; after a restart, plug in again and <code>adb tcpip 5555</code> (<a href="https://github.com/pengchujin/aerial-tv/issues/1473">#1473</a>)</td>
+</tr>
+<tr>
+<td>Sony</td>
+<td>A80J (China), BRAVIA VH1</td>
+<td>Android 10 / 12</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Sony</td>
+<td>BRAVIA BF1 (China, BRAVIA 3, Dangbei firmware)</td>
+<td>Android 12</td>
+<td>✅ Control Center's brightness item opens the TV's picture settings (<a href="https://github.com/pengchujin/aerial-tv/issues/1355">#1355</a>)</td>
+</tr>
+<tr>
+<td>Sony</td>
+<td>BRAVIA 4K VH2 (65X90J and others)</td>
+<td>Android 12</td>
+<td>✅ On 2.35 Home, power cycle, standby, inputs and the screensaver all work; Tencent's TV app starts itself and takes the front until its autostart is turned off (<a href="https://github.com/pengchujin/aerial-tv/issues/1193">#1193</a> <a href="https://github.com/pengchujin/aerial-tv/issues/2122">#2122</a>)</td>
+</tr>
+<tr>
+<td>Sony</td>
+<td>KD-55X8000E (China, BRAVIA 4K GB)</td>
+<td>Android 9</td>
+<td>✅ The firmware locks Home; with <code>filterHomeAlways</code> written on that TV by an agent, Home goes to BenTV Home; the stock launcher shows first at boot (<a href="https://github.com/pengchujin/aerial-tv/issues/1351">#1351</a>)</td>
+</tr>
+<tr>
+<td>Sony</td>
+<td>49X7500E (China, BRAVIA 4K GB)</td>
+<td>Android 9</td>
+<td>✅ Choosing an input flashed back to the stock launcher because of corrupted app data on the TV; fine after clearing it (<a href="https://github.com/pengchujin/aerial-tv/issues/1493">#1493</a>)</td>
+</tr>
+<tr>
+<td>Sony</td>
+<td>KD55X7000D (China)</td>
+<td>Android 8</td>
+<td>✅ Brightness only in the TV's own settings (<a href="https://github.com/pengchujin/aerial-tv/issues/757">#757</a>)</td>
+</tr>
+<tr>
+<td>Sony</td>
+<td>BRAVIA 4K 2015 (SVP-DTV15, mt5890)</td>
+<td>Android 7.0</td>
+<td>✅ Home, wake and restart all land on BenTV Home, the 6 inputs match; the brightness item opens the TV's picture settings (<a href="https://github.com/pengchujin/aerial-tv/issues/1736">#1736</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>K3 Pro, 75A7D</td>
+<td>Android 11</td>
+<td>✅ 75A7D inputs work from 1.45; at power-on Coocaa's launcher shows for 3–6 s, which the reporter removed by changing firmware properties (<a href="https://github.com/pengchujin/aerial-tv/issues/894">#894</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>65G60, 8R134 / 8R145, aigc models (C10 projector, P60, 7T863)</td>
+<td>Android 8–11</td>
+<td>⚠️ Boots into Coocaa's home first, or takes 20–30 s to come back after the system clears it (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/skyworth-coocaa.md">notes</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>55K5C (8R39_K5C)</td>
+<td>Android 8</td>
+<td>✅ From 1.95 Home no longer flashes Coocaa's launcher first, with <code>filterHomeAlways</code> written by an agent (<a href="https://github.com/pengchujin/aerial-tv/issues/1462">#1462</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>8H42_V20 (Hi3751V553, 983 MB)</td>
+<td>Android 5.1</td>
+<td>✅ Home works; little memory, so it takes 5–10 s after boot to respond (<a href="https://github.com/pengchujin/aerial-tv/issues/1807">#1807</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>5S21 (50K2, 7626K2), 5S05 (60U2), 8H66 H7</td>
+<td>Android 5.x</td>
+<td>⚠️ BenTV Home after boot and standby, but Home does not return to it; no inputs listed</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>8S26 14U (sky918_14U, MStar)</td>
+<td>Android 4.3</td>
+<td>❌ BenTV Lite installs and runs, but the firmware's <code>com.tianci.uiservice</code> opens Coocaa's launcher on Home with no chooser, so it is a plain app there (<a href="https://github.com/pengchujin/aerial-tv/issues/1529">#1529</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>8H83 M6 (Hi3751V500)</td>
+<td>Android 4.4</td>
+<td>❌ BenTV Lite installs and runs, but the firmware opens its own launcher by component on Home and at power-on, and its chooser lists no third-party launcher (<a href="https://github.com/pengchujin/aerial-tv/issues/903">#903</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>8H57_H5</td>
+<td>Android 5.1</td>
+<td>⚠️ Spins for a dozen seconds at boot before BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/785">#785</a>)</td>
+</tr>
+<tr>
+<td>Skyworth</td>
+<td>55E6200 (8S70_E6200, MStar)</td>
+<td>Android 5.0.1</td>
+<td>✅ Home, power cycle, standby, inputs, volume and brightness, screensaver and the phone page all work; mashing Home now and then flashes Coocaa's home (<a href="https://github.com/pengchujin/aerial-tv/issues/1905">#1905</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>7S60_A5 (m7221, 1.9 GB)</td>
+<td>Android 8.0</td>
+<td>⚠️ Needs <code>filterHomeAlways</code> set by an agent; then Home and power-on both land on BenTV Home (holding volume moves one step); accessibility can only be switched on by BenTV Home itself (<a href="https://github.com/pengchujin/aerial-tv/issues/1915">#1915</a>)</td>
+</tr>
+<tr>
+<td>Skyworth</td>
+<td>65M9 (8H26_M9, Hi3751V553, 1 GB)</td>
+<td>Android 5.1.1</td>
+<td>✅ Home and a power cycle return to BenTV Home; Coocaa's launcher shows for 15–25 s at boot; standby, inputs and the screensaver untested (<a href="https://github.com/pengchujin/aerial-tv/issues/1613">#1613</a>)</td>
+</tr>
+<tr>
+<td>Skyworth</td>
+<td>1AA46_D4 (T963)</td>
+<td>Android 9</td>
+<td>✅ (<a href="https://github.com/pengchujin/aerial-tv/issues/796">#796</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>1AA46_V58FP (T963)</td>
+<td>Android 9</td>
+<td>⚠️ Home is taken over; at power-on the firmware stops third-party apps from starting (<code>Boot Denial</code>, and <code>accessibility_enabled</code> reset to 0), so it stays on Coocaa's home until BenTV Home is opened once (<a href="https://github.com/pengchujin/aerial-tv/issues/1891">#1891</a>)</td>
+</tr>
+<tr>
+<td>Skyworth</td>
+<td>43H30 (1MC02, MT5862)</td>
+<td>Android 9</td>
+<td>✅ On a cold boot the stock launcher shows for 1–2 s; the backlight is set only in the TV's own picture settings (<a href="https://github.com/pengchujin/aerial-tv/issues/1192">#1192</a>)</td>
+</tr>
+<tr>
+<td>Skyworth</td>
+<td>55A5F Pro (8R702_A5FP)</td>
+<td>Android 13</td>
+<td>✅ Use the standard build, opened the way Home opens it (the guard build is black there) (<a href="https://github.com/pengchujin/aerial-tv/issues/1349">#1349</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>K3 (7T634_P3H)</td>
+<td>Android 13</td>
+<td>⚠️ 1.87 standard: picture, physical Home and a short Volume Down press work after allowing auto-start and background retention. With HDMI connected, reboot tests with BenTV Home alone still stayed on the input; standby untested (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/skyworth-coocaa.md">notes</a>, <a href="https://github.com/pengchujin/aerial-tv/issues/864">#864</a>)</td>
+</tr>
+<tr>
+<td>Skyworth / Coocaa</td>
+<td>K6 Ultra (8R710_P8F)</td>
+<td>Android 13</td>
+<td>⚠️ Needs <code>filterHomeAlways</code> set by an agent; then Home no longer flashes Coocaa's launcher and a cold restart lands on BenTV Home. Coocaa force-stops BenTV Home in standby, so waking lands on its launcher (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/skyworth-coocaa.md">notes</a>, <a href="https://github.com/pengchujin/aerial-tv/issues/2085">#2085</a>)</td>
+</tr>
+<tr>
+<td>Skyworth</td>
+<td>7T641, 75A6E, 8R721_A6FP</td>
+<td>Android 13</td>
+<td>❌ Black screen, or no window focus and stopped by the system (<a href="https://github.com/pengchujin/aerial-tv/issues/839">#839</a>)</td>
+</tr>
+<tr>
+<td>Skyworth</td>
+<td>Xiaopai P3 (Q5001 / cupid-p2) box</td>
+<td>Android 10</td>
+<td>⚠️ Needs a renamed package to take over Home; boot broadcasts are all blocked (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/skyworth-p3-box.md">notes</a>)</td>
+</tr>
+<tr>
+<td>Panasonic</td>
+<td>TH-55HX560C (built by Skyworth)</td>
+<td>Android 8</td>
+<td>⚠️ No inputs listed; the remote's input key shows the TV's own input page (from 1.95); Home pressed twice flashes the stock launcher until an agent writes <code>filterHomeAlways</code> (<a href="https://github.com/pengchujin/aerial-tv/issues/1468">#1468</a>)</td>
+</tr>
+<tr>
+<td>Konka</td>
+<td>KKTV U86V9, 2861</td>
+<td>Android 9</td>
+<td>✅ U86V9 brightness does not work (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/konka-kktv-u86v9.md">notes</a>)</td>
+</tr>
+<tr>
+<td>Haier</td>
+<td>L55F5 (LRM9633, AliOS)</td>
+<td>Android 13</td>
+<td>✅ Guard build: Home and waking from standby (<a href="https://github.com/pengchujin/aerial-tv/issues/1131">#1131</a>)</td>
+</tr>
+<tr>
+<td>Konka</td>
+<td>Android TV 551 (Hi3751V551)</td>
+<td>Android 5.1.1</td>
+<td>✅ Boots straight into BenTV Home once it is chosen under Konka's Settings → General → Shortcuts → Boot to; Home Guard takes Home; the firmware has no <code>cmd</code> (<a href="https://github.com/pengchujin/aerial-tv/issues/1089">#1089</a>); Hi3751V551E works with 1.95 guard, the wallpaper takes over ten seconds to appear after a boot (<a href="https://github.com/pengchujin/aerial-tv/issues/1504">#1504</a>)</td>
+</tr>
+<tr>
+<td>Konka</td>
+<td>LED55SN2 (internally Konka Android TV 2861, RTD289x)</td>
+<td>Android 5.1.1</td>
+<td>✅ Home and power cycle land in BenTV Home; nothing else tried (<a href="https://github.com/pengchujin/aerial-tv/issues/1926">#1926</a>)</td>
+</tr>
+<tr>
+<td>LeTV</td>
+<td>Super4 X55 (f608)</td>
+<td>Android 6</td>
+<td>✅ Installs, starts at boot, takes over Home; force-stopped ~4 s after switching apps, Back shows the stock launcher for ~4 s; the native boot ad remains (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/letv-x4-55.md">notes</a>, <a href="https://github.com/pengchujin/aerial-tv/issues/510">#510</a>)</td>
+</tr>
+<tr>
+<td>LeTV</td>
+<td>Super3 X65 (X65-168CQ)</td>
+<td>Android 5.0.1</td>
+<td>⚠️ Installs and draws; the firmware kills third-party launchers on Home, so takeover is unreliable (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/letv-x3-65.md">notes</a>)</td>
+</tr>
+<tr>
+<td>LeTV</td>
+<td>C1S box (reflashed with the c1s v3.0.35s lite firmware)</td>
+<td>Android 4.x</td>
+<td>✅ BenTV Lite installs; the stock firmware has no ADB, so it takes a firmware with ADB on (<a href="https://github.com/pengchujin/aerial-tv/issues/1554">#1554</a>)</td>
+</tr>
+<tr>
+<td>LeTV</td>
+<td>S50 Air (mstarnapoli)</td>
+<td>Android 4.3</td>
+<td>✅ BenTV Lite 1.53: Home, power cycle, standby, inputs and screensaver all work; installed as is it cannot be made the default Home, the reporter changed the firmware for that; volume and brightness in Control Center do nothing (<a href="https://github.com/pengchujin/aerial-tv/issues/2141">#2141</a>)</td>
+</tr>
+<tr>
+<td>Hisense / Vidda</td>
+<td>VIDAA models</td>
+<td>Android 5–14</td>
+<td>⚠️ Home works, most boot into Hisense's home first; VIDAA C1 projector can't be taken over (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/hisense-vidaa.md">notes</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>27GX monitor (MT9655)</td>
+<td>Android 14</td>
+<td>✅ ADB needs To Fac set to M in the factory menu first; the UI is drawn at 1080p (<a href="https://github.com/pengchujin/aerial-tv/issues/1466">#1466</a> <a href="https://github.com/pengchujin/aerial-tv/issues/1461">#1461</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>65E52D</td>
+<td>Android 8</td>
+<td>✅ Boots straight into BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/672">#672</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>75E3F (VIDAA_TV, n62016)</td>
+<td>Android 9</td>
+<td>✅ Boots straight into BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/847">#847</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>85U7Q (VIDAA_TV, MT9655)</td>
+<td>Android 14</td>
+<td>✅ Boots straight into BenTV Home with both Hisense properties set (<code>persist.vt.use_home_pkg</code>, <code>persist.sys.boot.source_pkg</code>), which the install script sets from 2.17; ADB is wireless debugging only and pairs first; inputs are not listed (<a href="https://github.com/pengchujin/aerial-tv/issues/1727">#1727</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>E5Q Pro</td>
+<td>Android 11</td>
+<td>✅ (<a href="https://github.com/pengchujin/aerial-tv/issues/790">#790</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>85U7G-PRO (MT9652)</td>
+<td>Android 9</td>
+<td>✅ After installing the APK, the first Home press offers BenTV Home; pick it and "Always", and the TV boots into BenTV Home without ADB (<a href="https://github.com/pengchujin/aerial-tv/issues/886">#886</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>VIDAA_TV (MSD6A348)</td>
+<td>Android 4.4</td>
+<td>✅ BenTV Lite from a USB drive; pick it with "Always" at the Home prompt; no brightness (<a href="https://github.com/pengchujin/aerial-tv/issues/769">#769</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>LED47K600X3D (VIDAA_TV, MT5880)</td>
+<td>Android 4.0.4</td>
+<td>⚠️ BenTV Lite installs and boots straight in; the remote's Home, APP and VOD keys open Hisense's own screens through a private path BenTV Home cannot catch (<a href="https://github.com/pengchujin/aerial-tv/issues/913">#913</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>VIDAA_TV (MT9603 / mt5873)</td>
+<td>Android 11</td>
+<td>✅ Boot, Home, HDMI and wake all land on BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1266">#1266</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>VIDAA_TV (MT9655, VX5SPRO)</td>
+<td>Android 14</td>
+<td>✅ Boots straight into BenTV Home once <code>persist.sys.boot.source_pkg</code> is set as in the <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/hisense-vidaa.md">notes</a> (<a href="https://github.com/pengchujin/aerial-tv/issues/1495">#1495</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>85E7H (VIDAA_TV, MTK9652 / m7642)</td>
+<td>Android 9</td>
+<td>✅ Installed by an agent, BenTV Home is the default Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1794">#1794</a>)</td>
+</tr>
+<tr>
+<td>Vidda</td>
+<td>X75 Ultra (75V7N-Ultra, VIDAA_TV, MT9653)</td>
+<td>Android 11</td>
+<td>✅ Boots straight into BenTV Home with both Hisense properties set, and wakes back to it in about a second; from the next release the install script sets <code>persist.sys.boot.source_pkg</code> on Android 11 too (<a href="https://github.com/pengchujin/aerial-tv/issues/1788">#1788</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>VIDAA_TV (HZ55E3D-J, Hi3751V551)</td>
+<td>Android 7</td>
+<td>✅ The standard build from a USB drive works (<a href="https://github.com/pengchujin/aerial-tv/issues/1298">#1298</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>HZ55A65</td>
+<td>Android 7</td>
+<td>✅ Standard build from a USB drive: Home, power-on, standby, inputs, screensaver and the phone page work; volume and brightness not confirmed (<a href="https://github.com/pengchujin/aerial-tv/issues/1545">#1545</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>VIDAA_TV (Hi3751V551)</td>
+<td>Android 5.1.1</td>
+<td>✅ Boots straight into BenTV Home once the agent set <code>persist.vt.use_home_pkg</code>; Home shows 聚好看 for a moment before BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1847">#1847</a>)</td>
+</tr>
+<tr>
+<td>Hisense</td>
+<td>VIDAA_TV (MT9653, E5Q_PRO, 02.02.70.01)</td>
+<td>Android 11</td>
+<td>✅ With <code>persist.vt.use_home_pkg</code> set, Home no longer flashes the stock launcher; Home, standby and restarts all land on BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1850">#1850</a>)</td>
+</tr>
+<tr>
+<td>Vidda</td>
+<td>65V1R-Pro</td>
+<td>Android 14</td>
+<td>✅ Home, boot, wake, inputs, brightness and the screensaver work (<a href="https://github.com/pengchujin/aerial-tv/issues/1295">#1295</a>)</td>
+</tr>
+<tr>
+<td>Vidda</td>
+<td>VL7R-PRO 4K laser projector (MT9655, mt5877)</td>
+<td>Android 14</td>
+<td>✅ Home managed by guard; boots to stock launcher for ~2s then switches to BenTV Home; leave com.hisense.screen alone (focus motor) (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/hisense-vidaa.md#vidda-vl7r-pro-激光投影仪mt9655mt5877安卓-141605报告人-agent-实测-199">notes</a>, <a href="https://github.com/pengchujin/aerial-tv/issues/1605">#1605</a>)</td>
+</tr>
+<tr>
+<td>Xiaomi</td>
+<td>MiTV4C (Mi TV 4C, MIUI TV 8.8.20)</td>
+<td>Android 6.0.1</td>
+<td>✅ The guard takes Home over, HDMI 1 and 2 switch, brightness works (<a href="https://github.com/pengchujin/aerial-tv/issues/2059">#2059</a>)</td>
+</tr>
+<tr>
+<td>Xiaomi</td>
+<td>MiTV-MTTP0 (low RAM)</td>
+<td>Android 9</td>
+<td>✅ Home, boot, wake and inputs pass; a few seconds back to BenTV Home when memory is tight (<a href="https://github.com/pengchujin/aerial-tv/issues/1285">#1285</a>)</td>
+</tr>
+<tr>
+<td>Sharp</td>
+<td>LCD-50SU671A</td>
+<td>Android 6</td>
+<td>✅ Needs QuickShortcutMaker to open ADB</td>
+</tr>
+<tr>
+<td>Changhong</td>
+<td>CHiQ 43Q5T (ZLS70Hi5)</td>
+<td>—</td>
+<td>❌ ADB connects but never asks to authorize, and there is no accessibility setting, so Home can't be taken over; installed from a USB drive it works as a plain app (<a href="https://github.com/pengchujin/aerial-tv/issues/1262">#1262</a>)</td>
+</tr>
+<tr>
+<td>Changhong</td>
+<td>Android TV (mst838)</td>
+<td>Android 6</td>
+<td>❌ No <code>tv_input</code>, so no inputs; the TV's settings are an overlay on the app in front; the firmware ignores ADB's simulated Home, the real remote was not tried; the owner uninstalled BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1531">#1531</a>)</td>
+</tr>
+<tr>
+<td>Changhong</td>
+<td>65D7H Ultra (MT9655)</td>
+<td>Android 14</td>
+<td>⚠️ ADB never asks to authorize; the reporter made BenTV Home the default Home through Changhong's own system interface, and Home and wake from standby work; allow BenTV Home to run in the background in the TV manager, or Back lands on Changhong's launcher (<a href="https://github.com/pengchujin/aerial-tv/issues/1409">#1409</a>)</td>
+</tr>
+<tr>
+<td>Changhong</td>
+<td>65D6SMini (ZH120, hisi660)</td>
+<td>Android 12</td>
+<td>✅ The reporter set <code>persist.sys.default_launcher</code> to BenTV Home through Changhong's own <code>ChSystemService</code>; cold boot and Home land on BenTV Home, Home Guard runs. Out of the box this TV had <code>device_provisioned=0</code>, which hides developer options, see the <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/changhong-hisi660.md">Changhong notes</a>; wake from standby, volume and brightness not tried (<a href="https://github.com/pengchujin/aerial-tv/issues/1751">#1751</a>)</td>
+</tr>
+<tr>
+<td>Changhong</td>
+<td>75T50H (ZH120)</td>
+<td>Android 12</td>
+<td>⚠️ The reporter set <code>persist.sys.default_launcher</code> to BenTV Home (the same Changhong property as on the 65D6SMini); Home, wake from standby, volume, brightness and the aerial screensaver work; after a power cycle it is not BenTV Home, and switching inputs does not work (<a href="https://github.com/pengchujin/aerial-tv/issues/1991">#1991</a>)</td>
+</tr>
+<tr>
+<td>Honor</td>
+<td>Honor Box Pro (HiTV-M1, bigfish)</td>
+<td>Android 5.1.1</td>
+<td>⚠️ The firmware force-stops BenTV Home and unbinds the guard on standby and on Home; with <code>boot_app_mode</code> set to <code>boot_launcher</code>, <code>boot_app_componentname</code> to BenTV Home and <code>guard_off_in_standby</code> on, it boots into BenTV Home, Home goes to BenTV Home, and a wake shows a 4 s ad and is back on BenTV Home in about 8 s (<a href="https://github.com/pengchujin/aerial-tv/issues/2039">#2039</a>)</td>
+</tr>
+<tr>
+<td>Skyworth Digital</td>
+<td>Q5044 (cupid-p2)</td>
+<td>Android 10</td>
+<td>✅ The guard takes over; Home (from Settings too) goes to BenTV Home; back on BenTV Home after a power cycle and a restart; wake from standby not fully tested, no inputs (<a href="https://github.com/pengchujin/aerial-tv/issues/2019">#2019</a>)</td>
+</tr>
+<tr>
+<td>OPPO</td>
+<td>S1 (<code>OPPOCNM950</code>, MT9950)</td>
+<td>Android 9</td>
+<td>✅ Install the guard build as it is; Home and the screensaver work. The firmware refuses the standard build. Do not rename the package as on the K9 (<a href="https://github.com/pengchujin/aerial-tv/issues/664">#664</a>)</td>
+</tr>
+<tr>
+<td>OPPO</td>
+<td>K9</td>
+<td>Android 9</td>
+<td>⚠️ Needs a renamed package (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/oppo-coloros-tv.md">notes</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>Z7X, m7642</td>
+<td>Android 9</td>
+<td>✅ Z7X needs a third-party tool to open ADB (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xgimi-z7x.md">notes</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>H6 Bright (pig_chivalrous, m7642)</td>
+<td>Android 9</td>
+<td>✅ A cold boot shows about 2 s of black and XGIMI's Home chooser for about 2 s before BenTV Home (<a href="https://github.com/pengchujin/aerial-tv/issues/1868">#1868</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>Halo, overseas (Android TV, Amlogic tl1)</td>
+<td>Android 9</td>
+<td>✅ from 2.23 (2.22 and earlier crashed a second after every start: XGIMI's brightness API crashes natively on this firmware; the reporter confirmed the fix) (<a href="https://github.com/pengchujin/aerial-tv/issues/1867">#1867</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>RS30 Pro, China (XGIMI TV DOHKO, horse_popular)</td>
+<td>Android 14</td>
+<td>✅ Home, power cycle and standby return to BenTV Home; with the guard alone Home flashes XGIMI's home first, made the default Home with <code>set-home-activity</code> it does not; inputs, volume and brightness, screensaver untested (<a href="https://github.com/pengchujin/aerial-tv/issues/1907">#1907</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>RS20 Pro Max (XGIMI TV DOHKO, horse_popular)</td>
+<td>Android 14</td>
+<td>✅ Guard takes over Home; standby, restart and Home all return to BenTV Home; from 1.98 HDMI 1 / 2 switch in one press; the firmware takes the overlay grant back at restart, which does not stop the boot into BenTV Home; an input as the wallpaper shows no picture (the firmware feeds only its own player) (<a href="https://github.com/pengchujin/aerial-tv/issues/1483">#1483</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>Z9X 4K Bright (goat_elegant)</td>
+<td>Android 13</td>
+<td>⚠️ Limited test on 1.76: first launch, UID app-op and the front after reboot; boot screen and standby not yet (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xgimi-z9x-4k.md">notes</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>Lamp L1 (m7642, pig_chivalrous)</td>
+<td>Android 9</td>
+<td>✅ The default Home is lost at boot; the reporter's two-rule fix is in the <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xgimi-z7x.md">notes</a> (<a href="https://github.com/pengchujin/aerial-tv/issues/767">#767</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>H3S, AG111 (Product_ym01, m7642, pig_chivalrous)</td>
+<td>Android 9</td>
+<td>✅ H3S: a fresh install of BenTV Home is all it takes — supported since 1.97, no two-rule setup needed any more; if you already set it, clear the HOME preferred records (neither wide nor narrow; steps in <a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xgimi-h3.md">docs/devices/xgimi-h3.md</a>) and reboot. Why: dual HOME records get invalidated by the firmware, and after that a Home press lands on XGIMI's own chooser — without <a href="https://github.com/wearebug/BenTV/pull/1523">#1523</a> that waits out Android's 5 s switch hold and flashes the stock home on the way. Now boot relies on the guard's fallback (<a href="https://github.com/wearebug/BenTV/pull/1449">#1449</a>) and the Home key on #1523: BenTV Home in front 0.19–0.35 s (<a href="https://github.com/pengchujin/aerial-tv/issues/1474">#1474</a> retest). AG111 not retested</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>H5 (AG122, m7642, pig_chivalrous, firmware xgimi02292304)</td>
+<td>Android 9</td>
+<td>⚠️ After the install command the next restart stays black (the firmware drops the default Home record and the boot stalls); opening XGIMI's launcher once over ADB recovers it. The reporter boots into BenTV Home with only the rule without DEFAULT plus the guard (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xgimi-z7x.md">notes</a>, <a href="https://github.com/pengchujin/aerial-tv/issues/1357">#1357</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>Z6X Gen 4 (XK03U / ironman / m7221)</td>
+<td>Android 8</td>
+<td>⚠️ HDMI 1 listing and switching verified, video output not tested; on 2 GB units BenTV Home is killed in about 15–45 s in the background and the stock Home returns at boot (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xgimi-xk03u-android8.md">notes</a>)</td>
+</tr>
+<tr>
+<td>XGIMI</td>
+<td>H3, m7221</td>
+<td>Android 8</td>
+<td>✅ Needs a third-party tool to open ADB; boot handover and screensaver match Z7X (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/xgimi-h3.md">notes</a>)</td>
+</tr>
+<tr>
+<td>OBE</td>
+<td>X7, X7D projectors</td>
+<td>Android 9 / 5.1</td>
+<td>✅ Home inside HDMI can go to the Apple TV's home screen (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/obe-x7.md">notes</a>)</td>
+</tr>
+<tr>
+<td>OBE</td>
+<td>OBE_R3Ultra high-brightness projector (MT5879)</td>
+<td>Android 11</td>
+<td>✅ Developer options show only "USB debugging", and turning it on opens ADB on port 5555; Home first goes to the firmware's Youku launcher, the guard brings BenTV Home back about 13 s later (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/obe-r3-ultra.md">notes</a>)</td>
+</tr>
+<tr>
+<td>OBE</td>
+<td>C2 Ultra projector</td>
+<td>Android 9</td>
+<td>✅ Reported working: Home, power cycle, standby, inputs, volume and brightness, screensaver; ADB is turned on in the stock Android settings, reached from BenTV Home's Control Center "Settings" once BenTV Home is installed (#1642)</td>
+</tr>
+<tr>
+<td>OBE</td>
+<td>X30 Ultra projector</td>
+<td>Android 12</td>
+<td>✅ On 2.35 Home, power cycle, standby, volume and brightness, screensaver and the phone page all work; about 5–6 s of a system screen first after a cold boot; the system lists no inputs, so there are no input tiles (<a href="https://github.com/pengchujin/aerial-tv/issues/2111">#2111</a>)</td>
+</tr>
+<tr>
+<td>Tencent Aurora box</td>
+<td>6 / 6SE / 7S</td>
+<td>Android 10 / 14</td>
+<td>✅ 6 works; ⚠️ 7S stays on the stock home at boot (<a href="https://github.com/wearebug/BenTV/blob/main/docs/devices/tencent-aurora-box.md">notes</a>)</td>
+</tr>
+<tr>
+<td>Dangbei</td>
+<td>Box Max1, H5, HAQU K2 (Dangbei OS)</td>
+<td>Android 9</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Dangbei</td>
+<td>H3S box (RK3566)</td>
+<td>Android 11</td>
+<td>⚠️ The firmware stops third-party apps on Home; BenTV Home comes back after 7–12 s (<a href="https://github.com/pengchujin/aerial-tv/issues/849">#849</a>)</td>
+</tr>
+<tr>
+<td>Dangbei</td>
+<td>Box Max1 (DBBOX5C)</td>
+<td>Android 11</td>
+<td>⚠️ Like the H3S, the firmware stops third-party apps on Home; BenTV Home comes back after about 10 s (<a href="https://github.com/pengchujin/aerial-tv/issues/1245">#1245</a>)</td>
+</tr>
+<tr>
+<td>Dangbei</td>
+<td>DBX5S Pro projector (MT5879)</td>
+<td>Android 11</td>
+<td>⚠️ The network goes down in standby; a cold boot stops on the TV input screen until Home is pressed (<a href="https://github.com/pengchujin/aerial-tv/issues/1453">#1453</a> <a href="https://github.com/pengchujin/aerial-tv/issues/1454">#1454</a>)</td>
+</tr>
+<tr>
+<td>Dangbei</td>
+<td>F3 projector</td>
+<td>Android 6</td>
+<td>⚠️ Everything works on firmware V2.1.5.2 (<a href="https://github.com/pengchujin/aerial-tv/issues/1145">#1145</a>); later firmware refuses third-party launchers and has no accessibility service (<a href="https://github.com/pengchujin/aerial-tv/issues/789">#789</a>)</td>
+</tr>
+<tr>
+<td>China Mobile</td>
+<td>CM101s box (Hi3798MV100)</td>
+<td>Android 4.4.2</td>
+<td>✅ BenTV Lite, installed with the one-line command (<a href="https://github.com/pengchujin/aerial-tv/issues/1052">#1052</a>)</td>
+</tr>
+<tr>
+<td>JMGO</td>
+<td>S621</td>
+<td>Android 13</td>
+<td>❌ The firmware refuses writes to the accessibility setting; Home cannot be taken over (<a href="https://github.com/pengchujin/aerial-tv/issues/793">#793</a>)</td>
+</tr>
+<tr>
+<td>Epson</td>
+<td>DTP9733 projector</td>
+<td>Android 11</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Yingke</td>
+<td>T8 projector (KKTV-Android-TV-350, RK3128)</td>
+<td>Android 7.1 (firmware says 9.0)</td>
+<td>✅ No ADB; standard installed from a USB drive, then press Home, pick BenTV Home and choose "Always" (<a href="https://github.com/pengchujin/aerial-tv/issues/1706">#1706</a>)</td>
+</tr>
+<tr>
+<td>Toshiba</td>
+<td>55U3800C (tsbU6800C, MStar m7221)</td>
+<td>Android 8</td>
+<td>✅ Guard build, everything works; if the USB debugging prompt never shows, restart the TV once and turn ADB on again (<a href="https://github.com/pengchujin/aerial-tv/issues/1687">#1687</a>)</td>
+</tr>
+<tr>
+<td>ZHIYING / RIGAL</td>
+<td>HS350 projector (HiSilicon, YunOS)</td>
+<td>Android 9</td>
+<td>⚠️ The firmware stops apps sent to the background; Home from another app takes 10–30 s back to BenTV Home; installed without the script it needs two grants (<a href="https://github.com/pengchujin/aerial-tv/issues/853">#853</a>)</td>
+</tr>
+<tr>
+<td>Other boxes</td>
+<td>CM311-1 (modified ATV), PPTV K55U27, HK1 Box (S905X3)</td>
+<td>Android 9</td>
+<td>✅ HK1 Box: set BenTV Home as the default home (<a href="https://github.com/pengchujin/aerial-tv/issues/838">#838</a>)</td>
+</tr>
+<tr>
+<td>Other boxes</td>
+<td>TX9S (Amlogic), S905L3A (reflashed China Mobile box)</td>
+<td>Android 9 / 11</td>
+<td>✅ Set BenTV Home as the default home; install with the install command for the guard's revival grants (<a href="https://github.com/pengchujin/aerial-tv/issues/1861">#1861</a>, <a href="https://github.com/pengchujin/aerial-tv/issues/1863">#1863</a>)</td>
+</tr>
+<tr>
+<td>Phicomm</td>
+<td>T1 box (S912)</td>
+<td>Android 7.1.2</td>
+<td>✅ Moving down from the first row into all apps stutters a little; Personalize → Effects → Smooth helps (<a href="https://github.com/pengchujin/aerial-tv/issues/876">#876</a>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Android 4.0–4.4</strong>: <a href="#lite">BenTV Lite</a> (first release, a beta).</li>
+<li><strong>Not supported</strong>: LG webOS, Samsung Tizen, Huawei Vision sets without Android compatibility (the Vision 86 on HarmonyOS 4 with Android 10 works, see the table), and Android older than 4.0.</li>
+<li><strong>Can't open ADB</strong>: old LeTV sets, Honor Vision, old Konka models (no version number to tap).</li>
+<li><strong>Slow or low-memory TVs</strong>: from 1.48 BenTV Home picks Lite effects on its own (solid panels, no highlights); you can also choose it in Personalize → Effects.</li>
+</ul>
+<p><a id="adapt"></a></p>
+<h3 id="installed-but-something-is-off-help-adapt-bentv-home-to-your-tv">Installed, but something is off? Help adapt BenTV Home to your TV</h3>
+<p>Home goes back to the old launcher, standby or a restart ends there, an input opens the wrong port, the brightness slider does nothing. Pick one:</p>
+<p><strong>1. Hand it to an agent (easiest)</strong>: send this to an agent that can run commands on your computer. It tests the TV, fixes on the spot what it can (input numbers, say), and writes a report for you to read before it is posted.</p>
+<pre class="text"><code>Please adapt BenTV Home to my TV, following https://bentv.cn/en/adapt.md
+TV IP: &lt;tv-ip&gt;
+What is wrong: &lt;e.g. Home goes back to the old launcher / HDMI 2 opens HDMI 1 / ends on the old launcher after standby&gt;
 
 Read the whole guide first, then run the commands on my computer yourself instead of listing them.
 Ask me before a standby test or restarting the TV; do not uninstall or disable any system app.
-Show me the finished report, and post it to GitHub only once I agree.`,
-    restore: (ip, guide) =>
-`Please follow the "Undo" section of ${guide} to give my TV (IP address: ${ip}) its original home screen back, without uninstalling Aerial.
-Run the commands yourself on my computer; don't just send me the steps.
-At the end, paste the raw output of:
-- adb shell settings get secure enabled_accessibility_services (it should no longer contain cn.bentv.launcher)
-- adb shell "dumpsys window | grep mCurrentFocus" after pressing Home (it should be the TV's original home screen)`,
-  };
-</script>
-<script src="../app.js?v=7"></script>
+Show me the finished report, and post it to GitHub only once I agree.</code></pre>
+<p><strong>2. Send it from your phone</strong>: Control Center → Personalize, scan the QR code, and at the bottom of the phone page choose Report a Problem → Show Diagnostics → Report on GitHub. The model and the version fill the <a href="https://github.com/wearebug/BenTV/issues/new?template=device.yml">device support form</a>, and the diagnostics are copied for you to paste.</p>
+<p>On a computer you can also run <code>curl -fsSL https://bentv.cn/tools/report.sh | TV=&lt;tv-ip&gt; bash</code> (reads only) and <code>curl -fsSL https://bentv.cn/tools/selftest.sh | TV=&lt;tv-ip&gt; bash</code> (presses Home, opens the settings, checks that BenTV Home comes back) and paste both into the form. The diagnostics hold no accounts, addresses, Wi-Fi names or app lists. If your TV just works, tell others with the <a href="https://github.com/wearebug/BenTV/issues/new?template=works.yml">works-on-my-TV form</a>.</p>
+<h2 id="development">Development</h2>
+<p>Needs JDK 17 and Android SDK 36.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./gradlew</span> assembleStandardRelease assembleGuardRelease</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="va">BUILD</span><span class="op">=</span>1 <span class="va">KEEP_ADB</span><span class="op">=</span>1 <span class="va">TV</span><span class="op">=&lt;</span>TV-IP<span class="op">&gt;</span> tools/install.sh</span></code></pre></div>
+<p>See <a href="https://github.com/wearebug/BenTV/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> for the code, <a href="https://github.com/wearebug/BenTV/blob/main/docs/HANDOFF.md">HANDOFF.md</a> for the current state and rules, and <a href="https://github.com/wearebug/BenTV/tree/main/docs/devices">docs/devices/</a> for notes on each TV.</p>
+<h2 id="about-bentv-home">About BenTV Home</h2>
+<p>BenTV Home is based on <a href="https://github.com/pengchujin/aerial-tv">Aerial</a>, a tvOS-style Android TV home screen by <a href="https://github.com/pengchujin">pengchujin</a>, released under the MIT license. This repository keeps the upstream commit history and the original copyright notice as the MIT license requires (see <a href="https://github.com/wearebug/BenTV/blob/main/LICENSE">LICENSE</a>); upstream is kept as the <code>upstream</code> remote so its changes can still be merged.</p>
+<p>Changes from upstream so far:</p>
+<ul>
+<li>The app is renamed to BenTV电视桌面 in Chinese and BenTV Home in other languages (BenTV Lite for the Lite build), and the package to <code>cn.bentv.launcher</code> / <code>cn.bentv.launcher.lite</code>, so it installs alongside the original Aerial.</li>
+<li>UI text (all five languages, phone setup page) now says BenTV; the install scripts, in-app update check and issue links point at <code>wearebug/BenTV</code>.</li>
+<li>小柚投屏 (Xiaoyou Cast, <code>tv.huan.xiaoyoucast</code>) and 野草助手 have fixed tiles at the end of Home: while not installed each tile carries a grey veil and a tap downloads the TV build from its official site and opens the system install page; once Xiaoyou Cast is installed, Home starts its background cast service at boot and whenever it comes to the front; right after the install the app's own UI opens once so the owner can accept its user agreement / privacy policy (until then the cast service is not visible on the LAN).</li>
+<li>Docs, some script messages and log lines still say Aerial.</li>
+</ul>
+<h2 id="license">License</h2>
+<p><a href="https://github.com/wearebug/BenTV/blob/main/LICENSE">MIT</a>. The Inter font is under the <a href="https://github.com/wearebug/BenTV/blob/main/FONT-LICENSE-OFL.txt">SIL Open Font License</a>. System app icons use <a href="https://github.com/google/material-design-icons">Material Symbols</a> (Apache 2.0). The icon library's pictures belong to their authors: the set by <a href="https://github.com/le5inioo">le5inioo</a> comes from <a href="https://github.com/pengchujin/aerial-tv/issues/706">#706</a> (originals and names in his <a href="https://github.com/le5inioo/aerial-mitv-mftr0/tree/main/docs/tile-icons">aerial-mitv-mftr0</a>, MIT); the tvOS icons and Dangbei Launcher's pictures belong to each app and to Dangbei. The phone page names the source of every picture. The list of Chinese cities for the weather is from <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0), the weather from <a href="https://open-meteo.com">Open-Meteo</a>.</p>
+<p>Aerial is an independent open-source project, not affiliated with Apple, Xiaomi, TCL or any other company. The aerial films belong to Apple and play from Apple's servers; the photo of the day comes from Bing.</p>
+</main>
 </body>
 </html>
